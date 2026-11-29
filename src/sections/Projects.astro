@@ -1,92 +1,82 @@
 ---
 import { type Locale } from '../i18n/types';
-import { useTranslations } from '../i18n/utils';
+import { t as pick, useTranslations } from '../i18n/utils';
 import { projects } from '../data/projects';
-import SectionHeader from '../components/SectionHeader.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import { iconKey } from '../data/stack-icons';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const tr = useTranslations(locale);
-
-// progressive disclosure: the flagships carry the story, the long tail
-// stays in the DOM (SEO/crawlable) behind an accessible toggle
+// data keeps one RU string for an ongoing project; localize it here
+const years = (y: string) => (locale === 'en' ? y.replace('н.в.', 'present') : y);
+const t = useTranslations(locale);
 const flagships = projects.filter((p) => p.flagship);
-const others = projects.filter((p) => !p.flagship);
+const rest = projects.filter((p) => !p.flagship);
+const marker = locale === 'ru' ? 'Результат: ' : 'Result: ';
+/** the "Result:" sentence of a flagship description, capitalised */
+const result = (text: string) => {
+  const r = text.split(marker)[1] ?? text;
+  return r.charAt(0).toUpperCase() + r.slice(1);
+};
+const status = (s: 'production' | 'in-dev') =>
+  s === 'production' ? t('work.production') : t('work.indev');
 ---
 
-<section
-  id="work"
-  class="border-line cv-section border-t py-20 md:py-28"
-  aria-labelledby="work-title"
->
-  <div class="container-edge">
-    <SectionHeader eyebrow={tr('work.eyebrow')} title={tr('work.title')} id="work-title" />
-
-    <div class="reveal-group mt-10 grid gap-4 md:grid-cols-2">
-      {flagships.map((p) => <ProjectCard locale={locale} project={p} />)}
+<section class="section" id="projects" aria-labelledby="projects-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="projects-h">
+        {t('projects.title')}
+      </h2>
     </div>
-
-    <div
-      id="more-projects"
-      class="projects-more mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3"
-      hidden
-    >
-      {others.map((p) => <ProjectCard locale={locale} project={p} reveal={false} />)}
-    </div>
-
-    <div class="mt-8 text-center">
-      <button
-        type="button"
-        class="btn btn-ghost"
-        data-projects-toggle
-        aria-expanded="false"
-        aria-controls="more-projects"
-        data-label-more={`${tr('work.showAll')} (${projects.length})`}
-        data-label-less={tr('work.showLess')}
-      >
-        <span data-toggle-label>{tr('work.showAll')} ({projects.length})</span>
-        <svg
-          class="toggle-chevron h-4 w-4 transition-transform"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="m6 9 6 6 6-6"></path>
-        </svg>
-      </button>
-    </div>
+    <ul class="proj">
+      {
+        flagships.map((p) => (
+          <li class="grid proj__row">
+            <div class="span-7">
+              <p class="proj__name">{p.name}</p>
+              <p>{result(pick(p.description, locale))}</p>
+              <p class="t-small muted proj__meta">
+                {pick(p.category, locale)} · {years(p.years)} · {status(p.status)}
+              </p>
+            </div>
+            <div
+              class="span-5 start-8 proj__panel"
+              role="img"
+              aria-label={`${t('work.stack')}: ${p.tags.join(', ')}`}
+            >
+              <span class="proj__icons">
+                {[...new Set(p.tags.map(iconKey).filter((k): k is string => !!k))]
+                  .slice(0, 4)
+                  .map((n) => (
+                    <Icon name={n} size={48} />
+                  ))}
+              </span>
+              <p class="t-small muted proj__tags" aria-hidden="true">
+                {p.tags.join(' · ')}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <details class="more">
+      <summary class="link">{t('work.showAll')} ({rest.length})</summary>
+      <ul class="rows more__rows">
+        {
+          rest.map((p) => (
+            <li>
+              <span class="rows__name">{p.name}</span>
+              <p class="t-small muted">
+                {pick(p.category, locale)} · {p.tags.slice(0, 4).join(', ')}
+              </p>
+              <span class="rows__value">{years(p.years)}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
   </div>
 </section>
-
-<style>
-  /* cards in the expandable grid animate in with plain CSS (they are
-     outside the GSAP reveal system by design — one animator per element) */
-  .projects-more:not([hidden]) :global(article) {
-    animation: proj-in 0.5s var(--ease-premium) both;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .projects-more:not([hidden]) :global(article) {
-      animation: none;
-    }
-  }
-  @keyframes proj-in {
-    from {
-      opacity: 0;
-      transform: translateY(1.2rem);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  [data-projects-toggle][aria-expanded='true'] .toggle-chevron {
-    transform: rotate(180deg);
-  }
-</style>

@@ -1,284 +1,67 @@
 ---
 import { type Locale } from '../i18n/types';
-import { t, useTranslations } from '../i18n/utils';
-import { profile, cvPath } from '../data/profile';
-import BadgeCard from '../components/BadgeCard.astro';
+import { useTranslations } from '../i18n/utils';
+import { cvPath, profile } from '../data/profile';
+import { featuredCredential } from '../data/credentials';
+import Arrow from '../components/Arrow.astro';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const tr = useTranslations(locale);
+const t = useTranslations(locale);
+const pro = featuredCredential;
+// "AI-архитектор" never breaks at its hyphen
+const title = t('hero.title').replace(/AI-\S+/, '<span class="nw">$&</span>');
 ---
 
-<section class="relative isolate overflow-hidden" aria-labelledby="hero-title">
-  <!-- constellation canvas mounts here in the hero-scene phase; static gradient fallback -->
-  <div class="hero-bg absolute inset-0 -z-10" aria-hidden="true">
-    <canvas id="hero-canvas" class="absolute inset-0 h-full w-full opacity-0"></canvas>
-  </div>
-
-  <div
-    class="container-edge grid min-h-[calc(100svh-3.75rem)] items-center gap-10 py-14 lg:grid-cols-[1.4fr_1fr] lg:gap-6"
-  >
-    <div class="hero-copy max-w-2xl">
-      <p class="eyebrow" data-hero="eyebrow">
-        <span class="verify-dot bg-clay inline-block h-2 w-2 rounded-full" aria-hidden="true"
-        ></span>
-        {tr('hero.eyebrow')}
-      </p>
-      <h1
-        id="hero-title"
-        class="text-ink mt-5"
-        style="font-size: var(--text-hero); line-height: 0.96; letter-spacing: -0.03em;"
-      >
-        <span class="block" data-hero="line">Amankeldi</span>
-        <span class="text-clay block" data-hero="line">Kydyraliev</span>
-      </h1>
-      <p
-        class="text-ink mt-5 font-semibold"
-        style="font-family: var(--font-display-active); font-size: clamp(1.1rem, 1rem + 0.9vw, 1.5rem);"
-        data-hero="sub"
-      >
-        {t(profile.role, locale)}
-      </p>
-      <p class="text-ink-2 mt-5 max-w-[54ch]" style="font-size: var(--text-lead);" data-hero="lede">
-        {t(profile.lede, locale)}
-      </p>
-
-      <div class="mt-7 flex flex-wrap gap-2" data-hero="meta">
-        <span class="pill">
-          <svg
-            class="text-clay h-3.5 w-3.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+<section class="hero hero--collage" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text grid hero__grid">
+      <div class="hero__text span-7">
+        <h1 id="hero-h" set:html={title} />
+        <p class="hero__lead">{t('hero.lead')}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={`mailto:${profile.email}`}>{t('hero.email')}<Arrow /></a
           >
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          {t(profile.location, locale)}
-        </span>
-        <span class="pill">
-          <svg
-            class="text-clay h-3.5 w-3.5"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <rect x="3" y="7" width="18" height="13" rx="2"></rect>
-            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-          </svg>
-          {t(profile.company, locale)}
-        </span>
-        <span class="pill">{t(profile.availability, locale)}</span>
-        <span class="pill">EN · RU</span>
+          <a class="btn btn--secondary" href={cvPath(locale)}>{t('cv.download')}</a>
+        </div>
       </div>
-
-      <div class="mt-8 flex flex-wrap gap-3" data-hero="cta">
+      <div class="hero__art span-5 start-8" data-fx="grain-gradient" data-fx-seed="7">
+        <picture>
+          <source media="(max-width: 639px)" srcset="/images/portrait-cut-sm.webp" />
+          <img
+            class="hero__portrait"
+            src="/images/portrait-cut.webp"
+            alt={t('hero.portraitAlt')}
+            width="779"
+            height="1177"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </picture>
         <a
-          class="btn btn-primary"
+          class="ly-piece ly-piece--note hero__badge"
           href={profile.socials.credly}
           target="_blank"
-          rel="noopener"
-          data-magnet
+          rel="noopener noreferrer"
         >
-          <svg
-            class="h-4 w-4"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M9 12l2 2 4-4"></path>
-            <path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5l-8-3Z"></path>
-          </svg>
-          {tr('hero.verify')}
+          <img
+            src="/badges/claude-architect-pro-680.webp"
+            alt={t('hero.badgeAlt')}
+            width="340"
+            height="340"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="hero__badge-text">
+            <b>{pro.name}</b>
+            <span>{t('badge.issuer')}</span>
+            <span>{t('credentials.proctored')} · {pro.score}</span>
+            <span class="hero__badge-link">{t('badge.verify')}</span>
+          </span>
         </a>
-        <a class="btn btn-ghost" href={cvPath(locale)} download data-magnet>
-          {tr('cv.download')}
-        </a>
-        <a
-          class="btn btn-ghost"
-          href={profile.socials.github}
-          target="_blank"
-          rel="noopener"
-          data-magnet
-        >
-          GitHub
-        </a>
-        <a
-          class="btn btn-ghost"
-          href={profile.socials.linkedin}
-          target="_blank"
-          rel="noopener"
-          data-magnet
-        >
-          LinkedIn
-        </a>
-        <a class="btn btn-ghost" href={`mailto:${profile.email}`} data-magnet>
-          {tr('hero.email')}
-        </a>
-      </div>
-    </div>
-
-    <!-- portrait column: background-free cutout floating over the constellation.
-         Orbit rings behind the subject carry the agent-satellite motif; a clay
-         rim glow and a bottom fade sit him INTO the page instead of on it. -->
-    <div class="relative mx-auto w-full max-w-sm lg:max-w-md" data-hero="portrait">
-      <div class="portrait-aura" aria-hidden="true">
-        <span class="orbit orbit-a"></span>
-        <span class="orbit orbit-b"></span>
-      </div>
-      <figure class="portrait-stage relative z-10 mx-auto w-full" data-tilt>
-        <img
-          src="/images/portrait-cut.webp?v=4"
-          srcset="/images/portrait-cut-sm.webp?v=4 390w, /images/portrait-cut.webp?v=4 779w"
-          sizes="(min-width: 1024px) 28rem, 24rem"
-          width="779"
-          height="1177"
-          alt={tr('hero.portraitAlt')}
-          loading="eager"
-          decoding="async"
-          fetchpriority="high"
-          class="portrait-cut h-full w-full object-contain"
-        />
-      </figure>
-      <div
-        class="absolute -bottom-4 left-1/2 z-20 -translate-x-1/2 lg:-right-2 lg:left-auto lg:translate-x-0"
-      >
-        <BadgeCard locale={locale} compact />
       </div>
     </div>
   </div>
 </section>
-
-<style>
-  .hero-bg {
-    background:
-      radial-gradient(90% 70% at 75% 45%, var(--su-clay-tint), transparent 60%),
-      radial-gradient(
-        120% 90% at 15% 10%,
-        color-mix(in oklab, var(--su-clay) 7%, transparent),
-        transparent 55%
-      );
-  }
-  /* rim glow + soft ground shadow live on the STAGE, the bottom-fade mask on
-     the IMG: a mask on the same element would clip the shadows at the border
-     box (mask-clip) and paint a visible rectangle. Split, the shadow is
-     computed from the already-faded silhouette and spreads freely. */
-  .portrait-stage {
-    aspect-ratio: 779 / 1177;
-    will-change: transform;
-    filter: drop-shadow(0 0 34px color-mix(in oklab, var(--su-clay) 38%, transparent))
-      drop-shadow(0 26px 44px rgb(0 0 0 / 0.32));
-  }
-  .portrait-cut {
-    mask-image: linear-gradient(to bottom, black 84%, transparent 99%);
-  }
-  /* warm aura behind the subject — pure gradient, no blur: a filter here
-     would clip at the box edge AND smear the orbit rings inside */
-  .portrait-aura {
-    position: absolute;
-    inset: 6% 0 0;
-    background: radial-gradient(
-      48% 40% at 50% 32%,
-      color-mix(in oklab, var(--su-clay) 26%, transparent),
-      transparent 68%
-    );
-  }
-  /* orbit rings: satellites circling the architect — same motif as the
-     constellation. Pure CSS: tilted circles spinning around Z, each with
-     a glowing "agent" dot riding the ring. */
-  .orbit {
-    position: absolute;
-    left: 50%;
-    top: 44%;
-    border-radius: 50%;
-    border: 1px solid color-mix(in oklab, var(--su-clay) 45%, transparent);
-    filter: blur(0.2px);
-  }
-  .orbit::before {
-    content: '';
-    position: absolute;
-    top: -3px;
-    left: 50%;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--su-clay-bright, var(--su-clay));
-    box-shadow: 0 0 10px 2px color-mix(in oklab, var(--su-clay) 70%, transparent);
-  }
-  .orbit-a {
-    width: 118%;
-    aspect-ratio: 1;
-    transform: translate(-50%, -50%) rotateX(74deg) rotateZ(0deg);
-    animation: orbit-spin-a 21s linear infinite;
-  }
-  .orbit-b {
-    width: 96%;
-    aspect-ratio: 1;
-    border-color: color-mix(in oklab, var(--su-clay) 28%, transparent);
-    transform: translate(-50%, -50%) rotateX(78deg) rotateZ(120deg);
-    animation: orbit-spin-b 34s linear infinite reverse;
-  }
-  @keyframes orbit-spin-a {
-    from {
-      transform: translate(-50%, -50%) rotateX(74deg) rotateZ(0deg);
-    }
-    to {
-      transform: translate(-50%, -50%) rotateX(74deg) rotateZ(360deg);
-    }
-  }
-  @keyframes orbit-spin-b {
-    from {
-      transform: translate(-50%, -50%) rotateX(78deg) rotateZ(120deg);
-    }
-    to {
-      transform: translate(-50%, -50%) rotateX(78deg) rotateZ(480deg);
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .portrait-cut {
-      animation: portrait-float 7s ease-in-out infinite alternate;
-    }
-    @keyframes portrait-float {
-      from {
-        transform: translateY(0);
-      }
-      to {
-        transform: translateY(-9px);
-      }
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .verify-dot {
-      animation: pulse 2.6s infinite;
-    }
-    @keyframes pulse {
-      0% {
-        box-shadow: 0 0 0 0 var(--su-clay-ring);
-      }
-      70% {
-        box-shadow: 0 0 0 7px transparent;
-      }
-      100% {
-        box-shadow: 0 0 0 0 transparent;
-      }
-    }
-  }
-</style>
-
-<script>
-  import '../islands/hero/mount.ts';
-</script>

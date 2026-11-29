@@ -1,0 +1,28 @@
+---
+import { stackIcons, channelIcons } from '../data/stack-icons';
+
+interface Props {
+  /** an item name of src/data/stack.ts */
+  name: string;
+  size?: 32 | 40 | 48;
+}
+const { name, size = 40 } = Astro.props;
+const ic = stackIcons[name] ?? channelIcons[name];
+---
+
+{
+  ic && (
+    <span class={`ic-tile ic-tile--${size}`}>
+      <img
+        class={`ic ic-${size}${ic.cls ? ` ${ic.cls}` : ''}`}
+        data-icon={ic.icon}
+        src={`/assets/icons/${ic.icon}.svg`}
+        alt={ic.alt}
+        width={ic.w}
+        height={ic.h}
+        loading="lazy"
+        decoding="async"
+      />
+    </span>
+  )
+}

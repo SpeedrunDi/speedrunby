@@ -1,0 +1,223 @@
+---
+import { type Locale } from '../i18n/types';
+import { t as pick, useTranslations } from '../i18n/utils';
+import { process as steps, queue, type Role } from '../data/process';
+import { profile } from '../data/profile';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const initials: Record<Role, string> = {
+  orchestrator: 'OR',
+  research: 'RS',
+  code: 'CD',
+  'mcp tools': 'MT',
+  'review gate': 'RG',
+  operate: 'OP',
+};
+const seconds = (s: string) => {
+  const m = s.match(/^(?:(\d+)m\s*)?(\d+)s$/);
+  return m ? Number(m[1] ?? 0) * 60 + Number(m[2]) : 0;
+};
+const fmt = (n: number) => {
+  const s = Math.round(n);
+  return s >= 60 ? `${Math.floor(s / 60)}m ${String(s % 60).padStart(2, '0')}s` : `${s}s`;
+};
+// the resting picture: the first two steps done, the third running at 60%
+const running = 2;
+const k = 0.6;
+const total = (upTo: number, part: number) =>
+  steps.slice(0, upTo).reduce((a, s) => a + seconds(s.time), 0) + part;
+const statusWord = {
+  done: t('process.finished'),
+  work: t('process.work'),
+  open: t('process.open'),
+};
+---
+
+<section
+  class="section ground-inverse"
+  id="process"
+  data-moment="line-carries-colour"
+  aria-labelledby="process-h"
+>
+  <div class="wrap">
+    <div class="grid grid--top">
+      <div class="section-head span-7">
+        <h2 id="process-h">{t('process.title')}</h2>
+      </div>
+      <div class="span-5 start-8 proc__lede">
+        <p>{t('process.lede')}</p>
+        <a class="link" href={profile.repo} target="_blank" rel="noopener noreferrer"
+          >{t('process.link')}</a
+        >
+      </div>
+    </div>
+    <div class="ui app fill" role="img" aria-label={t('process.aria')} data-ui-pause-host>
+      <div class="app__pane app__pane--list" aria-hidden="true">
+        <div
+          class="ui ui-panel ui-win"
+          data-ui="window"
+          data-open={statusWord.open}
+          data-work={statusWord.work}
+          data-done={statusWord.done}
+        >
+          <div class="ui-win__bar">
+            <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="ui-win__crumb">
+              <img
+                class="ui-brand"
+                data-icon="claude"
+                src="/assets/icons/claude.svg"
+                alt=""
+                width="16"
+                height="16"
+              />
+              {t('process.crumb')}
+              <i>/</i>
+              <b>{t('process.queue')}</b>
+            </span>
+            <span class="ui-spacer"></span>
+          </div>
+          <div class="ui-win__body">
+            <nav class="ui-win__side" aria-hidden="true">
+              <span class="ui-win__nav is-on">{t('process.queue')}<em>{queue.length}</em></span>
+              <span class="ui-win__nav">{t('process.mine')}<em>2</em></span>
+              <span class="ui-win__nav">{t('process.waiting')}<em>5</em></span>
+              <span class="ui-win__nav">{t('process.done')}<em>3</em></span>
+              <span class="ui-win__label">{t('process.views')}</span>
+              <span class="ui-win__nav"><span class="ui-win__hash">#</span>flyway</span>
+              <span class="ui-win__nav"><span class="ui-win__hash">#</span>release</span>
+            </nav>
+            <div class="ui-win__main">
+              <div class="ui-win__cols" aria-hidden="true">
+                <span>{t('process.listLabel')}</span><span>{t('process.listTask')}</span><span
+                  >{t('process.listState')}</span
+                ><span>{t('process.listAge')}</span>
+              </div>
+              <ul class="ui-win__rows">
+                {
+                  queue.map((r) => (
+                    <li class={`ui-win__row${r.state === 'work' ? ' is-sel' : ''}`} data-row>
+                      <span class="ui-avatar" data-tone={r.tone}>
+                        {initials[r.role]}
+                      </span>
+                      <span class="ui-win__who">{r.role}</span>
+                      <span class="ui-win__sub">{pick(r.task, locale)}</span>
+                      <span
+                        class={`ui-win__st${r.state === 'done' ? ' is-done' : r.state === 'work' ? ' is-work' : ''}`}
+                        data-st
+                      >
+                        {statusWord[r.state]}
+                      </span>
+                      <span class="ui-win__age">{r.age}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app__pane app__pane--open" data-ui-loop>
+        <div class="ui ui-panel ui-pipe" data-ui="pipeline-board">
+          <div class="ui-pipe__head">
+            <svg class="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"
+              ><circle cx="4.5" cy="3.5" r="1.5"></circle><circle cx="4.5" cy="12.5" r="1.5"
+              ></circle><circle cx="11.5" cy="5" r="1.5"></circle><path
+                d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6"></path></svg
+            >
+            <span class="ui-pipe__repo">feat</span><i class="ui-pipe__slash">/</i><code
+              class="ui-pipe__ref">report-contract</code
+            >
+            <span class="ui-pipe__run">#128</span>
+            <span class="ui-spacer"></span>
+            <span class="ui-pipe__total"
+              ><svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"
+                ><circle cx="8" cy="8.5" r="5.5"></circle><path d="M8 5.5v3l2 1.25M6.5 1.75h3"
+                ></path></svg
+              ><span data-pipe-total>{fmt(total(running, k * seconds(steps[running].time)))}</span
+              ></span
+            >
+            <span
+              class="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip"
+              data-pipe-chip
+              data-done={t('process.passed')}>{t('process.running')}</span
+            >
+          </div>
+          <div class="ui-pipe__commit">
+            <span class="ui-avatar" data-tone="4">AK</span>
+            <span class="ui-pipe__msg">{t('process.commit')}</span>
+            <code class="ui-pipe__sha">a3f9c1e</code>
+            <button
+              class="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn"
+              type="button"
+              tabindex="-1"
+              data-pipe-btn
+              data-done={t('process.merged')}>{t('process.cancel')}</button
+            >
+          </div>
+          <ol class="ui-pipe__steps">
+            {
+              steps.map((s, i) => (
+                <li
+                  class={`ui-pipe__step${i < running ? ' is-done' : i === running ? ' is-run' : ''}`}
+                  data-step={s.icon + s.n}
+                  style={i === running ? `--k:${k}` : undefined}
+                >
+                  <span class="ui-pipe__ico">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                      <path d="m4.5 8.2 2.3 2.3 4.7-5" />
+                    </svg>
+                  </span>
+                  <span class="ui-pipe__name">
+                    <span class="ui-pipe__tool" aria-hidden="true">
+                      <img data-icon={s.icon} src={`/assets/icons/${s.icon}.svg`} alt="" />
+                    </span>
+                    <span class="ui-pipe__nm">{pick(s.title, locale)}</span>
+                  </span>
+                  <code class="ui-pipe__cmd">{s.cmd}</code>
+                  <span class="ui-pipe__time" data-time={s.time}>
+                    {i < running
+                      ? s.time
+                      : i === running
+                        ? fmt(k * seconds(s.time))
+                        : t('process.open')}
+                  </span>
+                  <span class="ui-pipe__bar">
+                    <i />
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+          <div class="ui-pipe__log" aria-hidden="true">
+            {
+              steps.flatMap((s, i) => [
+                <span
+                  class={`ui-pipe__line${i === running ? ' is-on' : ''}`}
+                  data-step={s.icon + s.n}
+                >
+                  <b>$</b>
+                  {s.cmd}
+                </span>,
+                ...s.log.map((l) => (
+                  <span
+                    class={`ui-pipe__line${i === running ? ' is-on' : ''}`}
+                    data-step={s.icon + s.n}
+                  >
+                    {pick(l, locale)}
+                  </span>
+                )),
+              ])
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="t-small muted proc__note">{t('process.note')}</p>
+  </div>
+</section>

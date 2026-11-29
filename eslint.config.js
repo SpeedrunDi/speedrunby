@@ -13,7 +13,16 @@ export default tseslint.config(
     plugins: { 'jsx-a11y': jsxA11y },
   },
   {
-    ignores: ['dist/', '.astro/', 'node_modules/', 'playwright-report/', 'test-results/'],
+    ignores: [
+      'dist/',
+      '.astro/',
+      'node_modules/',
+      'playwright-report/',
+      'test-results/',
+      // the design kit's files are copied unchanged and never linted
+      'public/assets/',
+      '.taste-skill/',
+    ],
   },
   {
     rules: {
@@ -24,7 +33,7 @@ export default tseslint.config(
     },
   },
   {
-    // plain browser scripts served from public/ (e.g. theme-init.js)
+    // plain browser scripts served from public/
     files: ['public/**/*.js'],
     languageOptions: {
       globals: { ...globals.browser },

@@ -1,10 +1,15 @@
 import { existsSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
+const locales = [
+  ['ru', '/'],
+  ['en', '/en/'],
+] as const;
+
 test('RU home renders with correct lang', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'ru');
-  await expect(page.locator('h1')).toContainText('Amankeldi');
+  await expect(page.locator('h1')).toContainText('Аманкелди');
 });
 
 test('EN home renders with correct lang', async ({ page }) => {
@@ -13,16 +18,14 @@ test('EN home renders with correct lang', async ({ page }) => {
   await expect(page.locator('h1')).toContainText('Amankeldi');
 });
 
-test('dark theme is the default (no data-theme attribute)', async ({ page }) => {
-  await page.emulateMedia({ colorScheme: 'dark' });
-  await page.goto('/');
-  await expect(page.locator('html')).not.toHaveAttribute('data-theme', 'light');
-});
-
-test('light OS preference applies light theme', async ({ page }) => {
+test('the site is dark-only: no theme toggle, no light override', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await expect(page.locator('html')).not.toHaveAttribute('data-theme', /.+/);
+  await expect(page.locator('#theme-toggle, [data-theme-toggle]')).toHaveCount(0);
+  const bg = await page.locator('body').evaluate((el) => getComputedStyle(el).backgroundColor);
+  const [r, g, b] = bg.match(/\d+/g)!.map(Number);
+  expect(r + g + b).toBeLessThan(150);
 });
 
 test('404 page is served and bilingual', async ({ page }) => {
@@ -36,84 +39,58 @@ test('reduced motion still shows all content', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('#about h2')).toBeAttached();
 });
 
-test('motion path: content becomes visible after reveals boot', async ({ page }) => {
-  await page.goto('/');
-  // motion boots at idle — wait for its ready signal before scrolling
-  await page.waitForFunction(() => (window as { __motionReady?: boolean }).__motionReady, null, {
-    timeout: 10_000,
+for (const [locale, path] of locales) {
+  test(`${locale}: content is readable without JavaScript`, async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto(path);
+    for (const id of ['credentials', 'experience', 'projects', 'process', 'about', 'contact']) {
+      const h2 = page.locator(`#${id} h2`).first();
+      await expect(h2).toBeVisible();
+      expect(await h2.evaluate((el) => Number(getComputedStyle(el).opacity))).toBe(1);
+    }
+    await expect(page.locator('h1')).toBeVisible();
+    await context.close();
   });
-  await page.locator('#about h2').scrollIntoViewIfNeeded();
-  await expect(page.locator('#about h2')).toBeVisible();
-  // reveal animation lasts ~1s — poll until it lands
-  await expect
-    .poll(() => page.locator('#about h2').evaluate((el) => Number(getComputedStyle(el).opacity)), {
-      timeout: 6_000,
-    })
-    .toBeGreaterThan(0.5);
-});
 
-test('instant jump to page bottom still reveals the contact section', async ({ page }) => {
-  // regression: a jump past a ScrollTrigger (End key, scroll restoration,
-  // deep-link) used to leave the contact section at opacity 0 forever
-  await page.goto('/');
-  await page.waitForFunction(() => (window as { __motionReady?: boolean }).__motionReady, null, {
-    timeout: 10_000,
+  test(`${locale}: no tilt, magnet or scroll-reveal hooks left in the page`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('[data-tilt], [data-magnet], .fade-up, .reveal-group')).toHaveCount(
+      0,
+    );
   });
-  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
-  await expect
-    .poll(
-      () => page.locator('#contact h2').evaluate((el) => Number(getComputedStyle(el).opacity)),
-      { timeout: 6_000 },
-    )
-    .toBeGreaterThan(0.5);
-});
 
-test('anchor nav scrolls to section', async ({ page }) => {
-  await page.goto('/');
-  await page.waitForFunction(() => (window as { __motionReady?: boolean }).__motionReady, null, {
-    timeout: 10_000,
+  test(`${locale}: header links reach their sections and the heading clears the header`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const links = page.locator('.nav__links a.nav__link');
+    expect(await links.count()).toBeGreaterThanOrEqual(5);
+    const ids = await links.evaluateAll((els) =>
+      els.map((el) => (el as HTMLAnchorElement).getAttribute('href')!.replace('#', '')),
+    );
+    for (const id of ids) {
+      await expect(page.locator(`section#${id}`)).toBeAttached();
+      await page.locator(`.nav__links a[href="#${id}"]`).click();
+      await expect
+        .poll(() => page.locator(`#${id}`).evaluate((el) => el.getBoundingClientRect().top), {
+          timeout: 6_000,
+        })
+        .toBeLessThan(200);
+      const headerBottom = await page
+        .locator('header.nav')
+        .evaluate((el) => el.getBoundingClientRect().bottom);
+      const headingTop = await page
+        .locator(`#${id} h2`)
+        .first()
+        .evaluate((el) => el.getBoundingClientRect().top);
+      expect(headingTop).toBeGreaterThanOrEqual(headerBottom - 1);
+    }
   });
-  await page.click('a[href="#credentials"]');
-  await expect
-    .poll(
-      () =>
-        page
-          .locator('#credentials')
-          .evaluate((el) => el.getBoundingClientRect().top < window.innerHeight),
-      { timeout: 6_000 },
-    )
-    .toBe(true);
-});
 
-test('keyboard: theme toggle is reachable and activates', async ({ page }) => {
-  await page.goto('/');
-  const toggle = page.locator('#theme-toggle');
-  await toggle.focus();
-  await expect(toggle).toBeFocused();
-  const before = await page.locator('html').getAttribute('data-theme');
-  await page.keyboard.press('Enter');
-  const after = await page.locator('html').getAttribute('data-theme');
-  expect(after).not.toBe(before);
-});
-
-test('projects: collapsed by default, toggle reveals the rest', async ({ page }) => {
-  await page.goto('/');
-  const grid = page.locator('#more-projects');
-  await expect(grid).toBeHidden();
-  const btn = page.locator('[data-projects-toggle]');
-  await btn.scrollIntoViewIfNeeded();
-  await btn.click();
-  await expect(grid).toBeVisible();
-  expect(await grid.locator('article').count()).toBeGreaterThan(5);
-  await expect(btn).toHaveAttribute('aria-expanded', 'true');
-});
-
-for (const [locale, path] of [
-  ['ru', '/'],
-  ['en', '/en/'],
-] as const) {
   test(`${locale}: Professional credential, 5+ years, no stale "4+"`, async ({ page }) => {
     await page.goto(path);
     const text = await page.locator('body').innerText();
@@ -121,31 +98,70 @@ for (const [locale, path] of [
     expect(text).toContain('Professional');
     expect(text).not.toContain('4+');
     expect(text).toContain('996/1000');
-    // the featured badge must point at the Professional Credly record
-    const badge = page.locator('aside[aria-label*="credential" i] a').first();
+    // the badge must point at the Professional Credly record
+    const badge = page.locator('a.hero__badge');
     await expect(badge).toHaveAttribute(
       'href',
       /credly\.com\/badges\/dd60585a-58e3-4f44-b569-cc3899dbed8f/,
     );
   });
 
-  test(`${locale}: experience section lists the work history`, async ({ page }) => {
+  test(`${locale}: experience section lists five entries`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('#experience')).toBeAttached();
-    expect(await page.locator('#experience li.card').count()).toBe(5);
+    expect(await page.locator('#experience ol > li').count()).toBe(5);
     await expect(page.locator('#experience')).toContainText('Odigital');
+  });
+
+  test(`${locale}: projects: the rest sit behind a disclosure`, async ({ page }) => {
+    await page.goto(path);
+    const more = page.locator('#projects details.more');
+    await expect(more.locator('ul')).toBeHidden();
+    await more.locator('summary').scrollIntoViewIfNeeded();
+    await more.locator('summary').click();
+    await expect(more.locator('ul')).toBeVisible();
+    expect(await more.locator('li').count()).toBeGreaterThan(5);
+  });
+
+  test(`${locale}: process app frame is static under reduced motion`, async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto(path);
+    const frame = page.locator('#process .app');
+    await frame.scrollIntoViewIfNeeded();
+    const snapshot = () => frame.evaluate((el) => el.innerHTML);
+    const before = await snapshot();
+    await page.waitForTimeout(4_500);
+    expect(await snapshot()).toBe(before);
+    await expect(frame.locator('.loop-pause')).toHaveCount(0);
+    await context.close();
+  });
+
+  test(`${locale}: CV link and hero actions`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('.hero a[href^="mailto:"]')).toBeVisible();
+    await expect(page.locator('.hero a[href$=".pdf"]')).toBeVisible();
+    expect(await page.locator('body').innerText()).not.toMatch(/\+\d[\d\s()-]{8,}/);
   });
 }
 
-test('CV PDFs are served as application/pdf', async ({ request }) => {
+test('CV PDFs are served as application/pdf from both locales links', async ({ page, request }) => {
   test.skip(
     !existsSync('dist/cv/Kydyraliev_CV_ru.pdf'),
-    'dist/cv missing — run `pnpm cv` after build',
+    'dist/cv missing — run `pnpm build` (public/cv is copied)',
   );
-  for (const l of ['ru', 'en']) {
-    const res = await request.get(`/cv/Kydyraliev_CV_${l}.pdf`);
-    expect(res.status()).toBe(200);
-    expect(res.headers()['content-type']).toContain('application/pdf');
+  for (const [locale, path] of locales) {
+    await page.goto(path);
+    const hrefs = await page
+      .locator('a[href$=".pdf"]')
+      .evaluateAll((els) => [...new Set(els.map((el) => (el as HTMLAnchorElement).href))]);
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) {
+      expect(href, `${locale} links its own CV`).toContain(`_${locale}.pdf`);
+      const res = await request.get(href);
+      expect(res.status(), `${locale} ${href}`).toBe(200);
+      expect(res.headers()['content-type']).toContain('application/pdf');
+    }
   }
 });
 

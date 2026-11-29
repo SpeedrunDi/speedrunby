@@ -1,7 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
@@ -27,13 +26,12 @@ export default defineConfig({
   ],
   build: {
     inlineStylesheets: 'auto',
-    assets: 'assets',
   },
   vite: {
-    plugins: [tailwindcss()],
     build: {
       // the strict CSP (script-src 'self') forbids inline scripts —
-      // never let tiny chunks get inlined into the HTML
+      // never let tiny chunks get inlined into the HTML. Astro's own output
+      // goes to /_astro/; /assets/ belongs to the design kit's plain files.
       assetsInlineLimit: 0,
     },
   },

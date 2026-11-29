@@ -13,8 +13,7 @@ export function initConsoleSignature() {
     const en = (document.documentElement.lang || 'ru').toLowerCase().startsWith('en');
 
     // Fixed mid-clay reads on both the dark AND light DevTools console
-    // background (the console theme is independent of the page theme);
-    // the pre-darkened light-theme --su-clay (#a94d2a) would be too dim.
+    // background (the console theme is independent of the page theme).
     const clay = '#e0855c';
     const mute = '#93897b';
 
@@ -22,8 +21,8 @@ export function initConsoleSignature() {
       ? 'Hi — you opened the console. Here’s the honest stack:'
       : 'Привет — ты открыл консоль. Вот честный стек:';
     const stack = en
-      ? 'Astro · vanilla three.js · strict CSP — no framework runtime on the client.'
-      : 'Astro · vanilla three.js · строгий CSP — без рантайма фреймворка на клиенте.';
+      ? 'Astro · a plain-CSS design kit · strict CSP — no framework runtime on the client.'
+      : 'Astro · дизайн-кит на чистом CSS · строгий CSP — без рантайма фреймворка на клиенте.';
     const line = en
       ? 'Building something similar? → a.kydyraliev@evogroup.ai'
       : 'Строишь похожее? → a.kydyraliev@evogroup.ai';

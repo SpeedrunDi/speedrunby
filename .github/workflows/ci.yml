@@ -95,7 +95,9 @@ jobs:
       - name: Check internal links offline
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --offline --root-dir ${{ github.workspace }}/dist --include-fragments dist
+          # dist/assets is the vendored design kit: its demo fragments and CSS comments hold
+          # placeholder paths; the pages' own links to /assets/* are still checked
+          args: --offline --root-dir ${{ github.workspace }}/dist --include-fragments --exclude-path dist/assets dist
           fail: true
 
   e2e:

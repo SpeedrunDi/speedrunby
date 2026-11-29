@@ -1,0 +1,25 @@
+/* The brand palette exactly as the design kit's start.mjs prints it (software, sharp radius, pairing "geist"). */
+:root {
+  --p-bg: #161311;
+  --p-surface: #211c17;
+  --p-ink: #f3ede4;
+  --p-muted: #bcb2a3;
+  --p-accent: #e0855c;
+  --p-accent-ink: #161311;
+  --p-action: #e0855c;
+  --p-action-ink: #161311;
+  --p-inv-bg: #f3ede4;
+  --p-inv-surface: #e1dbd3;
+  --p-inv-ink: #161311;
+  --p-inv-muted: #605c58;
+  --p-inv-accent: #161311;
+  --p-inv-accent-ink: #f3ede4;
+  --p-inv-action: #161311;
+  --p-inv-action-ink: #f3ede4;
+  --font-display: 'Geist', system-ui, sans-serif;
+  --font-text: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}

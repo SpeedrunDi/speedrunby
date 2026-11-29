@@ -1,70 +1,86 @@
 ---
 import { type Locale } from '../i18n/types';
-import { t, useTranslations } from '../i18n/utils';
+import { t as pick, useTranslations } from '../i18n/utils';
 import { experience } from '../data/experience';
-import SectionHeader from '../components/SectionHeader.astro';
+import { cvPath } from '../data/profile';
+import { stackIcons } from '../data/stack-icons';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const tr = useTranslations(locale);
+const t = useTranslations(locale);
+
+/** tools the work history itself names */
+const allText = (e: (typeof experience)[number]) =>
+  [e.highlight.en, ...e.roles.flatMap((r) => r.bullets.map((b) => b.en))].join(' ');
+const marks: [string, RegExp][] = [
+  ['Claude Code', /Claude Code/],
+  ['Java 21', /\bJava\b(?!Script)/],
+  ['Spring Boot', /Spring/],
+  ['PostgreSQL', /Postgre/],
+  ['React', /React/],
+  ['Next.js', /Next\.js/],
+  ['TypeScript', /TypeScript/],
+  ['Node.js', /Node\.js/],
+  ['Docker', /Docker/],
+];
+const strip = marks
+  .map(([name, re]) => [name, re] as const)
+  .filter(([name, re]) => stackIcons[name] && experience.some((e) => re.test(allText(e))))
+  .map(([name]) => name)
+  .slice(0, 8);
 ---
 
-<section
-  id="experience"
-  class="border-line border-t py-20 md:py-28"
-  aria-labelledby="experience-title"
->
-  <div class="container-edge">
-    <SectionHeader
-      eyebrow={tr('experience.eyebrow')}
-      title={tr('experience.title')}
-      id="experience-title"
-    />
-
-    <ol class="mt-10 space-y-4">
-      {
-        experience.map((entry) => (
-          <li class="card grid gap-5 p-6 md:grid-cols-[14rem_1fr] md:p-7">
-            <div>
-              <h3
-                class="text-ink text-lg font-semibold"
-                style="font-family: var(--font-display-active);"
-              >
-                {entry.org}
-              </h3>
-              <p class="text-clay mt-1 font-mono text-[0.7rem] tracking-[0.12em] uppercase">
-                {t(entry.period, locale)}
-              </p>
-              <p class="text-ink-3 mt-1 text-sm">
-                {entry.kind === 'education' && `${tr('experience.education')} · `}
-                {t(entry.place, locale)}
-              </p>
-            </div>
-            <div class="space-y-5">
-              {entry.summary && <p class="text-ink-2 text-sm">{t(entry.summary, locale)}</p>}
-              {entry.roles.map((role) => (
-                <div>
-                  <p class="text-ink font-semibold">
-                    {t(role.title, locale)}
-                    {role.period && (
-                      <span class="text-ink-3 ml-2 font-mono text-[0.68rem] font-normal tracking-wide">
-                        {t(role.period, locale)}
-                      </span>
-                    )}
-                  </p>
-                  <ul class="text-ink-2 mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem] marker:text-[var(--su-clay)]">
-                    {role.bullets.map((b) => (
-                      <li>{t(b, locale)}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </li>
-        ))
-      }
-    </ol>
+<section class="section" id="experience" aria-labelledby="experience-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="experience-h">
+        {t('experience.title')}
+        <span class="muted">{t('experience.lede')}</span>
+      </h2>
+    </div>
+    <div class="grid grid--top">
+      <ol class="rows exp span-7">
+        {
+          experience.map((e) => (
+            <li data-kind={e.kind}>
+              <span class="rows__name">
+                {e.org}
+                <span class="exp__role muted">
+                  {' · '}
+                  {e.kind === 'education'
+                    ? t('experience.education')
+                    : pick(e.roles[0].title, locale)}
+                </span>
+              </span>
+              <p>{pick(e.highlight, locale)}</p>
+              <span class="rows__value">{pick(e.period, locale)}</span>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="span-5 start-8 exp__aside">
+        <div
+          class="exp__panel"
+          role="img"
+          aria-label={`${t('experience.tools')}: ${strip.map((n) => stackIcons[n].alt).join(', ')}`}
+        >
+          <p class="t-label muted" aria-hidden="true">{t('experience.tools')}</p>
+          <ul class="exp__strip" aria-hidden="true">
+            {
+              strip.map((n) => (
+                <li>
+                  <Icon name={n} size={48} />
+                  <span class="t-small">{stackIcons[n].alt}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <a class="link" href={cvPath(locale)}>{t('cv.download')}</a>
+      </div>
+    </div>
   </div>
 </section>

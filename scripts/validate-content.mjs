@@ -52,16 +52,30 @@ const StackGroup = z.object({ id: z.string(), title: L, items: z.array(z.string(
 const ProcessStep = z.object({
   n: z.number().int().min(1).max(5),
   title: L,
-  body: L,
-  artifacts: z.array(z.string()).min(1),
+  cmd: z.string().min(1),
+  icon: z.string().min(1),
+  time: z.string().min(1),
+  log: z.array(L).length(2),
 });
-const Testimonial = z.object({
-  quote: L,
-  author: z.string().min(1),
-  initials: z.string().min(1).max(3),
-  role: L,
-  source: z.string(),
+const QueueRow = z.object({
+  role: z.enum(['orchestrator', 'research', 'code', 'mcp tools', 'review gate', 'operate']),
+  task: L,
+  state: z.enum(['done', 'work', 'open']),
+  age: z.string().min(1),
+  tone: z.number().int().min(1).max(5),
 });
+const Testimonial = z
+  .object({
+    quote: L,
+    excerpt: L,
+    author: z.string().min(1),
+    initials: z.string().min(1).max(3),
+    role: L,
+    source: z.string(),
+  })
+  .refine((t) => t.quote.ru.includes(t.excerpt.ru) && t.quote.en.includes(t.excerpt.en), {
+    message: 'excerpt must be a verbatim passage of the quote',
+  });
 const Expertise = z.object({
   id: z.string(),
   lead: z.literal(true).optional(),
@@ -87,6 +101,7 @@ const Experience = z.object({
   place: L,
   period: L,
   summary: L.optional(),
+  highlight: L,
   roles: z.array(ExperienceRole).min(1),
 });
 
@@ -98,7 +113,7 @@ const fail = (msg) => {
 const { projects } = await import('../src/data/projects.ts');
 const { credentials } = await import('../src/data/credentials.ts');
 const { stack } = await import('../src/data/stack.ts');
-const { process: processSteps } = await import('../src/data/process.ts');
+const { process: processSteps, queue } = await import('../src/data/process.ts');
 const { testimonials } = await import('../src/data/testimonials.ts');
 const { expertise } = await import('../src/data/expertise.ts');
 const { profile } = await import('../src/data/profile.ts');
@@ -115,6 +130,7 @@ check('projects', z.array(Project).length(18), projects);
 check('credentials', z.array(Credential).min(6), credentials);
 check('stack', z.array(StackGroup).length(5), stack);
 check('process', z.array(ProcessStep).length(5), processSteps);
+check('process queue', z.array(QueueRow).min(9), queue);
 check('testimonials', z.array(Testimonial).min(2), testimonials);
 check('expertise', z.array(Expertise).length(4), expertise);
 check('profile.stats', z.array(Stat).length(4), profile.stats);
