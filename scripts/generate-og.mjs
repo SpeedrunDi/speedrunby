@@ -12,20 +12,20 @@ const PORTRAIT = '_originals/portrait-cutout.png';
 const LOCALES = {
   ru: {
     file: 'public/og/og-ru.png',
-    eyebrow: 'VERIFIED BY ANTHROPIC',
+    eyebrow: 'CLAUDE ARCHITECT · PROFESSIONAL',
     name1: 'Amankeldi',
     name2: 'Kydyraliev',
-    sub1: 'Claude Certified Architect',
-    sub2: 'и fullstack-инженер',
+    sub1: 'Claude AI Architect · Professional',
+    sub2: '5+ лет в продакшене',
     url: 'speedrunby.pages.dev',
   },
   en: {
     file: 'public/og/og-en.png',
-    eyebrow: 'VERIFIED BY ANTHROPIC',
+    eyebrow: 'CLAUDE ARCHITECT · PROFESSIONAL',
     name1: 'Amankeldi',
     name2: 'Kydyraliev',
-    sub1: 'Claude Certified Architect',
-    sub2: '& Fullstack Engineer',
+    sub1: 'Claude AI Architect · Professional',
+    sub2: '5+ years in production',
     url: 'speedrunby.pages.dev',
   },
 };
@@ -52,7 +52,7 @@ function svg({ eyebrow, name1, name2, sub1, sub2, url }) {
   <circle cx="1050" cy="140" r="6" fill="#e0855c" fill-opacity="0.6"/>
 
   <g font-family="DejaVu Sans, Arial, sans-serif">
-    <text x="96" y="178" fill="#e0855c" font-size="25" letter-spacing="8" font-weight="600">${esc(eyebrow)}</text>
+    <text x="96" y="178" fill="#e0855c" font-size="25" letter-spacing="5" font-weight="600">${esc(eyebrow)}</text>
     <text x="92" y="296" fill="#f3ede4" font-size="100" font-weight="800">${esc(name1)}</text>
     <text x="92" y="400" fill="#e0855c" font-size="100" font-weight="800">${esc(name2)}</text>
     <text x="96" y="470" fill="#bcb2a3" font-size="35">${esc(sub1)}</text>
