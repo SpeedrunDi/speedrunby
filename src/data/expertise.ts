@@ -14,10 +14,19 @@ export const expertise: ExpertiseCard[] = [
     lead: true,
     title: { ru: 'AI и агентные системы', en: 'AI & Agentic Systems' },
     body: {
-      ru: 'Production-grade приложения на Claude: многоагентная оркестрация, дизайн инструментов и MCP, Claude Agent SDK, настройка Claude Code, управление контекстом и структурированный вывод.',
-      en: 'Production-grade Claude applications: multi-agent orchestration, tool & MCP design, the Claude Agent SDK, Claude Code configuration, context management and structured output.',
+      ru: 'Приложения на Claude: многоагентная оркестрация, дизайн инструментов и MCP, Claude Agent SDK, настройка Claude Code, управление контекстом и структурированный вывод.',
+      en: 'Applications built on Claude: multi-agent orchestration, tool & MCP design, the Claude Agent SDK, Claude Code configuration, context management and structured output.',
     },
     hints: ['Claude', 'MCP', 'Agent SDK'],
+  },
+  {
+    id: 'architecture',
+    title: { ru: 'Solution и Enterprise Architecture', en: 'Solution & Enterprise Architecture' },
+    body: {
+      ru: 'Микросервисы, мультитенантность, SSO/OIDC, интеграции с госсистемами и платёжными контурами. Веду от ТЗ и архитектуры до релиза и эксплуатации.',
+      en: 'Microservices, multi-tenancy, SSO/OIDC, integrations with government and payment systems. I take work from requirements and architecture through release and operations.',
+    },
+    hints: ['Microservices', 'OIDC', 'Integrations'],
   },
   {
     id: 'backend',

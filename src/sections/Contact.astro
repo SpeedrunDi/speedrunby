@@ -1,7 +1,7 @@
 ---
 import { type Locale } from '../i18n/types';
 import { useTranslations } from '../i18n/utils';
-import { profile } from '../data/profile';
+import { profile, cvPath } from '../data/profile';
 
 interface Props {
   locale: Locale;
@@ -60,6 +60,9 @@ const tr = useTranslations(locale);
         </svg>
         {profile.email}
       </button>
+      <a class="btn btn-ghost" href={cvPath(locale)} download data-magnet>
+        {tr('cv.download')}
+      </a>
       <a
         class="btn btn-ghost"
         href={profile.socials.telegram}

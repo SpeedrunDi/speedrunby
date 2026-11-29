@@ -1,52 +1,72 @@
-import type { L } from '../i18n/types';
+import type { L, Locale } from '../i18n/types';
+import { featuredCredential } from './credentials.ts';
+
+/** Public path of the generated CV PDF (built by scripts/build-cv.mjs). */
+export const cvPath = (locale: Locale) => `/cv/Kydyraliev_CV_${locale}.pdf`;
 
 export const profile = {
   name: 'Amankeldi Kydyraliev',
   nameShort: 'AK',
   role: {
-    ru: 'Claude Certified Architect и fullstack-инженер',
-    en: 'Claude Certified Architect & Fullstack Engineer',
+    ru: 'Claude Certified Architect – Professional · AI-архитектор',
+    en: 'Claude Certified Architect – Professional · AI Architect',
   } satisfies L,
   lede: {
-    ru: 'Проектирую и создаю production-grade приложения на Claude — многоагентная оркестрация, дизайн инструментов и MCP, Claude Agent SDK — опираясь на 4+ года разработки fullstack-систем в финтехе на Java, Spring Boot, React и Next.js.',
-    en: 'I design and build production-grade applications with Claude — multi-agent orchestration, tool & MCP design, and the Claude Agent SDK — backed by 4+ years shipping fullstack fintech systems on Java, Spring Boot, React and Next.js.',
+    ru: 'Проектирую системы вокруг Claude и пишу код вместе с агентами Claude Code. За 5+ лет вывел в прод финтех- и госинтеграционные сервисы на Java, Spring Boot, React и Next.js. Ревью-гейты, которые я предложил, стали обязательными для всей команды.',
+    en: 'I design systems around Claude and write code together with Claude Code agents. Over 5+ years I have shipped fintech and government-integration services on Java, Spring Boot, React and Next.js. The review gates I proposed are now mandatory for my whole team.',
+  } satisfies L,
+  languages: {
+    ru: 'Кыргызский — родной · Русский — свободно · Английский — B1',
+    en: 'Kyrgyz — native · Russian — fluent · English — B1',
   } satisfies L,
   location: { ru: 'Бишкек, Кыргызстан', en: 'Bishkek, Kyrgyzstan' } satisfies L,
-  company: { ru: 'Финтех · EvoGroup.ai', en: 'Fintech · EvoGroup.ai' } satisfies L,
+  company: {
+    ru: 'EvoGroup.ai · Claude AI Architect',
+    en: 'EvoGroup.ai · Claude AI Architect',
+  } satisfies L,
+  availability: {
+    ru: 'Открыт к предложениям · удалённо / гибрид',
+    en: 'Open to offers · remote / hybrid',
+  } satisfies L,
   email: 'amanmaksat0@gmail.com',
   socials: {
     github: 'https://github.com/SpeedrunDi',
     linkedin: 'https://www.linkedin.com/in/speedrunbyit/',
     telegram: 'https://t.me/speedrunby',
-    credly: 'https://www.credly.com/badges/1ff8986c-6a43-4bd9-b304-b96895b0150c/public_url',
+    credly: featuredCredential.verifyUrl!,
   },
   repo: 'https://github.com/SpeedrunDi/speedrunby',
   stats: [
     {
-      value: 4,
+      value: 5,
       suffix: '+',
-      label: { ru: 'года в продакшене', en: 'years shipping to production' },
+      label: { ru: 'лет в продакшене', en: 'years in production' },
     },
-    { value: 5, suffix: '', label: { ru: 'сертификатов Anthropic', en: 'Anthropic credentials' } },
     {
-      value: 11,
+      value: 1800,
+      suffix: '+',
+      label: { ru: 'PR смержено за 16 мес.', en: 'PRs merged in 16 months' },
+    },
+    {
+      value: 85,
+      suffix: '%',
+      label: { ru: 'коммитов сделано с агентами', en: 'of commits made with agents' },
+    },
+    {
+      value: 14,
+      prefix: '~',
       suffix: '',
-      label: { ru: 'навыков архитектора подтверждено', en: 'architect skills verified' },
+      label: { ru: 'микросервисов в проде', en: 'microservices in production' },
     },
-    {
-      value: 10,
-      suffix: '+',
-      label: { ru: 'продакшн-микросервисов', en: 'production microservices' },
-    },
-  ] as { value: number; suffix: string; label: L }[],
+  ] as { value: number; prefix?: string; suffix: string; label: L }[],
   about: [
     {
-      ru: 'Я fullstack-инженер с 4+ годами разработки и вывода в прод продакшн-систем, сейчас в финтехе в EvoGroup.ai — бэкенд на Java и Spring Boot, фронтенд на React, Next.js и TypeScript.',
-      en: "I'm a fullstack engineer with 4+ years building and shipping production systems, currently in fintech at EvoGroup.ai — backend on Java and Spring Boot, frontend on React, Next.js and TypeScript.",
+      ru: 'Я AI-архитектор и full-stack-инженер, в разработке 5+ лет. Начинал с Node.js и React, сейчас в EvoGroup.ai проектирую и строю финтех- и госинтеграционные системы на Java/Spring и React/Next.js. Веду проекты от ТЗ и архитектуры до релиза и эксплуатации.',
+      en: "I'm an AI architect and full-stack engineer with 5+ years in development. I started with Node.js and React; at EvoGroup.ai I now design and build fintech and government-integration systems on Java/Spring and React/Next.js. I take projects from requirements and architecture through release and operations.",
     },
     {
-      ru: 'В 2026 году получил сертификат Claude Certified Architect – Foundations от Anthropic — это закрепило то, на чём я фокусируюсь сейчас: проектирование надёжных production-grade AI-систем вокруг Claude.',
-      en: 'In 2026 I earned the Claude Certified Architect – Foundations credential from Anthropic, formalizing where my focus now lives: designing reliable, production-grade AI systems around Claude.',
+      ru: 'Почти весь код пишу с агентами Claude Code. Каждое изменение проходит автотесты и независимое AI-ревью кода и безопасности, мерж только после зелёного вердикта. В ноябре 2026 получил сертификат Claude Certified Architect – Professional.',
+      en: 'I write almost all my code with Claude Code agents. Every change goes through automated tests and an independent AI review of code and security, and merges only on a green verdict. In November 2026 I earned the Claude Certified Architect – Professional credential.',
     },
   ] as L[],
 };

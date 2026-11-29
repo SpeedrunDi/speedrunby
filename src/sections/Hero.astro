@@ -1,7 +1,7 @@
 ---
 import { type Locale } from '../i18n/types';
 import { t, useTranslations } from '../i18n/utils';
-import { profile } from '../data/profile';
+import { profile, cvPath } from '../data/profile';
 import BadgeCard from '../components/BadgeCard.astro';
 
 interface Props {
@@ -78,6 +78,7 @@ const tr = useTranslations(locale);
           </svg>
           {t(profile.company, locale)}
         </span>
+        <span class="pill">{t(profile.availability, locale)}</span>
         <span class="pill">EN · RU</span>
       </div>
 
@@ -103,6 +104,9 @@ const tr = useTranslations(locale);
             <path d="M12 2 4 5v6c0 5 3.4 8.5 8 10 4.6-1.5 8-5 8-10V5l-8-3Z"></path>
           </svg>
           {tr('hero.verify')}
+        </a>
+        <a class="btn btn-ghost" href={cvPath(locale)} download data-magnet>
+          {tr('cv.download')}
         </a>
         <a
           class="btn btn-ghost"

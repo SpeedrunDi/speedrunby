@@ -31,8 +31,9 @@ const tr = useTranslations(locale);
               class="text-clay font-bold tabular-nums"
               style="font-family: var(--font-display-active); font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem);"
             >
+              {s.prefix}
               <span data-counter data-to={s.value}>
-                {s.value}
+                {s.value.toLocaleString(locale)}
               </span>
               {s.suffix}
             </dd>

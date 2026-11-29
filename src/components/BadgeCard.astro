@@ -1,7 +1,7 @@
 ---
 import { type Locale } from '../i18n/types';
 import { useTranslations } from '../i18n/utils';
-import { profile } from '../data/profile';
+import { featuredCredential as cred } from '../data/credentials';
 
 interface Props {
   locale: Locale;
@@ -9,6 +9,7 @@ interface Props {
 }
 const { locale, compact = false } = Astro.props;
 const t = useTranslations(locale);
+const [titleTop, titleBottom] = cred.name.split(' – ');
 ---
 
 <aside
@@ -20,8 +21,8 @@ const t = useTranslations(locale);
   data-tilt
 >
   <img
-    src="/badges/claude-architect.webp"
-    alt="Claude Certified Architect – Foundations badge, issued by Anthropic"
+    src="/badges/claude-architect-pro.webp"
+    alt={`${cred.name} badge, issued by ${cred.issuer}`}
     width="340"
     height="340"
     loading="eager"
@@ -32,11 +33,18 @@ const t = useTranslations(locale);
     class:list={['text-ink mt-3 leading-snug font-semibold', compact ? 'text-sm' : 'text-base']}
     style="font-family: var(--font-display-active);"
   >
-    Claude Certified Architect<br />– Foundations
+    {titleTop}<br />– {titleBottom}
   </p>
   <p class="text-ink-3 mt-2 font-mono text-[0.65rem] tracking-[0.14em]">{t('badge.issuer')}</p>
+  {
+    cred.score && (
+      <p class="text-ink-2 mt-1.5 font-mono text-[0.65rem] tracking-wide">
+        {t('credentials.proctored')} · {cred.score}
+      </p>
+    )
+  }
   <a
-    href={profile.socials.credly}
+    href={cred.verifyUrl}
     target="_blank"
     rel="noopener"
     class="text-clay border-clay-ring hover:text-clay-bright mt-3 inline-flex items-center gap-1.5 border-b pb-0.5 font-mono text-[0.68rem] tracking-wider uppercase"

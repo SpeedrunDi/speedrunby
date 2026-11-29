@@ -1,0 +1,70 @@
+---
+import { type Locale } from '../i18n/types';
+import { t, useTranslations } from '../i18n/utils';
+import { experience } from '../data/experience';
+import SectionHeader from '../components/SectionHeader.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const tr = useTranslations(locale);
+---
+
+<section
+  id="experience"
+  class="border-line border-t py-20 md:py-28"
+  aria-labelledby="experience-title"
+>
+  <div class="container-edge">
+    <SectionHeader
+      eyebrow={tr('experience.eyebrow')}
+      title={tr('experience.title')}
+      id="experience-title"
+    />
+
+    <ol class="mt-10 space-y-4">
+      {
+        experience.map((entry) => (
+          <li class="card grid gap-5 p-6 md:grid-cols-[14rem_1fr] md:p-7">
+            <div>
+              <h3
+                class="text-ink text-lg font-semibold"
+                style="font-family: var(--font-display-active);"
+              >
+                {entry.org}
+              </h3>
+              <p class="text-clay mt-1 font-mono text-[0.7rem] tracking-[0.12em] uppercase">
+                {t(entry.period, locale)}
+              </p>
+              <p class="text-ink-3 mt-1 text-sm">
+                {entry.kind === 'education' && `${tr('experience.education')} · `}
+                {t(entry.place, locale)}
+              </p>
+            </div>
+            <div class="space-y-5">
+              {entry.summary && <p class="text-ink-2 text-sm">{t(entry.summary, locale)}</p>}
+              {entry.roles.map((role) => (
+                <div>
+                  <p class="text-ink font-semibold">
+                    {t(role.title, locale)}
+                    {role.period && (
+                      <span class="text-ink-3 ml-2 font-mono text-[0.68rem] font-normal tracking-wide">
+                        {t(role.period, locale)}
+                      </span>
+                    )}
+                  </p>
+                  <ul class="text-ink-2 mt-2 list-disc space-y-1.5 pl-5 text-[0.95rem] marker:text-[var(--su-clay)]">
+                    {role.bullets.map((b) => (
+                      <li>{t(b, locale)}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

@@ -1,6 +1,6 @@
 # speedrunby
 
-> Personal portfolio of **Amankeldi Kydyraliev** — Claude Certified Architect & fullstack engineer.
+> Personal portfolio of **Amankeldi Kydyraliev** — AI architect, Claude Certified Architect – Professional.
 > **Live: [speedrunby.pages.dev](https://speedrunby.pages.dev)**
 
 Bilingual (RU default / EN), dark-first theming, a lazy WebGL hero and a hard
@@ -85,7 +85,7 @@ photos, CV data, personal branding — is © the author, all rights reserved.
 
 ## По-русски (кратко)
 
-Личное портфолио: Claude Certified Architect и fullstack-инженер. Двуязычный
+Личное портфолио: AI-архитектор, Claude Certified Architect – Professional. Двуязычный
 статический сайт на Astro 6 с WebGL-констелляцией «оркестрации агентов»,
 2.5D-параллаксом портрета и жёсткими бюджетами производительности
 (Lighthouse ≥ 95 на каждый PR). Репозиторий — сам по себе часть портфолио:

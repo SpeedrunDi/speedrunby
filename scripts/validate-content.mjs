@@ -1,6 +1,6 @@
 // Prebuild content validation (CI job: quality).
 // Zod-parses every data module: both locales non-empty on every L<>,
-// exactly 15 projects, Anthropic credentials carry a verify URL.
+// exactly 18 projects, Anthropic credentials carry a verify URL.
 // Confidentiality grep lives in check-confidential.mjs (post-build).
 import { z } from 'zod';
 
@@ -38,6 +38,11 @@ const Credential = z
     validTo: L.optional(),
     skills: z.array(z.string()).optional(),
     featured: z.literal(true).optional(),
+    score: z
+      .string()
+      .regex(/^\d+\/\d+$/)
+      .optional(),
+    validUntil: z.string().optional(),
   })
   .refine((c) => c.issuer !== 'Anthropic' || !!c.verifyUrl, {
     message: 'Anthropic credentials must carry a public verify URL (Credly or LinkedIn fallback)',
@@ -64,7 +69,26 @@ const Expertise = z.object({
   body: L,
   hints: z.array(z.string()).min(1),
 });
-const Stat = z.object({ value: z.number(), suffix: z.string(), label: L });
+const Stat = z.object({
+  value: z.number(),
+  prefix: z.string().optional(),
+  suffix: z.string(),
+  label: L,
+});
+const ExperienceRole = z.object({
+  title: L,
+  period: L.optional(),
+  bullets: z.array(L).min(1).max(4),
+});
+const Experience = z.object({
+  id: z.string().min(1),
+  kind: z.enum(['work', 'education']),
+  org: z.string().min(1),
+  place: L,
+  period: L,
+  summary: L.optional(),
+  roles: z.array(ExperienceRole).min(1),
+});
 
 const fail = (msg) => {
   console.error(`✗ validate-content: ${msg}`);
@@ -78,6 +102,7 @@ const { process: processSteps } = await import('../src/data/process.ts');
 const { testimonials } = await import('../src/data/testimonials.ts');
 const { expertise } = await import('../src/data/expertise.ts');
 const { profile } = await import('../src/data/profile.ts');
+const { experience } = await import('../src/data/experience.ts');
 
 const check = (name, schema, value) => {
   const r = schema.safeParse(value);
@@ -86,13 +111,14 @@ const check = (name, schema, value) => {
   else console.log(`✓ ${name}`);
 };
 
-check('projects', z.array(Project).length(15), projects);
+check('projects', z.array(Project).length(18), projects);
 check('credentials', z.array(Credential).min(6), credentials);
-check('stack', z.array(StackGroup).length(4), stack);
+check('stack', z.array(StackGroup).length(5), stack);
 check('process', z.array(ProcessStep).length(5), processSteps);
 check('testimonials', z.array(Testimonial).min(2), testimonials);
-check('expertise', z.array(Expertise).length(3), expertise);
+check('expertise', z.array(Expertise).length(4), expertise);
 check('profile.stats', z.array(Stat).length(4), profile.stats);
+check('experience', z.array(Experience).length(5), experience);
 check('profile.about', z.array(L).min(2), profile.about);
 
 if (process.exitCode) {

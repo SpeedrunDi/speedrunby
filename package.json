@@ -19,6 +19,7 @@
     "prebuild": "node scripts/generate-og.mjs",
     "og": "node scripts/generate-og.mjs",
     "validate": "node scripts/validate-content.mjs",
+    "cv": "node scripts/build-cv.mjs",
     "check:confidential": "node scripts/check-confidential.mjs"
   },
   "dependencies": {
@@ -52,6 +53,6 @@
     "typescript-eslint": "^8.62.1"
   },
   "packageManager": "pnpm@10.34.4",
-  "description": "Personal portfolio of Amankeldi Kydyraliev — Claude Certified Architect & fullstack engineer",
+  "description": "Personal portfolio of Amankeldi Kydyraliev — AI architect, Claude Certified Architect – Professional",
   "license": "MIT"
 }

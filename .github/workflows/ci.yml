@@ -37,7 +37,12 @@ jobs:
           node-version-file: .node-version
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: PDF text extraction for the confidentiality check
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: pnpm build
+      - name: Generate CV PDFs
+        run: pnpm cv
       - name: Confidentiality invariant (post-build)
         run: node scripts/check-confidential.mjs
         env:

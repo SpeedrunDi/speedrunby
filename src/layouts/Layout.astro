@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import { type Locale, LOCALES, DEFAULT_LOCALE } from '../i18n/types';
 import { localePath, useTranslations } from '../i18n/utils';
+import { profile } from '../data/profile';
+import { featuredCredential, foundationsCredential } from '../data/credentials';
 
 interface Props {
   locale: Locale;
@@ -20,28 +22,42 @@ const ogImage = new URL(`/og/og-${locale}.png`, site);
 const ogLocale = locale === 'ru' ? 'ru_RU' : 'en_US';
 const ogLocaleAlt = locale === 'ru' ? 'en_US' : 'ru_RU';
 
+const anthropic = { '@type': 'Organization', name: 'Anthropic', url: 'https://www.anthropic.com' };
+const credentialLd = (c: typeof featuredCredential) => ({
+  '@type': 'EducationalOccupationalCredential',
+  name: c.name,
+  credentialCategory: 'certification',
+  recognizedBy: anthropic,
+  url: c.verifyUrl,
+  ...(c.validUntil && { validUntil: c.validUntil }),
+});
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Person',
       '@id': `${site}#person`,
-      name: 'Amankeldi Kydyraliev',
-      jobTitle: 'Claude Certified Architect & Fullstack Engineer',
+      name: profile.name,
+      jobTitle: 'Claude AI Architect',
       url: site.toString(),
-      worksFor: { '@type': 'Organization', name: 'EvoGroup' },
+      worksFor: { '@type': 'Organization', name: 'EvoGroup.ai' },
       address: { '@type': 'PostalAddress', addressLocality: 'Bishkek', addressCountry: 'KG' },
       sameAs: [
-        'https://github.com/SpeedrunDi',
-        'https://www.linkedin.com/in/speedrunbyit/',
-        'https://www.credly.com/badges/1ff8986c-6a43-4bd9-b304-b96895b0150c/public_url',
-        'https://t.me/speedrunby',
+        profile.socials.github,
+        profile.socials.linkedin,
+        profile.socials.telegram,
+        featuredCredential.verifyUrl,
+        foundationsCredential.verifyUrl,
       ],
+      hasCredential: [credentialLd(featuredCredential), credentialLd(foundationsCredential)],
       knowsAbout: [
         'AI System Design',
         'Multi-Agent Orchestration',
+        'Claude Code',
         'Claude Agent SDK',
         'Model Context Protocol',
+        'Enterprise Architecture',
         'Java',
         'Spring Boot',
         'React',

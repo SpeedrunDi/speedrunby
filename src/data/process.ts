@@ -31,19 +31,19 @@ export const process: ProcessStep[] = [
     n: 3,
     title: { ru: 'Guardrails', en: 'Guardrails' },
     body: {
-      ru: 'Надёжность закладывается заранее: схемы structured output, permission-режимы, поверхность prompt-injection, эвалы на ключевые сценарии.',
-      en: 'Reliability is designed in: structured-output schemas, permission modes, the prompt-injection surface, evals for the critical paths.',
+      ru: 'Надёжность закладывается заранее: схемы structured output, permission-режимы, поверхность prompt-injection, эвалы на ключевые сценарии. Два ревью-гейта обязательны: аудит плана до работ и ревью диффа до пуша.',
+      en: 'Reliability is designed in: structured-output schemas, permission modes, the prompt-injection surface, evals for the critical paths. Two review gates are mandatory: a plan audit before work and a diff review before push.',
     },
-    artifacts: ['output schemas', 'permission modes', 'evals'],
+    artifacts: ['plan audit', 'diff review', 'permission modes', 'evals'],
   },
   {
     n: 4,
     title: { ru: 'Сборка', en: 'Build' },
     body: {
-      ru: 'Строю через Claude Code: воркфлоу с сабагентами, хуки как гейты качества, ревью-агенты в CI. Этот сайт собран ровно так — репозиторий открыт.',
-      en: 'I build with Claude Code: subagent workflows, hooks as quality gates, review agents in CI. This site was built exactly this way — the repo is open.',
+      ru: 'Строю через Claude Code: параллельные потоки, каждый в своём worktree, сабагенты и хуки как гейты качества. До пуша автотесты и независимое AI-ревью кода и безопасности, мерж только после зелёного вердикта. Этот сайт собран так же, репозиторий открыт.',
+      en: 'I build with Claude Code: parallel streams, each in its own worktree, with subagents and hooks as quality gates. Before the push come automated tests and an independent AI review of code and security; merge only on a green verdict. This site was built the same way, and the repo is open.',
     },
-    artifacts: ['Claude Code', 'subagents', 'hooks', 'CI review'],
+    artifacts: ['worktrees', 'subagents', 'hooks', 'AI review'],
   },
   {
     n: 5,
