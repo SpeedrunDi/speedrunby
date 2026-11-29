@@ -1,7 +1,9 @@
 ---
-import '../styles/global.css';
+import paletteCss from '../styles/palette.css?raw';
+import fontsCss from '../styles/fonts.css?raw';
+import pageCss from '../styles/page.css?raw';
 import { type Locale, LOCALES, DEFAULT_LOCALE } from '../i18n/types';
-import { localePath, useTranslations } from '../i18n/utils';
+import { localePath } from '../i18n/utils';
 import { profile } from '../data/profile';
 import { featuredCredential, foundationsCredential } from '../data/credentials';
 
@@ -9,12 +11,10 @@ interface Props {
   locale: Locale;
   title: string;
   description: string;
-  /** path of this page inside its locale, e.g. '' for home, '404' for the 404 page */
   noindex?: boolean;
 }
 
 const { locale, title, description, noindex = false } = Astro.props;
-const t = useTranslations(locale);
 
 const site = Astro.site!;
 const canonical = new URL(Astro.url.pathname, site);
@@ -77,11 +77,17 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html
+  lang={locale}
+  data-type="software"
+  data-radius="sharp"
+  data-ground="sand"
+  data-buttons="arrow"
+  data-motion
+>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script src="/theme-init.js" is:inline></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -123,10 +129,43 @@ const jsonLd = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161311" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f1e9" />
+    {/* dark only: the page ground is the brand's --p-bg */}
+    <meta name="theme-color" content="#161311" />
+    <meta name="color-scheme" content="dark" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="generator" content={Astro.generator} />
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
+
+    {
+      /* no font preload: on a slow link two font files compete with the blocking CSS and delay first paint; font-display: swap covers the gap */
+    }
+
+    {
+      /* the design kit, plain files in the kit's own tree (see public/assets); order as the kit asks */
+    }
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <style is:inline set:html={`${paletteCss}\n${fontsCss}`}></style>
+    <link rel="stylesheet" href="/assets/ui/base.css" />
+    <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
+    <link rel="stylesheet" href="/assets/ui/pipeline-board/fragment.css" />
+    <style is:inline set:html={pageCss}></style>
+
+    {
+      /* the kit's two inline head scripts, as files (the CSP is script-src 'self'); synchronous, before first paint */
+    }
+    <script src="/assets/m-enter.js" is:inline></script>
+    <script src="/assets/backgrounds/backgrounds.js" is:inline></script>
+    <script src="/assets/mo-js.js" is:inline></script>
+    <link rel="modulepreload" href="/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/moments/lib.js" />
+    <link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js" />
+    <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
 
     {/* '<' escaped so data can never form a premature </script> close */}
     <script
@@ -136,25 +175,11 @@ const jsonLd = {
     />
   </head>
   <body>
-    <a href="#main" class="sr-skip">{t('a11y.skip')}</a>
     <slot />
+    <script type="module" src="/assets/system.js" is:inline></script>
+    <script type="module" src="/assets/layout/layout.js" is:inline></script>
     <script>
       import '../scripts/ui.ts';
-
-      // Motion loads at idle so GSAP/Lenis never compete with LCP.
-      // Fail-safe: if the chunk cannot load, unhide everything.
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduced && document.documentElement.classList.contains('js-motion')) {
-        const boot = () =>
-          import('../scripts/motion.ts').catch(() => {
-            document.documentElement.classList.remove('js-motion');
-          });
-        if ('requestIdleCallback' in window) {
-          requestIdleCallback(() => boot(), { timeout: 2000 });
-        } else {
-          setTimeout(boot, 350);
-        }
-      }
     </script>
   </body>
 </html>

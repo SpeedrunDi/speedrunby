@@ -1,0 +1,93 @@
+---
+import { type Locale } from '../i18n/types';
+import { useTranslations } from '../i18n/utils';
+import { cvPath, profile } from '../data/profile';
+import Arrow from '../components/Arrow.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const pages = [
+  ['credentials', t('nav.credentials')],
+  ['experience', t('nav.experience')],
+  ['projects', t('nav.projects')],
+  ['process', t('nav.process')],
+  ['about', t('nav.about')],
+  ['contact', t('nav.contact')],
+] as const;
+const links = [
+  ['GitHub', profile.socials.github],
+  ['LinkedIn', profile.socials.linkedin],
+  ['Telegram', profile.socials.telegram],
+  ['Credly', profile.socials.credly],
+] as const;
+---
+
+<footer class="footer closing footer--dark ground-inverse" id="close" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">{t('contact.closeTitle')}</h2>
+        <p>{t('contact.closeLine')}</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href={`mailto:${profile.email}`}
+        >{t('hero.email')}<Arrow /></a
+      >
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"
+            ><span class="mark" data-mark="arc" aria-hidden="true"></span>{profile.name}</a
+          >
+          <p class="footer__lede">{t('footer.lede')}</p>
+        </div>
+        <div class="span-2 start-7 footer__col">
+          <h3>{t('footer.site')}</h3>
+          <ul>
+            {
+              pages.map(([id, label]) => (
+                <li>
+                  <a href={`#${id}`}>{label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>{t('footer.links')}</h3>
+          <ul>
+            {
+              links.map(([label, href]) => (
+                <li>
+                  <a href={href} target="_blank" rel="noopener noreferrer">
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>{t('footer.contact')}</h3>
+          <ul>
+            <li><a href={`mailto:${profile.email}`}>{profile.email}</a></li>
+            <li><a href={cvPath(locale)}>{t('cv.download')}</a></li>
+            <li>
+              <a href={profile.repo} target="_blank" rel="noopener noreferrer"
+                >{t('footer.source')}</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 {profile.name} &nbsp; {t('footer.nda')} &nbsp; {t('footer.updated')}</span
+        >
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>

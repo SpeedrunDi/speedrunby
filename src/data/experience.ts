@@ -14,6 +14,8 @@ export interface ExperienceEntry {
   place: L;
   period: L;
   summary?: L;
+  /** one or two sentences for the site's list; the CV keeps the full bullets */
+  highlight: L;
   roles: ExperienceRole[];
 }
 
@@ -25,6 +27,10 @@ export const experience: ExperienceEntry[] = [
     org: 'EvoGroup.ai',
     place: { ru: 'Бишкек', en: 'Bishkek' },
     period: { ru: '06.2025 — н. в.', en: '06.2025 — present' },
+    highlight: {
+      ru: 'Claude AI Architect с 05.2026, до этого Full-Stack Engineer. 85% из 9 600+ моих коммитов сделаны с агентами; ревью-гейты, которые я предложил, обязательны для всей команды.',
+      en: 'Claude AI Architect since 05.2026, Full-Stack Engineer before. 85% of my 9,600+ commits were made with agents; the review gates I proposed are mandatory for the whole team.',
+    },
     summary: {
       ru: 'Продуктовая IT-компания: финтех, госинтеграции и автоматизация бизнеса.',
       en: 'Product IT company: fintech, government integrations and business automation.',
@@ -82,6 +88,10 @@ export const experience: ExperienceEntry[] = [
     org: 'CodeNest Freelance Team',
     place: { ru: 'удалённо', en: 'remote' },
     period: { ru: '08.2023 — 01.2025', en: '08.2023 — 01.2025' },
+    highlight: {
+      ru: 'Frontend и full-stack: образовательная платформа, сайты для e-commerce и маркетинга на React, Next.js и Vue 3.',
+      en: 'Frontend and full-stack: an education platform and e-commerce and marketing sites on React, Next.js and Vue 3.',
+    },
     summary: {
       ru: 'Распределённая команда, заказная разработка для образования, e-commerce и маркетинга.',
       en: 'A distributed team doing custom development for education, e-commerce and marketing.',
@@ -108,6 +118,10 @@ export const experience: ExperienceEntry[] = [
     org: 'Odigital',
     place: { ru: 'Бишкек', en: 'Bishkek' },
     period: { ru: '02.2023 — 09.2023', en: '02.2023 — 09.2023' },
+    highlight: {
+      ru: 'Запустил с нуля 3 продукта, ещё 3 проекта доработал и ускорил. Менторил стажёров.',
+      en: 'Launched 3 products from scratch and improved and sped up 3 more. Mentored interns.',
+    },
     roles: [
       {
         title: { ru: 'Frontend Developer', en: 'Frontend Developer' },
@@ -130,6 +144,10 @@ export const experience: ExperienceEntry[] = [
     org: 'Upwork, Kwork',
     place: { ru: 'удалённо', en: 'remote' },
     period: { ru: '11.2021 — 01.2023', en: '11.2021 — 01.2023' },
+    highlight: {
+      ru: '10+ коммерческих проектов: Node.js, Express и MongoDB на сервере, React и Vue на клиенте.',
+      en: '10+ commercial projects: Node.js, Express and MongoDB on the server, React and Vue on the client.',
+    },
     summary: {
       ru: 'Заказная разработка параллельно с учёбой в Attractor School.',
       en: 'Custom development alongside my studies at Attractor School.',
@@ -152,6 +170,10 @@ export const experience: ExperienceEntry[] = [
     org: 'Attractor School',
     place: { ru: 'Бишкек', en: 'Bishkek' },
     period: { ru: '11.2021 — 01.2023', en: '11.2021 — 01.2023' },
+    highlight: {
+      ru: 'Full-Stack JavaScript Developer. Средний балл 98/100.',
+      en: 'Full-Stack JavaScript Developer. Average grade 98/100.',
+    },
     roles: [
       {
         title: { ru: 'Full-Stack JavaScript Developer', en: 'Full-Stack JavaScript Developer' },

@@ -1,17 +1,20 @@
 ---
+// Kind: software (a developer's portfolio). Deal, from the design-taste-frontend kit:
+//   hero collage (the portrait cut-out stands in the lit grain-gradient ground, the Pro badge in the note slot),
+//   nav nav-centre, footer footer-dark, close close-type, rhythm dark-band (the Process section),
+//   buttons arrow, mark arc, type pairing geist (the kit's only Cyrillic-capable face we use),
+//   ground sand, effect grain-gradient (hero), moments line-carries-colour (Process) and word-highlight (About).
+// Order: Hero, Credentials, Experience, Projects, Process, About, Contact; the close is the footer.
 import { type Locale } from '../i18n/types';
 import Header from '../sections/Header.astro';
 import Hero from '../sections/Hero.astro';
-import About from '../sections/About.astro';
-import Experience from '../sections/Experience.astro';
-import Expertise from '../sections/Expertise.astro';
-import ClaudeProcess from '../sections/ClaudeProcess.astro';
 import Credentials from '../sections/Credentials.astro';
-import Stack from '../sections/Stack.astro';
+import Experience from '../sections/Experience.astro';
 import Projects from '../sections/Projects.astro';
-import Testimonials from '../sections/Testimonials.astro';
+import Process from '../sections/Process.astro';
+import About from '../sections/About.astro';
 import Contact from '../sections/Contact.astro';
-import Footer from '../sections/Footer.astro';
+import Closing from '../sections/Closing.astro';
 
 interface Props {
   locale: Locale;
@@ -20,16 +23,13 @@ const { locale } = Astro.props;
 ---
 
 <Header locale={locale} />
-<main id="main">
+<main id="top">
   <Hero locale={locale} />
-  <About locale={locale} />
-  <Experience locale={locale} />
-  <Expertise locale={locale} />
-  <ClaudeProcess locale={locale} />
   <Credentials locale={locale} />
-  <Stack locale={locale} />
+  <Experience locale={locale} />
   <Projects locale={locale} />
-  <Testimonials locale={locale} />
+  <Process locale={locale} />
+  <About locale={locale} />
   <Contact locale={locale} />
 </main>
-<Footer locale={locale} />
+<Closing locale={locale} />
