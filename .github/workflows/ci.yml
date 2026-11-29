@@ -43,6 +43,15 @@ jobs:
       - run: pnpm build
       - name: Generate CV PDFs
         run: pnpm cv
+      - name: Committed CV PDFs are up to date
+        run: |
+          for f in Kydyraliev_CV_ru.pdf Kydyraliev_CV_en.pdf; do
+            git show "HEAD:public/cv/$f" > "/tmp/committed-$f"
+            if ! diff -q <(pdftotext "/tmp/committed-$f" -) <(pdftotext "public/cv/$f" -) >/dev/null; then
+              echo "::error::public/cv/$f is stale — run 'pnpm build && pnpm cv' and commit public/cv/"
+              exit 1
+            fi
+          done
       - name: Confidentiality invariant (post-build)
         run: node scripts/check-confidential.mjs
         env:

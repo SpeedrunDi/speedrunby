@@ -1,9 +1,11 @@
 // Renders the CV print pages (dist/cv/index.html, dist/en/cv/index.html) to
 // PDF with Playwright's Chromium. Run after `astro build`:
 //   pnpm build && pnpm cv
-// Output: dist/cv/Kydyraliev_CV_{ru,en}.pdf (served at /cv/...).
+// Output: dist/cv/Kydyraliev_CV_{ru,en}.pdf, mirrored to public/cv/ which is
+// committed: Cloudflare Pages runs only `pnpm build`, so the PDFs must ship from
+// public/. CI regenerates them and fails if the committed text is stale.
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs';
+import { copyFileSync, createReadStream, existsSync, mkdirSync, statSync } from 'node:fs';
 import { extname, join, normalize, resolve, sep } from 'node:path';
 import { chromium } from '@playwright/test';
 
@@ -54,6 +56,7 @@ const jobs = [
 const browser = await chromium.launch();
 try {
   mkdirSync(join(DIST, 'cv'), { recursive: true });
+  mkdirSync(resolve('public', 'cv'), { recursive: true });
   for (const job of jobs) {
     const page = await browser.newPage();
     await page.goto(`http://127.0.0.1:${port}${job.path}`, { waitUntil: 'networkidle' });
@@ -61,6 +64,7 @@ try {
     const out = join(DIST, 'cv', job.out);
     await page.pdf({ path: out, format: 'A4', printBackground: true, preferCSSPageSize: true });
     await page.close();
+    copyFileSync(out, resolve('public', 'cv', job.out));
     console.log('cv:', out);
   }
 } finally {
