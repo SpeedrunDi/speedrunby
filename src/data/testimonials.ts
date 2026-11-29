@@ -21,12 +21,12 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote: {
-      ru: 'С удовольствием рекомендую Аманкелди на позицию Frontend Developer. Работая с ним в Oracle Digital, я убедился в его высоком профессионализме и исключительных навыках. Внимание к деталям и ответственность заметно улучшили функциональность и производительность наших приложений — и он отличный командный игрок, который вдохновляет всех вокруг.',
-      en: "I'm glad to recommend Amankeldi for a Frontend Developer role. Working with him at Oracle Digital, I saw real professionalism and exceptional skill. His attention to detail and sense of responsibility markedly improved our applications' functionality and performance — and he's an excellent team player who lifts everyone around him.",
+      ru: 'С удовольствием рекомендую Аманкелди на позицию Frontend Developer. Работая с ним в Odigital, я убедился в его высоком профессионализме и исключительных навыках. Внимание к деталям и ответственность заметно улучшили функциональность и производительность наших приложений — и он отличный командный игрок, который вдохновляет всех вокруг.',
+      en: "I'm glad to recommend Amankeldi for a Frontend Developer role. Working with him at Odigital, I saw real professionalism and exceptional skill. His attention to detail and sense of responsibility markedly improved our applications' functionality and performance — and he's an excellent team player who lifts everyone around him.",
     },
     author: 'Baktiyar Jakshylykov',
     initials: 'BJ',
-    role: { ru: 'Oracle Digital', en: 'Oracle Digital' },
+    role: { ru: 'Odigital', en: 'Odigital' },
     source: 'LinkedIn',
   },
 ];

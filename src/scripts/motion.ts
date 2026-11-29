@@ -127,7 +127,7 @@ function initCounters() {
       ease: 'power2.out',
       scrollTrigger: { trigger: el, start: 'top 88%', once: true },
       onUpdate: () => {
-        el.textContent = String(Math.round(state.value));
+        el.textContent = Math.round(state.value).toLocaleString(document.documentElement.lang);
       },
     });
   });

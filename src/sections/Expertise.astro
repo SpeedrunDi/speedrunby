@@ -13,6 +13,8 @@ const tr = useTranslations(locale);
 const icons: Record<string, string> = {
   'ai-agentic':
     '<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M12 7.4v4M12 11.4 6.6 16M12 11.4 17.4 16"/>',
+  architecture:
+    '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="8.5" y="14" width="7" height="7" rx="1"/><path d="M6.5 10v2.5h11V10M12 12.5V14"/>',
   backend:
     '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
   frontend: '<path d="m8 9-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/>',
@@ -30,7 +32,7 @@ const icons: Record<string, string> = {
       title={tr('expertise.title')}
       id="expertise-title"
     />
-    <div class="reveal-group mt-10 grid gap-4 md:grid-cols-3">
+    <div class="reveal-group mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
       {
         expertise.map((card) => (
           <article
