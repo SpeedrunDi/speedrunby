@@ -37,3 +37,6 @@ _originals/
 
 # jetbrains setting folder
 .idea/
+
+# design skill working dir
+.taste-skill/
