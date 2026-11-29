@@ -138,7 +138,10 @@ for (const [locale, path] of [
 }
 
 test('CV PDFs are served as application/pdf', async ({ request }) => {
-  test.skip(!existsSync('dist/cv'), 'dist/cv missing — run `pnpm cv` after build');
+  test.skip(
+    !existsSync('dist/cv/Kydyraliev_CV_ru.pdf'),
+    'dist/cv missing — run `pnpm cv` after build',
+  );
   for (const l of ['ru', 'en']) {
     const res = await request.get(`/cv/Kydyraliev_CV_${l}.pdf`);
     expect(res.status()).toBe(200);

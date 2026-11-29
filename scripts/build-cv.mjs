@@ -4,7 +4,7 @@
 // Output: dist/cv/Kydyraliev_CV_{ru,en}.pdf (served at /cv/...).
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, mkdirSync, statSync } from 'node:fs';
-import { extname, join, normalize, resolve } from 'node:path';
+import { extname, join, normalize, resolve, sep } from 'node:path';
 import { chromium } from '@playwright/test';
 
 const DIST = resolve('dist');
@@ -31,7 +31,7 @@ const MIME = {
 const server = createServer((req, res) => {
   const path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
   let file = normalize(join(DIST, path));
-  if (!file.startsWith(DIST)) {
+  if (file !== DIST && !file.startsWith(DIST + sep)) {
     res.writeHead(403).end();
     return;
   }

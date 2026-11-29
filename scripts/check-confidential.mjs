@@ -55,6 +55,10 @@ const pdfs = existsSync('dist/cv')
       .filter((f) => f.endsWith('.pdf'))
       .map((f) => join('dist/cv', f))
   : [];
+if (process.env.CI && pdfs.length === 0) {
+  console.error('✗ no CV PDFs in dist/cv — run `pnpm cv` before this check. Failing closed in CI.');
+  process.exit(1);
+}
 let hasPdftotext = true;
 if (pdfs.length > 0) {
   try {

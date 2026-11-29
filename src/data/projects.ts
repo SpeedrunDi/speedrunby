@@ -52,8 +52,8 @@ export const projects: Project[] = [
     status: 'production',
     confidential: true,
     description: {
-      ru: 'Задача: заменить разрозненные обращения от станций единой системой техподдержки. Стек: Java, Spring Boot, React, SSO, мобильное приложение техника. Результат: 200+ станций и около 350 пользователей, заявки по QR, диспетчерская, эскалации и SLA-отчёты.',
-      en: 'Task: replace scattered requests from stations with one support system. Stack: Java, Spring Boot, React, SSO, a technician mobile app. Result: 200+ stations and about 350 users, QR-based tickets, a dispatcher console, escalations and SLA reports.',
+      ru: 'Задача: заменить разрозненные обращения от станций единой системой техподдержки. Стек: Java, Spring Boot, React, SSO, мобильное приложение техника. Результат: заявки по QR, диспетчерская, эскалации и SLA-отчёты.',
+      en: 'Task: replace scattered requests from stations with one support system. Stack: Java, Spring Boot, React, SSO, a technician mobile app. Result: QR-based tickets, a dispatcher console, escalations and SLA reports.',
     },
     tags: ['Java', 'Spring Boot', 'React', 'SSO', 'SLA'],
   },
