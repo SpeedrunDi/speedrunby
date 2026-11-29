@@ -157,6 +157,7 @@ test('CV PDFs are served as application/pdf from both locales links', async ({ p
       .evaluateAll((els) => [...new Set(els.map((el) => (el as HTMLAnchorElement).href))]);
     expect(hrefs.length).toBeGreaterThan(0);
     for (const href of hrefs) {
+      expect(href, `${locale} links its own CV`).toContain(`_${locale}.pdf`);
       const res = await request.get(href);
       expect(res.status(), `${locale} ${href}`).toBe(200);
       expect(res.headers()['content-type']).toContain('application/pdf');

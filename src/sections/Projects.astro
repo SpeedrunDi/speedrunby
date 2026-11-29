@@ -9,6 +9,8 @@ interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
+// data keeps one RU string for an ongoing project; localize it here
+const years = (y: string) => (locale === 'en' ? y.replace('н.в.', 'present') : y);
 const t = useTranslations(locale);
 const flagships = projects.filter((p) => p.flagship);
 const rest = projects.filter((p) => !p.flagship);
@@ -37,7 +39,7 @@ const status = (s: 'production' | 'in-dev') =>
               <p class="proj__name">{p.name}</p>
               <p>{result(pick(p.description, locale))}</p>
               <p class="t-small muted proj__meta">
-                {pick(p.category, locale)} · {p.years} · {status(p.status)}
+                {pick(p.category, locale)} · {years(p.years)} · {status(p.status)}
               </p>
             </div>
             <div
@@ -70,7 +72,7 @@ const status = (s: 'production' | 'in-dev') =>
               <p class="t-small muted">
                 {pick(p.category, locale)} · {p.tags.slice(0, 4).join(', ')}
               </p>
-              <span class="rows__value">{p.years}</span>
+              <span class="rows__value">{years(p.years)}</span>
             </li>
           ))
         }
