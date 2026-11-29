@@ -15,6 +15,10 @@ export const profile = {
     ru: 'Проектирую системы вокруг Claude и пишу код вместе с агентами Claude Code. За 5+ лет вывел в прод финтех- и госинтеграционные сервисы на Java, Spring Boot, React и Next.js. Ревью-гейты, которые я предложил, стали обязательными для всей команды.',
     en: 'I design systems around Claude and write code together with Claude Code agents. Over 5+ years I have shipped fintech and government-integration services on Java, Spring Boot, React and Next.js. The review gates I proposed are now mandatory for my whole team.',
   } satisfies L,
+  languages: {
+    ru: 'Кыргызский — родной · Русский — свободно · Английский — B1',
+    en: 'Kyrgyz — native · Russian — fluent · English — B1',
+  } satisfies L,
   location: { ru: 'Бишкек, Кыргызстан', en: 'Bishkek, Kyrgyzstan' } satisfies L,
   company: {
     ru: 'EvoGroup.ai · Claude AI Architect',

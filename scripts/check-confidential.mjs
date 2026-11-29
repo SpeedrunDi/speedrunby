@@ -48,6 +48,28 @@ const walk = (dir) => {
 };
 if (existsSync('dist')) walk('dist');
 
+// 3) text of the generated CV PDFs (dist/cv/*.pdf, built by scripts/build-cv.mjs).
+//    Needs `pdftotext` (poppler-utils); CI installs it, locally we warn & skip.
+const pdfs = existsSync('dist/cv')
+  ? readdirSync('dist/cv')
+      .filter((f) => f.endsWith('.pdf'))
+      .map((f) => join('dist/cv', f))
+  : [];
+let hasPdftotext = true;
+if (pdfs.length > 0) {
+  try {
+    execSync('pdftotext -v', { stdio: 'ignore' });
+  } catch {
+    hasPdftotext = false;
+    const msg = 'pdftotext not found — CV PDF text not scanned.';
+    if (process.env.CI) {
+      console.error(`✗ ${msg} Failing closed in CI.`);
+      process.exit(1);
+    }
+    console.warn(`⚠ ${msg} Install poppler-utils to scan locally.`);
+  }
+}
+
 const TEXT_EXT = /\.(astro|ts|tsx|js|mjs|cjs|json|md|css|html|xml|txt|yml|yaml|svg|webmanifest)$/i;
 let hits = 0;
 for (const file of files) {
@@ -63,6 +85,22 @@ for (const file of files) {
       // never print the needle itself — index only
       console.error(`✗ forbidden term #${needles.indexOf(needle)} found in: ${file}`);
       hits++;
+    }
+  }
+}
+
+if (hasPdftotext) {
+  for (const pdf of pdfs) {
+    // collapse whitespace so a needle split across a line break still matches
+    const text = execSync(`pdftotext -layout "${pdf}" -`, { encoding: 'utf8', maxBuffer: 1 << 26 })
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
+    files.push(pdf);
+    for (const needle of needles) {
+      if (text.includes(needle.replace(/\s+/g, ' '))) {
+        console.error(`✗ forbidden term #${needles.indexOf(needle)} found in: ${pdf} (text)`);
+        hits++;
+      }
     }
   }
 }

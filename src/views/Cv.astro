@@ -1,0 +1,273 @@
+---
+// Print view of the CV. Rendered to PDF by scripts/build-cv.mjs after the
+// build. Reads the same data modules as the site; no phone number by design.
+import '@fontsource-variable/geist/wght.css';
+import { type Locale } from '../i18n/types';
+import { t } from '../i18n/utils';
+import { profile } from '../data/profile';
+import { experience } from '../data/experience';
+import { credentials } from '../data/credentials';
+import { stack } from '../data/stack';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const copy = {
+  ru: {
+    title: 'Резюме — Amankeldi Kydyraliev',
+    about: 'О себе',
+    skills: 'Ключевые компетенции',
+    experience: 'Опыт работы',
+    certs: 'Сертификаты',
+    education: 'Образование',
+    languages: 'Языки',
+  },
+  en: {
+    title: 'CV — Amankeldi Kydyraliev',
+    about: 'About',
+    skills: 'Key skills',
+    experience: 'Work experience',
+    certs: 'Certifications',
+    education: 'Education',
+    languages: 'Languages',
+  },
+}[locale];
+
+const work = experience.filter((e) => e.kind === 'work');
+const edu = experience.filter((e) => e.kind === 'education');
+const strip = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const links = [
+  { label: 'Telegram', href: profile.socials.telegram },
+  { label: 'GitHub', href: profile.socials.github },
+  { label: 'LinkedIn', href: profile.socials.linkedin },
+  { label: 'speedrunby.pages.dev', href: 'https://speedrunby.pages.dev/' },
+];
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{copy.title}</title>
+  </head>
+  <body>
+    <main class="cv">
+      <header>
+        <h1>{profile.name}</h1>
+        <p class="role">{t(profile.role, locale)}</p>
+        <p class="meta">
+          {t(profile.location, locale)} · {profile.email}
+        </p>
+        <p class="meta">
+          {
+            links.map((l, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={l.href}>{strip(l.href)}</a>
+              </>
+            ))
+          }
+        </p>
+      </header>
+
+      <section>
+        <h2>{copy.about}</h2>
+        {profile.about.map((p) => <p>{t(p, locale)}</p>)}
+      </section>
+
+      <section>
+        <h2>{copy.skills}</h2>
+        <dl class="skills">
+          {
+            stack.map((g) => (
+              <>
+                <dt>{t(g.title, locale)}</dt>
+                <dd>{g.items.join(', ')}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section>
+        <h2>{copy.experience}</h2>
+        {
+          work.map((e) => (
+            <article>
+              <div class="row">
+                <h3>{e.org}</h3>
+                <span class="when">
+                  {t(e.period, locale)} · {t(e.place, locale)}
+                </span>
+              </div>
+              {e.summary && <p class="sum">{t(e.summary, locale)}</p>}
+              {e.roles.map((r) => (
+                <div class="role-block">
+                  <div class="row">
+                    <h4>{t(r.title, locale)}</h4>
+                    {r.period && <span class="when">{t(r.period, locale)}</span>}
+                  </div>
+                  <ul>
+                    {r.bullets.map((b) => (
+                      <li>{t(b, locale)}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </article>
+          ))
+        }
+      </section>
+
+      <div class="two">
+        <section>
+          <h2>{copy.certs}</h2>
+          <ul>
+            {
+              credentials
+                .filter((c) => c.issuer === 'Anthropic')
+                .map((c) => (
+                  <li>
+                    {c.name}, {c.issuer}, {c.year}
+                  </li>
+                ))
+            }
+          </ul>
+        </section>
+        <section>
+          <h2>{copy.education}</h2>
+          {
+            edu.map((e) => (
+              <p>
+                <b>{e.org}</b>, {t(e.place, locale)}
+                <br />
+                {t(e.roles[0].title, locale)} · {t(e.period, locale)} ·{' '}
+                {t(e.roles[0].bullets[0], locale)}
+              </p>
+            ))
+          }
+          <h2 class="gap">{copy.languages}</h2>
+          <p>{t(profile.languages, locale)}</p>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  @page {
+    size: A4;
+    margin: 13mm 14mm;
+  }
+  html {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body {
+    margin: 0;
+    background: #fff;
+    color: #1a1714;
+    font-family: 'Geist Variable', system-ui, 'Segoe UI', sans-serif;
+    font-size: 9.4pt;
+    line-height: 1.38;
+  }
+  .cv {
+    max-width: 182mm;
+    margin: 0 auto;
+    padding: 8mm 0;
+  }
+  .cv h1 {
+    margin: 0;
+    font-size: 22pt;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .cv .role {
+    margin: 2pt 0 4pt;
+    font-size: 11pt;
+    font-weight: 600;
+    color: #b85a33;
+  }
+  .cv .meta {
+    margin: 0;
+    color: #4a423a;
+    font-size: 9pt;
+  }
+  .cv a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .cv h2 {
+    margin: 13pt 0 5pt;
+    padding-bottom: 2pt;
+    border-bottom: 1.2pt solid #1a1714;
+    font-size: 8.6pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .cv h2.gap {
+    margin-top: 11pt;
+  }
+  .cv p {
+    margin: 0 0 4pt;
+  }
+  .cv h3 {
+    margin: 0;
+    font-size: 10.6pt;
+  }
+  .cv h4 {
+    margin: 0;
+    font-size: 9.6pt;
+  }
+  .cv .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12pt;
+    align-items: baseline;
+  }
+  .cv .when {
+    color: #4a423a;
+    font-size: 8.8pt;
+    white-space: nowrap;
+  }
+  .cv .sum {
+    color: #4a423a;
+    font-style: italic;
+  }
+  .cv article {
+    margin-bottom: 9pt;
+    break-inside: avoid-page;
+  }
+  .cv .role-block {
+    margin-top: 4pt;
+  }
+  .cv ul {
+    margin: 2pt 0 0;
+    padding-left: 13pt;
+  }
+  .cv li {
+    margin-bottom: 2pt;
+  }
+  .cv .skills {
+    display: grid;
+    grid-template-columns: 34mm 1fr;
+    gap: 2pt 8pt;
+    margin: 0;
+  }
+  .cv .skills dt {
+    font-weight: 600;
+  }
+  .cv .skills dd {
+    margin: 0;
+  }
+  .cv .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 14pt;
+    break-inside: avoid;
+  }
+</style>

@@ -19,6 +19,7 @@
     "prebuild": "node scripts/generate-og.mjs",
     "og": "node scripts/generate-og.mjs",
     "validate": "node scripts/validate-content.mjs",
+    "cv": "node scripts/build-cv.mjs",
     "check:confidential": "node scripts/check-confidential.mjs"
   },
   "dependencies": {
