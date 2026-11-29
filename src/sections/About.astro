@@ -1,46 +1,69 @@
 ---
 import { type Locale } from '../i18n/types';
-import { t, useTranslations } from '../i18n/utils';
+import { t as pick, useTranslations } from '../i18n/utils';
+import { expertise } from '../data/expertise';
 import { profile } from '../data/profile';
-import SectionHeader from '../components/SectionHeader.astro';
+import { stack } from '../data/stack';
+import { stackIcons } from '../data/stack-icons';
+import Icon from '../components/Icon.astro';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-const tr = useTranslations(locale);
+const t = useTranslations(locale);
+
+// the statement carries one accent word, marked **like this** in the copy
+const statement = t('about.statement')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/\*\*(.+?)\*\*/, '<strong>$1</strong>');
+const firstSentence = (s: string) => s.split(/(?<=[.!?])\s/)[0];
+const tools = stack.flatMap((g) => g.items);
+const withIcon = tools.filter((n) => stackIcons[n]);
+const others = tools.filter((n) => !stackIcons[n]);
 ---
 
-<section id="about" class="border-line border-t py-20 md:py-28" aria-labelledby="about-title">
-  <div class="container-edge grid items-start gap-12 lg:grid-cols-[1.2fr_1fr]">
-    <div>
-      <SectionHeader eyebrow={tr('about.eyebrow')} title={tr('about.title')} id="about-title" />
-      <div class="reveal-group mt-6 space-y-4" style="font-size: var(--text-lead);">
-        {profile.about.map((para) => <p class="text-ink-2 fade-up">{t(para, locale)}</p>)}
+<section class="section g2" id="about" data-moment="word-highlight" aria-labelledby="about-h">
+  <div class="wrap">
+    <div class="group">
+      <div class="section-head">
+        <h2 id="about-h" class="mo-wh__text" set:html={statement} />
+      </div>
+      <dl class="about__stats">
+        {
+          profile.stats.map((s) => (
+            <div>
+              <dt class="t-stat">{`${s.prefix ?? ''}${s.value.toLocaleString('en-US')}${s.suffix}`}</dt>
+              <dd class="t-small muted">{pick(s.label, locale)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="grid about__expertise">
+        {
+          expertise.map((e) => (
+            <div class="span-3">
+              <p class="t-card about__skill">{pick(e.title, locale)}</p>
+              <p class="t-small muted">{firstSentence(pick(e.body, locale))}</p>
+            </div>
+          ))
+        }
       </div>
     </div>
-
-    <dl
-      class="reveal-group border-line bg-line grid grid-cols-2 gap-px overflow-hidden rounded-2xl border"
-      aria-label={tr('about.eyebrow')}
-    >
-      {
-        profile.stats.map((s) => (
-          <div class="fade-up bg-bg p-5">
-            <dd
-              class="text-clay font-bold tabular-nums"
-              style="font-family: var(--font-display-active); font-size: clamp(1.8rem, 1.4rem + 1.6vw, 2.6rem);"
-            >
-              {s.prefix}
-              <span data-counter data-to={s.value}>
-                {s.value.toLocaleString(locale)}
-              </span>
-              {s.suffix}
-            </dd>
-            <dt class="text-ink-2 mt-1 text-sm leading-snug">{t(s.label, locale)}</dt>
-          </div>
-        ))
-      }
-    </dl>
+    <div class="group about__stack">
+      <p class="t-label muted">{t('about.stack')}</p>
+      <ul class="about__tiles">
+        {
+          withIcon.map((name) => (
+            <li>
+              <Icon name={name} size={48} />
+              <span class="t-small">{stackIcons[name].alt}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="t-small muted about__more">{t('about.stackMore')}: {others.join(', ')}.</p>
+    </div>
   </div>
 </section>

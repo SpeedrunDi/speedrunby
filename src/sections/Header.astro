@@ -1,57 +1,59 @@
 ---
 import { type Locale } from '../i18n/types';
-import { useTranslations, localePath } from '../i18n/utils';
-import ThemeToggle from '../components/ThemeToggle.astro';
-import LangSwitch from '../components/LangSwitch.astro';
+import { altLocale, localePath, useTranslations } from '../i18n/utils';
+import { profile } from '../data/profile';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const base = localePath(locale);
-
-const nav = [
-  { href: '#about', label: t('nav.about') },
-  { href: '#experience', label: t('nav.experience') },
-  { href: '#process', label: t('nav.process') },
-  { href: '#credentials', label: t('nav.credentials') },
-  { href: '#work', label: t('nav.work') },
-  { href: '#contact', label: t('nav.contact') },
-];
+const other = altLocale(locale);
+const links = [
+  ['credentials', t('nav.credentials')],
+  ['experience', t('nav.experience')],
+  ['projects', t('nav.projects')],
+  ['process', t('nav.process')],
+  ['about', t('nav.about')],
+] as const;
+const [first, ...rest] = profile.name.split(' ');
 ---
 
-<header class="border-line bg-bg/75 sticky top-0 z-50 border-b backdrop-blur-xl" data-header>
-  <div class="container-edge flex h-15 items-center gap-4">
-    <a href={base} class="flex items-center gap-3" aria-label="Amankeldi Kydyraliev — home">
-      <span
-        class="border-line-strong bg-clay-tint text-clay grid h-8.5 w-8.5 place-items-center rounded-lg border font-mono text-xs"
-      >
-        AK
-      </span>
-      <span class="hidden lg:block">
-        <span class="text-ink block text-sm leading-tight font-semibold">Amankeldi Kydyraliev</span>
-        <span class="text-ink-3 block font-mono text-[0.6rem] tracking-[0.16em] uppercase">
-          Claude Certified Architect
-        </span>
-      </span>
-    </a>
-
-    <nav class="ml-auto flex items-center gap-1.5" aria-label="Primary">
-      <div class="hidden items-center md:flex">
-        {
-          nav.map((item) => (
-            <a
-              href={item.href}
-              class="text-ink-2 hover:text-ink hover:bg-surface rounded-md px-2.5 py-2 font-mono text-[0.72rem] tracking-wider uppercase transition-colors"
-            >
-              {item.label}
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">{t('a11y.skip')}</a>
+    <a class="nav__logo" href="#top"
+      ><span class="mark" data-mark="arc" aria-hidden="true"></span>{first}<span
+        class="nav__surname">{' '}{rest.join(' ')}</span
+      ></a
+    >
+    <nav class="nav__links" aria-label={t('a11y.main')}>
+      {
+        links.map(([id, label]) => (
+          <div class="nav__item">
+            <a class="nav__link" href={`#${id}`}>
+              {label}
             </a>
-          ))
-        }
-      </div>
-      <LangSwitch locale={locale} />
-      <ThemeToggle label={t('a11y.themeToggle')} />
+          </div>
+        ))
+      }
     </nav>
+    <div class="nav__actions">
+      <a
+        class="nav__link"
+        href={localePath(other)}
+        hreflang={other}
+        lang={other}
+        aria-label={t('a11y.langSwitch')}
+        data-lang-switch>{other.toUpperCase()}</a
+      >
+      <a class="btn btn--primary" href={`mailto:${profile.email}`}>{t('hero.email')}</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label={t('a11y.menu')}>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"
+        ><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+        ></path></svg
+      >
+    </button>
   </div>
 </header>
