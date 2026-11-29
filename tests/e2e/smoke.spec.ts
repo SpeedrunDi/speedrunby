@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 
 test('RU home renders with correct lang', async ({ page }) => {
@@ -107,4 +108,45 @@ test('projects: collapsed by default, toggle reveals the rest', async ({ page })
   await expect(grid).toBeVisible();
   expect(await grid.locator('article').count()).toBeGreaterThan(5);
   await expect(btn).toHaveAttribute('aria-expanded', 'true');
+});
+
+for (const [locale, path] of [
+  ['ru', '/'],
+  ['en', '/en/'],
+] as const) {
+  test(`${locale}: Professional credential, 5+ years, no stale "4+"`, async ({ page }) => {
+    await page.goto(path);
+    const text = await page.locator('body').innerText();
+    expect(text).toContain('5+');
+    expect(text).toContain('Professional');
+    expect(text).not.toContain('4+');
+    expect(text).toContain('996/1000');
+    // the featured badge must point at the Professional Credly record
+    const badge = page.locator('aside[aria-label*="credential" i] a').first();
+    await expect(badge).toHaveAttribute(
+      'href',
+      /credly\.com\/badges\/dd60585a-58e3-4f44-b569-cc3899dbed8f/,
+    );
+  });
+
+  test(`${locale}: experience section lists the work history`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('#experience')).toBeAttached();
+    expect(await page.locator('#experience li.card').count()).toBe(5);
+    await expect(page.locator('#experience')).toContainText('Odigital');
+  });
+}
+
+test('CV PDFs are served as application/pdf', async ({ request }) => {
+  test.skip(!existsSync('dist/cv'), 'dist/cv missing — run `pnpm cv` after build');
+  for (const l of ['ru', 'en']) {
+    const res = await request.get(`/cv/Kydyraliev_CV_${l}.pdf`);
+    expect(res.status()).toBe(200);
+    expect(res.headers()['content-type']).toContain('application/pdf');
+  }
+});
+
+test('CV print pages are noindex', async ({ page }) => {
+  await page.goto('/cv/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
 });
