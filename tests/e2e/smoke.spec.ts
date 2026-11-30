@@ -186,3 +186,22 @@ for (const [locale, path] of locales) {
     await expect(page.locator('#about .ic-tile')).toHaveCount(0);
   });
 }
+
+for (const [locale, path] of locales) {
+  test(`${locale}: the dash never starts a line and AI-words never break`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator('#hero-h')).toContainText(' —');
+    if (locale === 'ru') await expect(page.locator('#contact-h')).toContainText(' —');
+    if (locale === 'ru') await expect(page.locator('#about h2 .nw')).toContainText('AI-ревью');
+  });
+
+  test(`${locale}: credentials lede is short and the stats do not repeat the hero`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const lede = locale === 'ru' ? 'проверяется на Credly' : 'verifiable on Credly';
+    await expect(page.locator('#credentials h2')).toContainText(lede);
+    await expect(page.locator('#about .about__stats')).not.toContainText('5+');
+    await expect(page.locator('#about .about__stats')).toContainText('13');
+  });
+}

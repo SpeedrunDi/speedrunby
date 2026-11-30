@@ -14,7 +14,9 @@ const t = useTranslations(locale);
 const statement = t('about.statement')
   .replace(/&/g, '&amp;')
   .replace(/</g, '&lt;')
-  .replace(/\*\*(.+?)\*\*/, '<strong>$1</strong>');
+  .replace(/\*\*(.+?)\*\*/, '<strong>$1</strong>')
+  // "AI-ревью" never breaks at its hyphen
+  .replace(/AI-\S+/g, '<span class="nw">$&</span>');
 const firstSentence = (s: string) => s.split(/(?<=[.!?])\s/)[0];
 ---
 

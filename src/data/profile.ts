@@ -38,9 +38,12 @@ export const profile = {
   repo: 'https://github.com/SpeedrunDi/speedrunby',
   stats: [
     {
-      value: 5,
-      suffix: '+',
-      label: { ru: 'лет в продакшене', en: 'years in production' },
+      value: 13,
+      suffix: '',
+      label: {
+        ru: 'репозиториев с покрытием ≥90%',
+        en: 'repositories at 90%+ coverage',
+      },
     },
     {
       value: 1800,
