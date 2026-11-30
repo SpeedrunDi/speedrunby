@@ -14,27 +14,38 @@
   max-width: none;
   transform: translateX(-50%);
 }
-.hero__art > .hero__badge {
-  left: var(--s-6);
-  bottom: var(--s-6);
-  width: 300px;
-  z-index: 2;
+/* hero, desktop: the words fill the portrait's height and the credential card stands on its foot line */
+@media (min-width: 1024px) {
+  .hero--collage .hero__text {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero--collage .hero__text > .hero__badge {
+    margin-top: auto;
+  }
+}
+.hero__text > .hero__badge {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-columns: 56px minmax(0, 1fr);
   gap: var(--s-4);
   align-items: center;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
   padding: var(--s-4);
-  background: var(--bg);
+  background: color-mix(in oklab, var(--ink) 4%, var(--bg));
   color: var(--ink);
   border-radius: var(--r-md);
-  box-shadow:
-    0 0 0 1px var(--line),
-    0 18px 36px -18px rgb(0 0 0 / 0.6);
+  box-shadow: 0 0 0 1px var(--line);
   text-decoration: none;
 }
+.hero__text > .hero__badge:hover .hero__badge-link {
+  text-decoration-color: var(--ink);
+}
 .hero__badge img {
-  width: 64px;
-  height: 64px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
 }
 .hero__badge-text {
@@ -54,16 +65,15 @@
   text-underline-offset: 3px;
   text-decoration-color: var(--line-strong);
 }
-@media (max-width: 1023px) {
-  .hero__art > .hero__badge {
-    left: var(--s-4);
-    bottom: var(--s-4);
-    width: 270px;
-  }
-}
 @media (max-width: 639px) {
   .hero__portrait {
     height: 100%;
+  }
+  /* a phone: no card in the hero. Above the portrait it shrank the picture, and the lead paragraph
+     became the LCP element, painting ~0.8s later (LHCI mobile perf 0.89). The Pro credential leads
+     the next section instead. */
+  .hero__text > .hero__badge {
+    display: none;
   }
 }
 
@@ -105,15 +115,15 @@
 .exp__panel {
   width: 100%;
   display: grid;
-  gap: var(--s-5);
-  padding: var(--s-6);
+  gap: var(--s-4);
+  padding: var(--s-5);
   background: color-mix(in oklab, var(--ink) 4%, var(--bg));
   border: 1px solid var(--line);
 }
 .exp__strip {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s-6) var(--s-4);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--s-4) var(--s-3);
 }
 .exp__strip li {
   display: grid;
@@ -264,35 +274,13 @@
 }
 
 /* about */
-.about__tiles {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: var(--s-6) var(--s-4);
-  margin-top: var(--s-5);
-}
-.about__tiles li {
-  display: grid;
-  justify-items: start;
-  gap: var(--s-2);
-}
-.about__more {
-  margin-top: var(--s-5);
-}
 .about__stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--s-5);
   margin-block: var(--s-6);
 }
-@media (max-width: 1023px) {
-  .about__tiles {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-}
 @media (max-width: 639px) {
-  .about__tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
   .about__stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -324,9 +312,6 @@
   margin-top: var(--s-6);
 }
 @media (max-width: 639px) {
-  .about__tiles {
-    gap: var(--s-4) var(--s-3);
-  }
   .about__stats {
     gap: var(--s-5) var(--s-4);
   }
@@ -349,9 +334,6 @@
   }
   .about__stats {
     margin-block: var(--s-5);
-  }
-  .about__tiles {
-    gap: var(--s-5) var(--s-4);
   }
 }
 .about__stats dd {
@@ -387,10 +369,6 @@
   }
   .exp__panel {
     padding: var(--s-4);
-    gap: var(--s-3);
-  }
-  .exp__strip {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--s-3);
   }
   .exp__strip .ic-tile {
@@ -443,9 +421,6 @@
 .about__skill {
   font-weight: 500;
 }
-#about > .wrap > .group:first-child {
-  justify-content: space-between;
-}
 @media (max-width: 639px) {
   .exp > li {
     grid-template-columns: minmax(0, 1fr) 11ch;
@@ -465,7 +440,8 @@
     line-height: 1.4;
   }
   .exp__panel > p,
-  .exp__strip li > span:not(.ic-tile) {
+  .exp__strip li > span:not(.ic-tile),
+  .exp__strip li:nth-child(n + 7) {
     display: none;
   }
   .exp__strip {
@@ -474,20 +450,5 @@
   }
   .exp__panel {
     padding: var(--s-3);
-  }
-}
-
-/* about, desktop: the stack fills its screen as ruled cells */
-@media (min-width: 1024px) {
-  .about__stack .about__tiles {
-    flex: 1 1 0;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: 1fr;
-    gap: 0 var(--s-6);
-  }
-  .about__stack .about__tiles li {
-    align-content: start;
-    border-top: 1px solid var(--line);
-    padding-top: var(--s-5);
   }
 }

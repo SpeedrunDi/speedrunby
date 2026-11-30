@@ -3,6 +3,7 @@ import { type Locale } from '../i18n/types';
 import { t as pick, useTranslations } from '../i18n/utils';
 import { experience } from '../data/experience';
 import { cvPath } from '../data/profile';
+import { stack } from '../data/stack';
 import { stackIcons } from '../data/stack-icons';
 import Icon from '../components/Icon.astro';
 
@@ -12,25 +13,9 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 
-/** tools the work history itself names */
-const allText = (e: (typeof experience)[number]) =>
-  [e.highlight.en, ...e.roles.flatMap((r) => r.bullets.map((b) => b.en))].join(' ');
-const marks: [string, RegExp][] = [
-  ['Claude Code', /Claude Code/],
-  ['Java 21', /\bJava\b(?!Script)/],
-  ['Spring Boot', /Spring/],
-  ['PostgreSQL', /Postgre/],
-  ['React', /React/],
-  ['Next.js', /Next\.js/],
-  ['TypeScript', /TypeScript/],
-  ['Node.js', /Node\.js/],
-  ['Docker', /Docker/],
-];
-const strip = marks
-  .map(([name, re]) => [name, re] as const)
-  .filter(([name, re]) => stackIcons[name] && experience.some((e) => re.test(allText(e))))
-  .map(([name]) => name)
-  .slice(0, 8);
+const tools = stack.flatMap((g) => g.items);
+const withIcon = tools.filter((n) => stackIcons[n]);
+const others = tools.filter((n) => !stackIcons[n]);
 ---
 
 <section class="section" id="experience" aria-labelledby="experience-h">
@@ -63,14 +48,14 @@ const strip = marks
       </ol>
       <div class="span-5 start-8 exp__aside">
         <div
-          class="exp__panel"
+          class="exp__panel ic-dark"
           role="img"
-          aria-label={`${t('experience.tools')}: ${strip.map((n) => stackIcons[n].alt).join(', ')}`}
+          aria-label={`${t('experience.tools')}: ${[...withIcon.map((n) => stackIcons[n].alt), ...others].join(', ')}`}
         >
           <p class="t-label muted" aria-hidden="true">{t('experience.tools')}</p>
           <ul class="exp__strip" aria-hidden="true">
             {
-              strip.map((n) => (
+              withIcon.map((n) => (
                 <li>
                   <Icon name={n} size={48} />
                   <span class="t-small">{stackIcons[n].alt}</span>
@@ -78,6 +63,9 @@ const strip = marks
               ))
             }
           </ul>
+          <p class="t-small muted" aria-hidden="true">
+            {t('experience.stackMore')}: {others.join(', ')}.
+          </p>
         </div>
         <a class="link" href={cvPath(locale)}>{t('cv.download')}</a>
       </div>

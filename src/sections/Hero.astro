@@ -26,6 +26,27 @@ const title = t('hero.title').replace(/AI-\S+/, '<span class="nw">$&</span>');
           >
           <a class="btn btn--secondary" href={cvPath(locale)}>{t('cv.download')}</a>
         </div>
+        <a
+          class="hero__badge"
+          href={profile.socials.credly}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <img
+            src="/badges/claude-architect-pro-112.webp"
+            alt={t('hero.badgeAlt')}
+            width="56"
+            height="56"
+            loading="lazy"
+            decoding="async"
+          />
+          <span class="hero__badge-text">
+            <b>{pro.name}</b>
+            <span>{t('badge.issuer')}</span>
+            <span>{t('credentials.proctored')} · {pro.score}</span>
+            <span class="hero__badge-link">{t('badge.verify')}</span>
+          </span>
+        </a>
       </div>
       <div class="hero__art span-5 start-8" data-fx="grain-gradient" data-fx-seed="7">
         <picture>
@@ -40,27 +61,6 @@ const title = t('hero.title').replace(/AI-\S+/, '<span class="nw">$&</span>');
             decoding="async"
           />
         </picture>
-        <a
-          class="ly-piece ly-piece--note hero__badge"
-          href={profile.socials.credly}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img
-            src="/badges/claude-architect-pro-680.webp"
-            alt={t('hero.badgeAlt')}
-            width="340"
-            height="340"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="hero__badge-text">
-            <b>{pro.name}</b>
-            <span>{t('badge.issuer')}</span>
-            <span>{t('credentials.proctored')} · {pro.score}</span>
-            <span class="hero__badge-link">{t('badge.verify')}</span>
-          </span>
-        </a>
       </div>
     </div>
   </div>

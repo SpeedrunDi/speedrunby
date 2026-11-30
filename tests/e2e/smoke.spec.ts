@@ -169,3 +169,61 @@ test('CV print pages are noindex', async ({ page }) => {
   await page.goto('/cv/');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
 });
+
+for (const [locale, path] of locales) {
+  test(`${locale}: icon tiles sit on the kit's dark-ground variant`, async ({ page }) => {
+    await page.goto(path);
+    for (const id of ['experience', 'projects', 'contact']) {
+      expect(await page.locator(`#${id} .ic-dark`).count(), `#${id}`).toBeGreaterThan(0);
+    }
+  });
+}
+
+for (const [locale, path] of locales) {
+  test(`${locale}: the full stack lives in Experience, not in About`, async ({ page }) => {
+    await page.goto(path);
+    expect(await page.locator('#experience .ic-tile').count()).toBeGreaterThanOrEqual(10);
+    await expect(page.locator('#about .ic-tile')).toHaveCount(0);
+  });
+}
+
+for (const [locale, path] of locales) {
+  test(`${locale}: the dash never starts a line and AI-words never break`, async ({ page }) => {
+    await page.goto(path);
+    // toContainText normalises whitespace, so read the raw text to prove U+00A0 (not a plain space)
+    expect(await page.locator('#hero-h').textContent()).toMatch(/\u00a0—/);
+    if (locale === 'ru') expect(await page.locator('#contact-h').textContent()).toMatch(/\u00a0—/);
+    if (locale === 'ru') await expect(page.locator('#about h2 .nw')).toContainText('AI-ревью');
+  });
+
+  test(`${locale}: credentials lede is short and the stats do not repeat the hero`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const lede = locale === 'ru' ? 'проверяется на Credly' : 'verifiable on Credly';
+    await expect(page.locator('#credentials h2')).toContainText(lede);
+    await expect(page.locator('#about .about__stats')).not.toContainText('5+');
+    await expect(page.locator('#about .about__stats')).toContainText('13');
+  });
+}
+
+for (const [locale, path] of locales) {
+  test(`${locale}: projects name each tool once, closing offers Telegram beside email`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const rows = page.locator('#projects .proj__row');
+    for (let i = 0; i < (await rows.count()); i++) {
+      const row = rows.nth(i);
+      const alts = await row
+        .locator('.proj__icons img')
+        .evaluateAll((els) => els.map((el) => (el as HTMLImageElement).alt.toLowerCase()));
+      const tags = row.locator('.proj__tags');
+      if ((await tags.count()) === 0) continue;
+      const words = (await tags.innerText()).split('·').map((w) => w.trim().toLowerCase());
+      for (const w of words) expect(alts, `row ${i}: ${w}`).not.toContain(w);
+    }
+    await expect(page.locator('.closing__cta a[href*="t.me/speedrunby"]')).toBeVisible();
+    await expect(page.locator('.closing__cta a[href^="mailto:"]')).toBeVisible();
+  });
+}
