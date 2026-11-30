@@ -39,9 +39,9 @@ test('hero effect: the mesh ground mounts and survives pointer + visibility chan
     document.dispatchEvent(new Event('visibilitychange'));
   });
   await page.waitForTimeout(1200);
-  // the portrait and the badge stay on top of the ground whatever it does
+  // the portrait stays on top of the ground whatever it does; the credential card sits beside it
   await expect(art.locator('.hero__portrait')).toBeVisible();
-  await expect(art.locator('a.hero__badge')).toBeVisible();
+  await expect(page.locator('.hero a.hero__badge')).toBeVisible();
   expect(errors).toEqual([]);
 });
 
@@ -58,4 +58,26 @@ test('process loop: advances on its own and stops on the pause button', async ({
   const held = await snapshot();
   await page.waitForTimeout(3_500);
   expect(await snapshot()).toBe(held);
+});
+
+test('hero credential card: in the text column, clear of the portrait, and visible on a phone', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const badge = page.locator('.hero__text a.hero__badge');
+  await expect(badge).toBeVisible();
+  await expect(page.locator('.hero__art a.hero__badge')).toHaveCount(0);
+  const [b, art] = await Promise.all([
+    badge.boundingBox(),
+    page.locator('.hero__art').boundingBox(),
+  ]);
+  expect(b!.x + b!.width).toBeLessThanOrEqual(art!.x + 1);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(badge).toBeVisible();
+  await expect(badge).toHaveAttribute(
+    'href',
+    /credly\.com\/badges\/dd60585a-58e3-4f44-b569-cc3899dbed8f/,
+  );
+  await expect(badge.locator('img')).toHaveAttribute('src', /pro-112\.webp/);
 });
