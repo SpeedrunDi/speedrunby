@@ -190,8 +190,9 @@ for (const [locale, path] of locales) {
 for (const [locale, path] of locales) {
   test(`${locale}: the dash never starts a line and AI-words never break`, async ({ page }) => {
     await page.goto(path);
-    await expect(page.locator('#hero-h')).toContainText(' —');
-    if (locale === 'ru') await expect(page.locator('#contact-h')).toContainText(' —');
+    // toContainText normalises whitespace, so read the raw text to prove U+00A0 (not a plain space)
+    expect(await page.locator('#hero-h').textContent()).toMatch(/\u00a0—/);
+    if (locale === 'ru') expect(await page.locator('#contact-h').textContent()).toMatch(/\u00a0—/);
     if (locale === 'ru') await expect(page.locator('#about h2 .nw')).toContainText('AI-ревью');
   });
 
