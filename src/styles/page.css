@@ -69,17 +69,10 @@
   .hero__portrait {
     height: 100%;
   }
-  /* a phone keeps the hero to one screen: the card shrinks to a mark, the name and the link */
+  /* a phone: no card in the hero. Above the portrait it shrank the picture, and the lead paragraph
+     became the LCP element, painting ~0.8s later (LHCI mobile perf 0.89). The Pro credential leads
+     the next section instead. */
   .hero__text > .hero__badge {
-    grid-template-columns: 40px minmax(0, 1fr);
-    gap: var(--s-3);
-    padding: var(--s-2) var(--s-3);
-  }
-  .hero__badge img {
-    width: 40px;
-    height: 40px;
-  }
-  .hero__badge-text > span:not(.hero__badge-link) {
     display: none;
   }
 }

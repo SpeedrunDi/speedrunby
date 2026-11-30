@@ -60,7 +60,7 @@ test('process loop: advances on its own and stops on the pause button', async ({
   expect(await snapshot()).toBe(held);
 });
 
-test('hero credential card: in the text column, clear of the portrait, and visible on a phone', async ({
+test('hero credential card: in the text column, clear of the portrait, hidden on a phone', async ({
   page,
 }) => {
   await page.goto('/');
@@ -72,12 +72,14 @@ test('hero credential card: in the text column, clear of the portrait, and visib
     page.locator('.hero__art').boundingBox(),
   ]);
   expect(b!.x + b!.width).toBeLessThanOrEqual(art!.x + 1);
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(badge).toBeVisible();
   await expect(badge).toHaveAttribute(
     'href',
     /credly\.com\/badges\/dd60585a-58e3-4f44-b569-cc3899dbed8f/,
   );
   await expect(badge.locator('img')).toHaveAttribute('src', /pro-112\.webp/);
+
+  // a phone hides it: above the portrait it made the lead paragraph the LCP element
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(badge).toBeHidden();
+  await expect(page.locator('#credentials')).toContainText('996/1000');
 });
