@@ -33,33 +33,44 @@ const status = (s: 'production' | 'in-dev') =>
     </div>
     <ul class="proj">
       {
-        flagships.map((p) => (
-          <li class="grid proj__row">
-            <div class="span-7">
-              <p class="proj__name">{p.name}</p>
-              <p>{result(pick(p.description, locale))}</p>
-              <p class="t-small muted proj__meta">
-                {pick(p.category, locale)} · {years(p.years)} · {status(p.status)}
-              </p>
-            </div>
-            <div
-              class="span-5 start-8 proj__panel"
-              role="img"
-              aria-label={`${t('work.stack')}: ${p.tags.join(', ')}`}
-            >
-              <span class="proj__icons ic-dark">
-                {[...new Set(p.tags.map(iconKey).filter((k): k is string => !!k))]
-                  .slice(0, 4)
-                  .map((n) => (
+        flagships.map((p) => {
+          // the stack once: marks for the first four tools, the words only for what has no mark
+          const marks = [...new Set(p.tags.map(iconKey).filter((k): k is string => !!k))].slice(
+            0,
+            4,
+          );
+          const rest = p.tags.filter((tag) => {
+            const k = iconKey(tag);
+            return !k || !marks.includes(k);
+          });
+          return (
+            <li class="grid proj__row">
+              <div class="span-7">
+                <p class="proj__name">{p.name}</p>
+                <p>{result(pick(p.description, locale))}</p>
+                <p class="t-small muted proj__meta">
+                  {pick(p.category, locale)} · {years(p.years)} · {status(p.status)}
+                </p>
+              </div>
+              <div
+                class="span-5 start-8 proj__panel"
+                role="img"
+                aria-label={`${t('work.stack')}: ${p.tags.join(', ')}`}
+              >
+                <span class="proj__icons ic-dark">
+                  {marks.map((n) => (
                     <Icon name={n} size={48} />
                   ))}
-              </span>
-              <p class="t-small muted proj__tags" aria-hidden="true">
-                {p.tags.join(' · ')}
-              </p>
-            </div>
-          </li>
-        ))
+                </span>
+                {rest.length > 0 && (
+                  <p class="t-small muted proj__tags" aria-hidden="true">
+                    {rest.join(' · ')}
+                  </p>
+                )}
+              </div>
+            </li>
+          );
+        })
       }
     </ul>
     <details class="more">

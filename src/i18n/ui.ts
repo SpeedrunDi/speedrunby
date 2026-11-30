@@ -85,6 +85,7 @@ export const ui = {
     'contact.via': 'через LinkedIn',
     'contact.cvNote': 'PDF',
     'contact.closeTitle': 'Расскажите о своей задаче',
+    'contact.orTelegram': 'или Telegram @speedrunby',
     'contact.closeLine': 'Опишите её в двух словах, остальное обсудим в переписке.',
     'footer.lede':
       'Claude AI-архитектор из Бишкека. Строю системы вокруг Claude и пишу код с агентами.',
@@ -177,6 +178,7 @@ export const ui = {
     'contact.via': 'via LinkedIn',
     'contact.cvNote': 'PDF',
     'contact.closeTitle': 'Tell me about your task',
+    'contact.orTelegram': 'or Telegram @speedrunby',
     'contact.closeLine': 'Describe it in a line or two, we will work out the rest by email.',
     'footer.lede':
       'Claude AI architect in Bishkek. I design systems around Claude and write code with agents.',

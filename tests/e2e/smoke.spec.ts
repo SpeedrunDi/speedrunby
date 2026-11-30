@@ -205,3 +205,24 @@ for (const [locale, path] of locales) {
     await expect(page.locator('#about .about__stats')).toContainText('13');
   });
 }
+
+for (const [locale, path] of locales) {
+  test(`${locale}: projects name each tool once, closing offers Telegram beside email`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    const rows = page.locator('#projects .proj__row');
+    for (let i = 0; i < (await rows.count()); i++) {
+      const row = rows.nth(i);
+      const alts = await row
+        .locator('.proj__icons img')
+        .evaluateAll((els) => els.map((el) => (el as HTMLImageElement).alt.toLowerCase()));
+      const tags = row.locator('.proj__tags');
+      if ((await tags.count()) === 0) continue;
+      const words = (await tags.innerText()).split('·').map((w) => w.trim().toLowerCase());
+      for (const w of words) expect(alts, `row ${i}: ${w}`).not.toContain(w);
+    }
+    await expect(page.locator('.closing__cta a[href*="t.me/speedrunby"]')).toBeVisible();
+    await expect(page.locator('.closing__cta a[href^="mailto:"]')).toBeVisible();
+  });
+}
