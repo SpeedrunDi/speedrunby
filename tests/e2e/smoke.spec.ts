@@ -169,3 +169,12 @@ test('CV print pages are noindex', async ({ page }) => {
   await page.goto('/cv/');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
 });
+
+for (const [locale, path] of locales) {
+  test(`${locale}: icon tiles sit on the kit's dark-ground variant`, async ({ page }) => {
+    await page.goto(path);
+    for (const id of ['experience', 'projects', 'contact']) {
+      expect(await page.locator(`#${id} .ic-dark`).count(), `#${id}`).toBeGreaterThan(0);
+    }
+  });
+}

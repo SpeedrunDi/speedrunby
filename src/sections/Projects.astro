@@ -47,7 +47,7 @@ const status = (s: 'production' | 'in-dev') =>
               role="img"
               aria-label={`${t('work.stack')}: ${p.tags.join(', ')}`}
             >
-              <span class="proj__icons">
+              <span class="proj__icons ic-dark">
                 {[...new Set(p.tags.map(iconKey).filter((k): k is string => !!k))]
                   .slice(0, 4)
                   .map((n) => (
