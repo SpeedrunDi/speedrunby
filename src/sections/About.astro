@@ -3,9 +3,6 @@ import { type Locale } from '../i18n/types';
 import { t as pick, useTranslations } from '../i18n/utils';
 import { expertise } from '../data/expertise';
 import { profile } from '../data/profile';
-import { stack } from '../data/stack';
-import { stackIcons } from '../data/stack-icons';
-import Icon from '../components/Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -19,12 +16,9 @@ const statement = t('about.statement')
   .replace(/</g, '&lt;')
   .replace(/\*\*(.+?)\*\*/, '<strong>$1</strong>');
 const firstSentence = (s: string) => s.split(/(?<=[.!?])\s/)[0];
-const tools = stack.flatMap((g) => g.items);
-const withIcon = tools.filter((n) => stackIcons[n]);
-const others = tools.filter((n) => !stackIcons[n]);
 ---
 
-<section class="section g2" id="about" data-moment="word-highlight" aria-labelledby="about-h">
+<section class="section" id="about" data-moment="word-highlight" aria-labelledby="about-h">
   <div class="wrap">
     <div class="group">
       <div class="section-head">
@@ -50,20 +44,6 @@ const others = tools.filter((n) => !stackIcons[n]);
           ))
         }
       </div>
-    </div>
-    <div class="group about__stack">
-      <p class="t-label muted">{t('about.stack')}</p>
-      <ul class="about__tiles">
-        {
-          withIcon.map((name) => (
-            <li>
-              <Icon name={name} size={48} />
-              <span class="t-small">{stackIcons[name].alt}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="t-small muted about__more">{t('about.stackMore')}: {others.join(', ')}.</p>
     </div>
   </div>
 </section>

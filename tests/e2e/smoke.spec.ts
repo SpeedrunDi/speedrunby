@@ -178,3 +178,11 @@ for (const [locale, path] of locales) {
     }
   });
 }
+
+for (const [locale, path] of locales) {
+  test(`${locale}: the full stack lives in Experience, not in About`, async ({ page }) => {
+    await page.goto(path);
+    expect(await page.locator('#experience .ic-tile').count()).toBeGreaterThanOrEqual(10);
+    await expect(page.locator('#about .ic-tile')).toHaveCount(0);
+  });
+}
