@@ -157,11 +157,11 @@ const jsonLd = {
     <style is:inline set:html={pageCss}></style>
 
     {
-      /* the kit's two inline head scripts, as files (the CSP is script-src 'self'); synchronous, before first paint */
+      /* the kit's two inline head lines (html.m-enter, html.mo-js) as one file, since the CSP is script-src 'self';
+         synchronous, before first paint. One file, not two: each blocking request delays the first paint */
     }
-    <script src="/assets/m-enter.js" is:inline></script>
+    <script src="/assets/head.js" is:inline></script>
     <script src="/assets/backgrounds/backgrounds.js" is:inline></script>
-    <script src="/assets/mo-js.js" is:inline></script>
     <link rel="modulepreload" href="/assets/moments/moments.js" />
     <link rel="modulepreload" href="/assets/moments/lib.js" />
     <link rel="modulepreload" href="/assets/moments/line-carries-colour/moment.js" />
