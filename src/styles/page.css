@@ -189,7 +189,8 @@
   display: none;
 }
 
-/* process: the app frame (the kit's recipe) */
+/* process: the app frame (the kit's recipe). Its fragment CSS loads after this sheet (see src/scripts/ui.ts),
+   so a rule here that overrides a fragment rule needs higher specificity, never source order. */
 .proc__lede {
   display: grid;
   gap: var(--s-4);
@@ -246,10 +247,10 @@
   .app > .app__pane--list::after {
     display: none;
   }
-  .app .ui-win__side {
+  .app.ui .ui-win__side {
     display: none;
   }
-  .app .ui-win__body {
+  .app.ui .ui-win__body {
     grid-template-columns: minmax(0, 1fr);
   }
   .app > .app__pane + .app__pane {
@@ -268,7 +269,7 @@
     border-top: 0;
   }
 }
-.ui-win__crumb .ui-brand {
+.app .ui-win__crumb .ui-brand {
   width: 16px;
   height: 16px;
 }
