@@ -1,18 +1,4 @@
 /* Page CSS: only what sits inside a visual and the kit lacks, plus the anchors' offset under the fixed bar. */
-
-/* Phones and tablets: sections below the hero skip style and layout until they near the screen, so the first
-   paint and the load no longer pay for screens nobody sees yet (Lighthouse, run as a phone, counted it as
-   blocking time). Only below 1280px, where the kit lets a section grow with its content (height: auto): the
-   paint containment this brings would clip a desktop section's fixed --h height on a short screen. A skipped
-   section keeps its min-height until first drawn, then `auto` remembers the drawn size. The containment clips
-   at the section's edge: nothing in these sections may bleed past it (a shadow, a decoration). A moment's section
-   ([data-moment]) is left out: the moment measures its section when it mounts. */
-@media (max-width: 1279px) {
-  main > section:not(.hero, [data-moment]) {
-    content-visibility: auto;
-    contain-intrinsic-block-size: auto 100lvh;
-  }
-}
 .nw {
   white-space: nowrap;
 }
