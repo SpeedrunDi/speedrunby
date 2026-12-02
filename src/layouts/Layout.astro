@@ -151,10 +151,17 @@ const jsonLd = {
     <link rel="stylesheet" href="/assets/layout/layout.css" />
     <link rel="stylesheet" href="/assets/icons/icon.css" />
     <style is:inline set:html={`${paletteCss}\n${fontsCss}`}></style>
-    <link rel="stylesheet" href="/assets/ui/base.css" />
-    <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
-    <link rel="stylesheet" href="/assets/ui/pipeline-board/fragment.css" />
     <style is:inline set:html={pageCss}></style>
+    {
+      /* The Process frame's fragment CSS (ui/base, window, pipeline-board) styles only #process, five screens down.
+         Linked here it was render-blocking for the first paint; now script links it: the kit's ui.js when it starts a
+         fragment, and src/scripts/ui.ts by the load event for any still missing. Without scripts: noscript. */
+    }
+    <noscript>
+      <link rel="stylesheet" href="/assets/ui/base.css" />
+      <link rel="stylesheet" href="/assets/ui/window/fragment.css" />
+      <link rel="stylesheet" href="/assets/ui/pipeline-board/fragment.css" />
+    </noscript>
 
     {
       /* the kit's two inline head lines (html.m-enter, html.mo-js) as one file, since the CSP is script-src 'self';
