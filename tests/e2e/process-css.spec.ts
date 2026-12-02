@@ -90,3 +90,47 @@ test.describe('without scripts', () => {
     );
   });
 });
+
+// Phones and tablets: sections below the hero are declared content-visibility: auto (style and layout
+// skipped while off screen); a desktop section keeps its fixed height and is never contained (clipping).
+test('below-the-fold sections: contained below 1280px only, anchors still land', async ({
+  page,
+}) => {
+  const cv = (sel: string) =>
+    page.locator(sel).evaluate((el) => getComputedStyle(el).contentVisibility);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  for (const id of ['#credentials', '#experience', '#projects', '#contact']) {
+    expect(await cv(id)).toBe('auto');
+  }
+  expect(await cv('.hero')).toBe('visible');
+  // a moment measures its section on mount: never contained
+  expect(await cv('#process')).toBe('visible');
+  expect(await cv('#about')).toBe('visible');
+  // an in-page link lands its section at the top, though the sections above were never drawn
+  await page.evaluate(() => {
+    location.hash = '#contact';
+  });
+  await expect
+    .poll(() => page.locator('#contact').evaluate((el) => Math.abs(el.getBoundingClientRect().top)))
+    .toBeLessThan(2);
+  // drawn on the way back up, a section takes its true height, not the placeholder's
+  await page.locator('#projects').evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await expect
+    .poll(() =>
+      page
+        .locator('#projects')
+        .evaluate((el) => el.getBoundingClientRect().height >= el.scrollHeight - 1),
+    )
+    .toBe(true);
+
+  for (const [width, want] of [
+    [768, 'auto'],
+    [1279, 'auto'],
+    [1280, 'visible'],
+    [1440, 'visible'],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await cv('#projects'), `at ${width}px`).toBe(want);
+  }
+});
