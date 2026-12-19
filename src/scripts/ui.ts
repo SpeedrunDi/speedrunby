@@ -35,7 +35,9 @@ const LATE_CSS = [
 function mountDiagrams() {
   if (!document.querySelector('[data-diagram]')) return;
   const href = '/assets/diagrams/diagram.css';
-  const mount = () => import(/* @vite-ignore */ '/assets/diagrams/mount.js');
+  // a variable, not a literal: the kit's file is a plain asset, not a module TypeScript can resolve
+  const MOUNT = '/assets/diagrams/mount.js';
+  const mount = () => import(/* @vite-ignore */ MOUNT);
   const existing = document.querySelector<HTMLLinkElement>(`link[href="${href}"]`);
   const link = existing ?? document.createElement('link');
   if (link.sheet) return void mount();
