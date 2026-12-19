@@ -120,7 +120,7 @@ for (const [locale, path] of locales) {
     await expect(section).toHaveClass(/\bg2\b/);
     const flagships = projects.filter((p) => p.flagship).length;
     await expect(section.locator('.proj__row')).toHaveCount(flagships);
-    await expect(section.locator('.proj-more__card')).toHaveCount(projects.length - flagships);
+    await expect(section.locator('.proj-more__rows > li')).toHaveCount(projects.length - flagships);
     await expect(section.locator('details')).toHaveCount(0);
   });
 
