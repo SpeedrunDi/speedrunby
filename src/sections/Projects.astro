@@ -96,22 +96,37 @@ const status = (s: 'production' | 'in-dev') =>
               0,
               3,
             );
+            // a card with fewer than two marks names up to three of the other tools in words
+            const tail =
+              marks.length < 2
+                ? p.tags
+                    .filter((tag) => {
+                      const k = iconKey(tag);
+                      return !k || !marks.includes(k);
+                    })
+                    .slice(0, 3)
+                : [];
             return (
               <li class="card m-nolift proj-more__card">
                 <p class="proj-more__name">{p.name}</p>
                 <p class="t-small muted proj-more__meta">
                   {pick(p.category, locale)} · {years(p.years)}
                 </p>
-                {marks.length > 0 && (
-                  <span
-                    class="proj-more__icons ic-dark"
-                    role="img"
-                    aria-label={`${t('work.stack')}: ${p.tags.join(', ')}`}
-                  >
-                    {marks.map((n) => (
-                      <Icon name={n} size={24} />
-                    ))}
-                  </span>
+                {(marks.length > 0 || tail.length > 0) && (
+                  <div class="proj-more__stack">
+                    {marks.length > 0 && (
+                      <span
+                        class="proj-more__icons ic-dark"
+                        role="img"
+                        aria-label={`${t('work.stack')}: ${p.tags.join(', ')}`}
+                      >
+                        {marks.map((n) => (
+                          <Icon name={n} size={24} />
+                        ))}
+                      </span>
+                    )}
+                    {tail.length > 0 && <p class="proj-more__tags">{tail.join(' · ')}</p>}
+                  </div>
                 )}
               </li>
             );

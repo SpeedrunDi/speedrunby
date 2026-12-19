@@ -42,7 +42,8 @@ for (const path of paths) {
           let culprit = '';
           for (const d of Array.from(el.querySelectorAll<HTMLElement>('*'))) {
             const cs = getComputedStyle(d);
-            if (cs.display === 'none' || cs.position === 'fixed' || cs.visibility === 'hidden') continue;
+            if (cs.display === 'none' || cs.position === 'fixed' || cs.visibility === 'hidden')
+              continue;
             const dr = d.getBoundingClientRect();
             if (dr.height === 0) continue;
             let clipped = false;
@@ -65,7 +66,10 @@ for (const path of paths) {
       });
 
       for (const b of boxes) {
-        expect(b.overflow, `${b.name} content spills ${b.overflow.toFixed(0)}px below its box (${b.culprit})`).toBeLessThanOrEqual(1);
+        expect(
+          b.overflow,
+          `${b.name} content spills ${b.overflow.toFixed(0)}px below its box (${b.culprit})`,
+        ).toBeLessThanOrEqual(1);
       }
       for (let i = 1; i < boxes.length; i++) {
         const prev = boxes[i - 1];
