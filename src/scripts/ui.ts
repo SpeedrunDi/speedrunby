@@ -1,5 +1,5 @@
 // The only site script of its own: the language switch keeps the #hash, a
-// one-shot DevTools signature, and the Process frame's fragment CSS linked after load. Everything that moves comes from the kit
+// one-shot DevTools signature, and the below-the-fold sheets (Process fragments, About diagram) linked after load. Everything that moves comes from the kit
 // (public/assets/system.js and its parts), which loads as plain files.
 import { initConsoleSignature } from './console-sig';
 
@@ -11,27 +11,56 @@ function initLangSwitch() {
   });
 }
 
-// The kit's fragment stylesheets serve only #process, far below the fold, so they are not linked
-// in <head> (Layout.astro has the noscript fallback). The kit's ui.js links the ones a fragment
-// needs when it starts it; this makes sure all three arrive by the load event either way. Order
-// as the kit links them; one already present (by resolved href, as ui.js checks) is skipped.
-const FRAGMENT_CSS = [
-  '/assets/ui/base.css',
-  '/assets/ui/window/fragment.css',
-  '/assets/ui/pipeline-board/fragment.css',
+// Stylesheets that serve only sections far below the fold are not linked in <head>, where they
+// would block the first paint; this links them by the load event, when the page has the section.
+// - #process: the kit's fragment sheets (Layout.astro has the noscript fallback). The kit's ui.js
+//   links the ones a fragment needs when it starts it; this makes sure all three arrive either way.
+// - diagram.css (About) is linked by mountDiagrams below, which also holds the drawing back until it loads.
+// Order as the kit links them; one already present (by resolved href, as ui.js checks) is skipped.
+const LATE_CSS = [
+  {
+    selector: '#process',
+    hrefs: [
+      '/assets/ui/base.css',
+      '/assets/ui/window/fragment.css',
+      '/assets/ui/pipeline-board/fragment.css',
+    ],
+  },
 ];
 
-function linkFragmentCss() {
-  if (!document.getElementById('process')) return;
-  const present = new Set(
-    [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map((l) => l.href),
-  );
-  for (const href of FRAGMENT_CSS) {
-    if (present.has(new URL(href, location.href).href)) continue;
-    const link = document.createElement('link');
+// The diagram is drawn only once its sheet is in: diagram.js lays out at the element's real size and
+// records how tall the panel must be (--dg-min, which only grows), so a drawing built on the unstyled
+// element would leave the panel and the drawing out of step. So the kit's mount.js is not a <script> in
+// the page: it is imported here, after the sheet loads (the first paint is not held by either).
+function mountDiagrams() {
+  if (!document.querySelector('[data-diagram]')) return;
+  const href = '/assets/diagrams/diagram.css';
+  const mount = () => import(/* @vite-ignore */ '/assets/diagrams/mount.js');
+  const existing = document.querySelector<HTMLLinkElement>(`link[href="${href}"]`);
+  const link = existing ?? document.createElement('link');
+  if (link.sheet) return void mount();
+  link.addEventListener('load', mount, { once: true });
+  link.addEventListener('error', mount, { once: true });
+  if (!existing) {
     link.rel = 'stylesheet';
     link.href = href;
     document.head.appendChild(link);
+  }
+}
+
+function linkLateCss() {
+  const present = new Set(
+    [...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].map((l) => l.href),
+  );
+  for (const { selector, hrefs } of LATE_CSS) {
+    if (!document.querySelector(selector)) continue;
+    for (const href of hrefs) {
+      if (present.has(new URL(href, location.href).href)) continue;
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      document.head.appendChild(link);
+    }
   }
 }
 
@@ -41,5 +70,6 @@ function afterLoad(fn: () => void) {
 }
 
 initLangSwitch();
-afterLoad(linkFragmentCss);
+afterLoad(linkLateCss);
+afterLoad(mountDiagrams);
 initConsoleSignature();

@@ -90,3 +90,27 @@ test.describe('without scripts', () => {
     );
   });
 });
+
+for (const path of ['/', '/en/']) {
+  test(`diagram CSS ${path}: off the head, linked once after load, the diagram renders`, async ({
+    page,
+  }) => {
+    const raw = await (await page.request.get(path)).text();
+    expect(raw.slice(0, raw.indexOf('</head>'))).not.toContain('/assets/diagrams/diagram.css');
+    await page.goto(path);
+    await expect(
+      page.locator('link[rel="stylesheet"][href$="/assets/diagrams/diagram.css"]'),
+    ).toHaveCount(1);
+    const dg = page.locator('#about .dg');
+    await dg.scrollIntoViewIfNeeded();
+    // the sheet applied: the drawing sits absolutely in its panel, and the hub and four branches are there
+    await expect(dg).toHaveCSS('position', 'absolute');
+    await expect(dg.locator('.dg-node')).toHaveCount(5);
+    const [panel, drawing] = await Promise.all([
+      page.locator('#about .panel:has(> .dg)').boundingBox(),
+      dg.boundingBox(),
+    ]);
+    // drawn after the sheet, so the drawing and its panel agree (a build on the unstyled element left them 15px apart)
+    expect(Math.abs(panel!.height - drawing!.height)).toBeLessThan(2);
+  });
+}
