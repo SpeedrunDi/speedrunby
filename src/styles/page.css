@@ -97,6 +97,15 @@
   }
 }
 
+/* credentials: the band ground pads the section a little more; it keeps the system's one-screen padding instead */
+main > section#credentials.bg-band {
+  padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+}
+@media (min-width: 1280px) {
+  main > section#credentials.bg-band {
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+}
 /* credentials: the Pro card carries a 1px edge from the accent token (a still edge, no glow layer) */
 .creds__pro {
   --c-border: var(--accent);
@@ -380,6 +389,10 @@
   }
 }
 @media (max-width: 639px) {
+  /* statement, diagram, stats and the four jobs run past one phone screen: two whole screens, so the next section never frames in */
+  #about {
+    --hm: 2;
+  }
   .about__diagram .panel {
     --p-h: 240px;
   }
