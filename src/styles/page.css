@@ -364,7 +364,26 @@
   height: 16px;
 }
 
-/* about */
+/* about: the statement and, beside it on a wide screen, the diagram of the agent setup */
+.about__top {
+  display: grid;
+  gap: var(--s-6);
+}
+@media (min-width: 1180px) {
+  .about__top {
+    grid-template-columns: minmax(0, 1fr) clamp(520px, 40%, 560px);
+    column-gap: var(--s-7);
+    align-items: center;
+  }
+  .about__top > .section-head {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 639px) {
+  .about__diagram .panel {
+    --p-h: 240px;
+  }
+}
 .about__stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

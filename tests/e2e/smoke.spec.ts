@@ -138,6 +138,24 @@ for (const [locale, path] of locales) {
     await context.close();
   });
 
+  test(`${locale}: about diagram renders and is static under reduced motion`, async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ reducedMotion: 'reduce' });
+    const page = await context.newPage();
+    await page.goto(path);
+    const diagram = page.locator('#about .dg');
+    await diagram.scrollIntoViewIfNeeded();
+    // the hub and its four branches are drawn
+    await expect(diagram.locator('.dg-node')).toHaveCount(5);
+    const snapshot = () => diagram.evaluate((el) => el.innerHTML);
+    const before = await snapshot();
+    await page.waitForTimeout(4_500);
+    expect(await snapshot()).toBe(before);
+    await expect(page.locator('#about .loop-pause')).toHaveCount(0);
+    await context.close();
+  });
+
   test(`${locale}: CV link and hero actions`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('.hero a[href^="mailto:"]')).toBeVisible();
