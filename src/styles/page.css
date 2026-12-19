@@ -190,18 +190,16 @@ main > section#credentials.bg-band {
   padding: var(--s-2) var(--s-4);
   background: var(--surface-2, color-mix(in oklab, var(--ink) 4%, var(--bg)));
   border: 1px solid var(--line);
+  /* the panel's still ground is lit sand: the page's dark ground colour as ink and bright tiles on it (the site is dark-only) */
+  color: var(--bg);
+  border-radius: var(--r-md, 12px);
+  overflow: clip;
 }
-/* the panel's still ground is lit sand: dark ink and bright tiles on it, in both themes */
 @media (min-width: 1024px) {
   .proj__panel {
     min-height: 118px;
     align-content: space-between;
   }
-}
-.proj__panel {
-  color: var(--bg);
-  border-radius: var(--r-md, 12px);
-  overflow: clip;
 }
 .proj__panel .ic-tile {
   --tile-bg: var(--ic-white);
