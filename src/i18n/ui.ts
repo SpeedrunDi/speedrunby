@@ -48,7 +48,7 @@ export const ui = {
     'work.stack': 'Стек',
     'work.production': 'В продакшене',
     'work.indev': 'В разработке',
-    'work.showAll': 'Все проекты',
+    'work.more': 'Ещё {n} проектов',
     'work.source': 'Код',
     'process.title': 'Как я выпускаю код с Claude.',
     'process.lede':
@@ -140,7 +140,7 @@ export const ui = {
     'work.stack': 'Stack',
     'work.production': 'In production',
     'work.indev': 'In development',
-    'work.showAll': 'All projects',
+    'work.more': '{n} more projects',
     'work.source': 'Source',
     'process.title': 'How I ship code with Claude.',
     'process.lede':

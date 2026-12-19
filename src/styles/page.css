@@ -159,6 +159,18 @@
   background: var(--surface-2, color-mix(in oklab, var(--ink) 4%, var(--bg)));
   border: 1px solid var(--line);
 }
+/* the panel's still ground is lit sand: dark ink and bright tiles on it, in both themes */
+.proj__panel {
+  color: var(--bg);
+  border-radius: var(--r-md, 12px);
+  overflow: clip;
+}
+.proj__panel .ic-tile {
+  --tile-bg: var(--ic-white);
+}
+.proj__panel .proj__tags {
+  color: var(--bg);
+}
 .proj__icons {
   display: flex;
   gap: var(--s-3);
@@ -166,27 +178,53 @@
 .proj__tags {
   margin: 0;
 }
-.more {
-  margin-top: var(--s-5);
+.proj-more {
+  gap: var(--s-4);
 }
-.more > summary {
-  cursor: pointer;
-  list-style: none;
+.proj-more__title {
+  font-size: var(--t-h3, 24px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
-.more > summary::-webkit-details-marker {
-  display: none;
+.proj-more__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-3);
 }
-.more > summary::after {
-  content: '\2193';
+.proj-more__card {
+  --c-pad: var(--s-3);
+  gap: var(--s-1);
+  min-height: 0;
 }
-.more[open] > summary::after {
-  content: '\2191';
+.proj-more__name {
+  font-weight: 560;
+  line-height: 1.25;
+  text-wrap: balance;
 }
-.more__rows {
-  margin-top: var(--s-5);
+.proj-more__meta {
+  margin: 0;
 }
-.more:not([open]) > .more__rows {
-  display: none;
+.proj-more__icons {
+  display: flex;
+  gap: var(--s-2);
+  margin-top: auto;
+  padding-top: var(--s-2);
+}
+@media (max-width: 1279px) {
+  .proj-more__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .proj-more__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .proj-more__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* process: the app frame (the kit's recipe). Its fragment CSS loads after this sheet (see src/scripts/ui.ts),

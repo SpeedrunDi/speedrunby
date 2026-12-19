@@ -20,74 +20,104 @@ const result = (text: string) => {
   const r = text.split(marker)[1] ?? text;
   return r.charAt(0).toUpperCase() + r.slice(1);
 };
+// lit sand ground, held still (cards.md, Grounds); the hero owns grain-gradient
+const sand = JSON.stringify({
+  bg: '#d9ccb7',
+  surface: '#e9e0d2',
+  ink: '#2a2622',
+  accent: '#a8794a',
+});
+const still = JSON.stringify({ speed: 0 });
 const status = (s: 'production' | 'in-dev') =>
   s === 'production' ? t('work.production') : t('work.indev');
 ---
 
-<section class="section" id="projects" aria-labelledby="projects-h">
+<section class="section g2" id="projects" aria-labelledby="projects-h">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="projects-h">
-        {t('projects.title')}
-      </h2>
-    </div>
-    <ul class="proj">
-      {
-        flagships.map((p) => {
-          // the stack once: marks for the first four tools, the words only for what has no mark
-          const marks = [...new Set(p.tags.map(iconKey).filter((k): k is string => !!k))].slice(
-            0,
-            4,
-          );
-          const rest = p.tags.filter((tag) => {
-            const k = iconKey(tag);
-            return !k || !marks.includes(k);
-          });
-          return (
-            <li class="grid proj__row">
-              <div class="span-7">
-                <p class="proj__name">{p.name}</p>
-                <p>{result(pick(p.description, locale))}</p>
-                <p class="t-small muted proj__meta">
-                  {pick(p.category, locale)} · {years(p.years)} · {status(p.status)}
-                </p>
-              </div>
-              <div
-                class="span-5 start-8 proj__panel"
-                role="img"
-                aria-label={`${t('work.stack')}: ${p.tags.join(', ')}`}
-              >
-                <span class="proj__icons ic-dark">
-                  {marks.map((n) => (
-                    <Icon name={n} size={48} />
-                  ))}
-                </span>
-                {rest.length > 0 && (
-                  <p class="t-small muted proj__tags" aria-hidden="true">
-                    {rest.join(' · ')}
-                  </p>
-                )}
-              </div>
-            </li>
-          );
-        })
-      }
-    </ul>
-    <details class="more">
-      <summary class="link">{t('work.showAll')} ({rest.length})</summary>
-      <ul class="rows more__rows">
+    <div class="group">
+      <div class="section-head">
+        <h2 id="projects-h">
+          {t('projects.title')}
+        </h2>
+      </div>
+      <ul class="proj">
         {
-          rest.map((p) => (
-            <li>
-              <span class="rows__name">{p.name}</span>
-              <p class="t-small muted">
-                {pick(p.category, locale)} · {p.tags.slice(0, 4).join(', ')}
-              </p>
-              <span class="rows__value">{years(p.years)}</span>
-            </li>
-          ))
+          flagships.map((p, i) => {
+            // the stack once: marks for the first four tools, the words only for what has no mark
+            const marks = [...new Set(p.tags.map(iconKey).filter((k): k is string => !!k))].slice(
+              0,
+              4,
+            );
+            const rest = p.tags.filter((tag) => {
+              const k = iconKey(tag);
+              return !k || !marks.includes(k);
+            });
+            return (
+              <li class="grid proj__row">
+                <div class="span-7">
+                  <p class="proj__name">{p.name}</p>
+                  <p>{result(pick(p.description, locale))}</p>
+                  <p class="t-small muted proj__meta">
+                    {pick(p.category, locale)} · {years(p.years)} · {status(p.status)}
+                  </p>
+                </div>
+                <div
+                  class="span-5 start-8 proj__panel"
+                  data-fx="silk-folds"
+                  data-fx-seed={String(11 + 17 * i)}
+                  data-fx-palette={sand}
+                  data-fx-params={still}
+                  role="img"
+                  aria-label={`${t('work.stack')}: ${p.tags.join(', ')}`}
+                >
+                  <span class="proj__icons">
+                    {marks.map((n) => (
+                      <Icon name={n} size={48} />
+                    ))}
+                  </span>
+                  {rest.length > 0 && (
+                    <p class="t-small muted proj__tags" aria-hidden="true">
+                      {rest.join(' · ')}
+                    </p>
+                  )}
+                </div>
+              </li>
+            );
+          })
         }
       </ul>
-    </details>
+    </div>
+    <div class="group proj-more">
+      <h3 class="proj-more__title">{t('work.more').replace('{n}', String(rest.length))}</h3>
+      <ul class="proj-more__grid">
+        {
+          rest.map((p) => {
+            const marks = [...new Set(p.tags.map(iconKey).filter((k): k is string => !!k))].slice(
+              0,
+              3,
+            );
+            return (
+              <li class="card m-nolift proj-more__card">
+                <p class="proj-more__name">{p.name}</p>
+                <p class="t-small muted proj-more__meta">
+                  {pick(p.category, locale)} · {years(p.years)}
+                </p>
+                {marks.length > 0 && (
+                  <span
+                    class="proj-more__icons ic-dark"
+                    role="img"
+                    aria-label={`${t('work.stack')}: ${p.tags.join(', ')}`}
+                  >
+                    {marks.map((n) => (
+                      <Icon name={n} size={24} />
+                    ))}
+                  </span>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
   </div>
 </section>

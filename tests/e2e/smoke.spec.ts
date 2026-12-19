@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
+import { projects } from '../../src/data/projects';
 
 const locales = [
   ['ru', '/'],
@@ -113,14 +114,14 @@ for (const [locale, path] of locales) {
     await expect(page.locator('#experience')).toContainText('Odigital');
   });
 
-  test(`${locale}: projects: the rest sit behind a disclosure`, async ({ page }) => {
+  test(`${locale}: projects: two screens, the rest as cards without a click`, async ({ page }) => {
     await page.goto(path);
-    const more = page.locator('#projects details.more');
-    await expect(more.locator('ul')).toBeHidden();
-    await more.locator('summary').scrollIntoViewIfNeeded();
-    await more.locator('summary').click();
-    await expect(more.locator('ul')).toBeVisible();
-    expect(await more.locator('li').count()).toBeGreaterThan(5);
+    const section = page.locator('#projects');
+    await expect(section).toHaveClass(/\bg2\b/);
+    const flagships = projects.filter((p) => p.flagship).length;
+    await expect(section.locator('.proj__row')).toHaveCount(flagships);
+    await expect(section.locator('.proj-more__card')).toHaveCount(projects.length - flagships);
+    await expect(section.locator('details')).toHaveCount(0);
   });
 
   test(`${locale}: process app frame is static under reduced motion`, async ({ browser }) => {
