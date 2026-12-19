@@ -453,3 +453,27 @@
     padding: var(--s-3);
   }
 }
+
+/* short desktop screens (1280+ wide, up to 900 tall): the kit fixes every section at N screens from
+   1280px up, so content a short screen cannot hold spilled over the next section. Same pattern the kit
+   uses from 640 to 1279: at least its screens, growing past them rather than overlap. The hero keeps
+   its fixed height; #process .app.fill gets a definite height back (the .wrap is no longer one). */
+@media (min-width: 1280px) and (max-height: 900px) {
+  main > :is(section, .section):not(.hero, .section--hero),
+  body footer.closing {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100vh);
+    min-height: calc(var(--h, 1) * 100svh);
+    display: flex;
+    flex-direction: column;
+  }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container),
+  body footer.closing > .wrap {
+    flex: 1 0 auto;
+    height: auto;
+    min-height: 0;
+  }
+  main > section > .wrap > .app.ui.fill {
+    min-height: 480px;
+  }
+}
