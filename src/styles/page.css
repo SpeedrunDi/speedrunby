@@ -14,6 +14,26 @@
   max-width: none;
   transform: translateX(-50%);
 }
+/* hero, desktop: one still glow from the accent token behind the portrait frame, faded out before the words */
+@media (min-width: 1024px) {
+  .hero {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 28% 72% at 80% 50%,
+      color-mix(in oklab, var(--accent) 38%, transparent),
+      color-mix(in oklab, var(--accent) 14%, transparent) 55%,
+      transparent
+    );
+  }
+}
 /* hero, desktop: the words fill the portrait's height and the credential card stands on its foot line */
 @media (min-width: 1024px) {
   .hero--collage .hero__text {
@@ -77,7 +97,10 @@
   }
 }
 
-/* credentials */
+/* credentials: the Pro card carries a 1px edge from the accent token (a still edge, no glow layer) */
+.creds__pro {
+  --c-border: var(--accent);
+}
 .creds__badge {
   --p-h: 200px;
 }
