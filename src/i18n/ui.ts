@@ -48,7 +48,7 @@ export const ui = {
     'work.stack': 'Стек',
     'work.production': 'В продакшене',
     'work.indev': 'В разработке',
-    'work.showAll': 'Все проекты',
+    'work.more': 'Другие проекты · {n}',
     'work.source': 'Код',
     'process.title': 'Как я выпускаю код с Claude.',
     'process.lede':
@@ -76,6 +76,13 @@ export const ui = {
     'process.commit': 'Контракт отчётности: схема и миграция',
     'about.statement':
       'Я проектирую системы вокруг Claude и строю их с агентами. Каждый мерж проходит автотесты и независимое AI-ревью и ждёт **зелёного вердикта**.',
+    'about.diagramTitle': 'Как устроена работа с агентами',
+    'about.diagramAlt':
+      'Claude распределяет работу между исследованием, кодом, MCP-инструментами и ревью-гейтом.',
+    'about.dgResearch': 'Исследование',
+    'about.dgCode': 'Код',
+    'about.dgTools': 'MCP-инструменты',
+    'about.dgReview': 'Ревью-гейт',
     'about.expertise': 'Чем занимаюсь',
     'about.stats': 'В цифрах',
     'contact.title': 'Контакты.',
@@ -140,7 +147,7 @@ export const ui = {
     'work.stack': 'Stack',
     'work.production': 'In production',
     'work.indev': 'In development',
-    'work.showAll': 'All projects',
+    'work.more': 'Other projects · {n}',
     'work.source': 'Source',
     'process.title': 'How I ship code with Claude.',
     'process.lede':
@@ -169,6 +176,13 @@ export const ui = {
     'process.commit': 'Reporting contract: schema and migration',
     'about.statement':
       'I design systems around Claude and build them with agents. Every merge passes automated tests and an independent AI review, then waits for a **green verdict**.',
+    'about.diagramTitle': 'How the agent setup works',
+    'about.diagramAlt':
+      'Claude splits the work between research, code, MCP tools and a review gate.',
+    'about.dgResearch': 'Research',
+    'about.dgCode': 'Code',
+    'about.dgTools': 'MCP tools',
+    'about.dgReview': 'Review gate',
     'about.expertise': 'What I do',
     'about.stats': 'In numbers',
     'contact.title': 'Contact.',

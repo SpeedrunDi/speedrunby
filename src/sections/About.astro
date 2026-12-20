@@ -17,14 +17,37 @@ const statement = t('about.statement')
   .replace(/\*\*(.+?)\*\*/, '<strong>$1</strong>')
   // "AI-ревью" never breaks at its hyphen
   .replace(/AI-\S+/g, '<span class="nw">$&</span>');
+// a hub with four branches: the orchestrator and the four jobs it hands out (diagram.js, assets/diagrams)
+const diagram = {
+  layout: 'hub',
+  alt: t('about.diagramAlt'),
+  center: { label: 'Claude', icon: 'claude' },
+  spokes: [
+    { label: t('about.dgResearch'), icon: 'claude' },
+    { label: t('about.dgCode'), icon: 'claude-code' },
+    { label: t('about.dgTools'), icon: 'mcp' },
+    { label: t('about.dgReview'), icon: 'github' },
+  ],
+};
+const diagramJson = JSON.stringify(diagram).replace(/</g, '\\u003c');
 const firstSentence = (s: string) => s.split(/(?<=[.!?])\s/)[0];
 ---
 
 <section class="section" id="about" data-moment="word-highlight" aria-labelledby="about-h">
   <div class="wrap">
     <div class="group">
-      <div class="section-head">
-        <h2 id="about-h" class="mo-wh__text" set:html={statement} />
+      <div class="about__top">
+        <div class="section-head">
+          <h2 id="about-h" class="mo-wh__text" set:html={statement} />
+        </div>
+        <div class="card about__diagram">
+          <h3>{t('about.diagramTitle')}</h3>
+          <div class="panel panel--inset">
+            <div class="dg" data-diagram>
+              <script type="application/json" set:html={diagramJson} is:inline />
+            </div>
+          </div>
+        </div>
       </div>
       <dl class="about__stats">
         {

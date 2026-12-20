@@ -14,6 +14,26 @@
   max-width: none;
   transform: translateX(-50%);
 }
+/* hero, desktop: one still glow from the accent token behind the portrait frame, faded out before the words */
+@media (min-width: 1024px) {
+  .hero {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      ellipse 28% 72% at 80% 50%,
+      color-mix(in oklab, var(--accent) 38%, transparent),
+      color-mix(in oklab, var(--accent) 14%, transparent) 55%,
+      transparent
+    );
+  }
+}
 /* hero, desktop: the words fill the portrait's height and the credential card stands on its foot line */
 @media (min-width: 1024px) {
   .hero--collage .hero__text {
@@ -77,7 +97,19 @@
   }
 }
 
-/* credentials */
+/* credentials: the band ground pads the section a little more; it keeps the system's one-screen padding instead */
+main > section#credentials.bg-band {
+  padding: var(--padt) 0 calc(var(--padb) + var(--bar));
+}
+@media (min-width: 1280px) {
+  main > section#credentials.bg-band {
+    min-height: calc(var(--h, 1) * 100svh);
+  }
+}
+/* credentials: the Pro card carries a 1px edge from the accent token (a still edge, no glow layer) */
+.creds__pro {
+  --c-border: var(--accent);
+}
 .creds__badge {
   --p-h: 200px;
 }
@@ -138,7 +170,7 @@
 .proj__row {
   padding-block: var(--s-3);
   border-bottom: 1px solid var(--line);
-  align-items: center;
+  align-items: start;
 }
 .proj__row:first-child {
   padding-top: 0;
@@ -158,6 +190,22 @@
   padding: var(--s-2) var(--s-4);
   background: var(--surface-2, color-mix(in oklab, var(--ink) 4%, var(--bg)));
   border: 1px solid var(--line);
+  /* the panel's still ground is lit sand: the page's dark ground colour as ink and bright tiles on it (the site is dark-only) */
+  color: var(--bg);
+  border-radius: var(--r-md, 12px);
+  overflow: clip;
+}
+@media (min-width: 1024px) {
+  .proj__panel {
+    min-height: 118px;
+    align-content: space-between;
+  }
+}
+.proj__panel .ic-tile {
+  --tile-bg: var(--ic-white);
+}
+.proj__panel .proj__tags {
+  color: var(--bg);
 }
 .proj__icons {
   display: flex;
@@ -166,27 +214,60 @@
 .proj__tags {
   margin: 0;
 }
-.more {
-  margin-top: var(--s-5);
+.proj-more {
+  gap: var(--s-4);
 }
-.more > summary {
-  cursor: pointer;
-  list-style: none;
+.proj-more__title {
+  margin: 0;
 }
-.more > summary::-webkit-details-marker {
-  display: none;
+.proj-more__cols {
+  display: grid;
+  align-items: start;
 }
-.more > summary::after {
-  content: '\2193';
+.proj-more__rows > li {
+  padding-block: var(--s-2);
+  align-items: center;
 }
-.more[open] > summary::after {
-  content: '\2191';
+.proj-more__rows > li:first-child {
+  padding-top: var(--s-2);
 }
-.more__rows {
-  margin-top: var(--s-5);
+.proj-more__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  margin: 0;
 }
-.more:not([open]) > .more__rows {
-  display: none;
+.proj-more__icons {
+  display: inline-flex;
+  gap: var(--s-1);
+}
+.proj-more__tags {
+  white-space: normal;
+}
+@media (max-width: 1023px) {
+  .proj-more__cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .proj-more__rows + .proj-more__rows > li:first-child {
+    border-top: 0;
+  }
+}
+@media (max-width: 639px) {
+  .proj-more__rows > li {
+    padding-block: 2px;
+    gap: 0 var(--s-3);
+  }
+  .proj-more__rows > li:first-child {
+    padding-top: 2px;
+  }
+  .proj-more__meta,
+  .proj-more__rows .rows__value {
+    display: none;
+  }
+  .proj-more__rows > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* process: the app frame (the kit's recipe). Its fragment CSS loads after this sheet (see src/scripts/ui.ts),
@@ -274,7 +355,30 @@
   height: 16px;
 }
 
-/* about */
+/* about: the statement and, beside it on a wide screen, the diagram of the agent setup */
+.about__top {
+  display: grid;
+  gap: var(--s-6);
+}
+@media (min-width: 1180px) {
+  .about__top {
+    grid-template-columns: minmax(0, 1fr) clamp(520px, 40%, 560px);
+    column-gap: var(--s-7);
+    align-items: center;
+  }
+  .about__top > .section-head {
+    margin-bottom: 0;
+  }
+}
+@media (max-width: 639px) {
+  /* statement, diagram, stats and the four jobs run past one phone screen: two whole screens, so the next section never frames in */
+  #about {
+    --hm: 2;
+  }
+  .about__diagram .panel {
+    --p-h: 240px;
+  }
+}
 .about__stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -451,5 +555,29 @@
   }
   .exp__panel {
     padding: var(--s-3);
+  }
+}
+
+/* short desktop screens (1280+ wide, up to 900 tall): the kit fixes every section at N screens from
+   1280px up, so content a short screen cannot hold spilled over the next section. Same pattern the kit
+   uses from 640 to 1279: at least its screens, growing past them rather than overlap. The hero keeps
+   its fixed height; #process .app.fill gets a definite height back (the .wrap is no longer one). */
+@media (min-width: 1280px) and (max-height: 900px) {
+  main > :is(section, .section):not(.hero, .section--hero),
+  body footer.closing {
+    height: auto;
+    min-height: calc(var(--h, 1) * 100vh);
+    min-height: calc(var(--h, 1) * 100svh);
+    display: flex;
+    flex-direction: column;
+  }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container),
+  body footer.closing > .wrap {
+    flex: 1 0 auto;
+    height: auto;
+    min-height: 0;
+  }
+  main > section > .wrap > .app.ui.fill {
+    min-height: 480px;
   }
 }

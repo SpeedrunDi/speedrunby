@@ -4,7 +4,7 @@ import { stackIcons, channelIcons } from '../data/stack-icons';
 interface Props {
   /** an item name of src/data/stack.ts */
   name: string;
-  size?: 32 | 40 | 48;
+  size?: 24 | 32 | 40 | 48;
 }
 const { name, size = 40 } = Astro.props;
 const ic = stackIcons[name] ?? channelIcons[name];
