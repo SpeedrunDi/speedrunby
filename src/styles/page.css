@@ -338,6 +338,14 @@ main > section#credentials.bg-band {
     padding-bottom: 56px;
   }
 }
+/* the queued steps' words: the kit's soft ink is 3.8:1 on this ground, the body ink of the frame reads */
+.app .ui-pipe .ui-pipe__step :is(.ui-pipe__nm, .ui-pipe__cmd, .ui-pipe__time) {
+  color: var(--u-text-2);
+}
+.app .ui-pipe .ui-pipe__step.is-run :is(.ui-pipe__nm, .ui-pipe__time),
+.app .ui-pipe .ui-pipe__step.is-done .ui-pipe__nm {
+  color: var(--u-ink);
+}
 /* the run is never clipped, so its pane takes no fade */
 .app > .app__pane.app__pane--open::after {
   display: none;

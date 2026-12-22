@@ -5,8 +5,10 @@ interface Props {
   /** an item name of src/data/stack.ts */
   name: string;
   size?: 24 | 32 | 40 | 48;
+  /** the name is written beside the icon, so a screen reader gets it once */
+  decorative?: boolean;
 }
-const { name, size = 40 } = Astro.props;
+const { name, size = 40, decorative = false } = Astro.props;
 const ic = stackIcons[name] ?? channelIcons[name];
 ---
 
@@ -17,7 +19,7 @@ const ic = stackIcons[name] ?? channelIcons[name];
         class={`ic ic-${size}${ic.cls ? ` ${ic.cls}` : ''}`}
         data-icon={ic.icon}
         src={`/assets/icons/${ic.icon}.svg`}
-        alt={ic.alt}
+        alt={decorative ? '' : ic.alt}
         width={ic.w}
         height={ic.h}
         loading="lazy"

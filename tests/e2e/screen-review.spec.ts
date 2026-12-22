@@ -397,3 +397,28 @@ for (const [locale, path] of locales) {
     );
   });
 }
+
+for (const width of [390, 1440]) {
+  test(`process: every step's words keep their contrast at ${width}`, async ({ page }) => {
+    // reduced motion holds the board on its resting picture: two done, one running, two queued
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    await openProcess(page);
+    const words = page.locator('#process').locator('.ui-pipe__nm, .ui-pipe__cmd, .ui-pipe__time');
+    let seen = 0;
+    for (const word of await words.all()) {
+      if (!(await word.isVisible())) continue;
+      seen++;
+      expect(await tagsContrast(word), await word.innerText()).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(seen).toBeGreaterThanOrEqual(10);
+  });
+}
+
+test('contacts: a channel icon does not repeat the name written beside it', async ({ page }) => {
+  await page.goto('/');
+  const icons = page.locator('.contact__rows img');
+  expect(await icons.count()).toBeGreaterThanOrEqual(3);
+  for (const icon of await icons.all()) await expect(icon).toHaveAttribute('alt', '');
+});
