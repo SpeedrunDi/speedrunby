@@ -1,5 +1,6 @@
 import type { L, Locale } from '../i18n/types';
 import { featuredCredential } from './credentials.ts';
+import { EMAIL } from './email.ts';
 
 /** Public path of the generated CV PDF (built by scripts/build-cv.mjs). */
 export const cvPath = (locale: Locale) => `/cv/Kydyraliev_CV_${locale}.pdf`;
@@ -25,10 +26,10 @@ export const profile = {
     en: 'EvoGroup.ai · Claude AI Architect',
   } satisfies L,
   availability: {
-    ru: 'Открыт к предложениям · удалённо / гибрид',
-    en: 'Open to offers · remote / hybrid',
+    ru: 'Открыт к работе и проектам · удалённо или гибрид',
+    en: 'Open to roles and projects · remote or hybrid',
   } satisfies L,
-  email: 'amanmaksat0@gmail.com',
+  email: EMAIL,
   socials: {
     github: 'https://github.com/SpeedrunDi',
     linkedin: 'https://www.linkedin.com/in/speedrunbyit/',

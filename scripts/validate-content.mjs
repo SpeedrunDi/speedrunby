@@ -9,19 +9,23 @@ const L = z.object({
   en: z.string().min(1),
 });
 
-const Project = z.object({
+const ProjectShape = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
   category: L,
   years: z.string().min(4),
   flagship: z.literal(true).optional(),
   status: z.enum(['production', 'in-dev']),
-  description: L,
+  summary: L,
+  outcome: L.optional(),
   tags: z.array(z.string().min(1)).min(1).max(6),
   links: z
     .object({ github: z.string().url().optional(), live: z.string().url().optional() })
     .optional(),
   confidential: z.literal(true).optional(),
+});
+const Project = ProjectShape.refine((p) => !p.flagship || !!p.outcome, {
+  message: 'a flagship project states its outcome',
 });
 
 const Credential = z

@@ -1,7 +1,7 @@
 ---
 import { type Locale } from '../i18n/types';
 import { t as pick, useTranslations } from '../i18n/utils';
-import { projects } from '../data/projects';
+import { codeUrl, projects, type Project } from '../data/projects';
 import { iconKey } from '../data/stack-icons';
 import Icon from '../components/Icon.astro';
 
@@ -14,12 +14,8 @@ const years = (y: string) => (locale === 'en' ? y.replace('н.\u00a0в.', 'prese
 const t = useTranslations(locale);
 const flagships = projects.filter((p) => p.flagship);
 const rest = projects.filter((p) => !p.flagship);
-const marker = locale === 'ru' ? 'Результат: ' : 'Result: ';
-/** the "Result:" sentence of a flagship description, capitalised */
-const result = (text: string) => {
-  const r = text.split(marker)[1] ?? text;
-  return r.charAt(0).toUpperCase() + r.slice(1);
-};
+/** the accessible name of a code link says which project's code it is */
+const codeName = (p: Project) => `${t('work.source')}: ${p.name}`;
 // lit sand ground, held still (cards.md, Grounds); the hero owns grain-gradient
 // one lit palette per panel (cards.md: sand, sky, sage), so the four grounds are not one card
 const palettes = [
@@ -33,13 +29,14 @@ const status = (s: 'production' | 'in-dev') =>
   s === 'production' ? t('work.production') : t('work.indev');
 ---
 
-<section class="section g2" id="projects" aria-labelledby="projects-h">
+<section class="section" id="projects" aria-labelledby="projects-h">
   <div class="wrap">
     <div class="group">
       <div class="section-head">
         <h2 id="projects-h">
           {t('projects.title')}
         </h2>
+        <p class="t-small muted proj__nda">{t('projects.lede')}</p>
       </div>
       <ul class="proj">
         {
@@ -56,11 +53,23 @@ const status = (s: 'production' | 'in-dev') =>
             return (
               <li class="grid proj__row">
                 <div class="span-7 proj__text">
-                  <p class="proj__name">{p.name}</p>
-                  <p>{result(pick(p.description, locale))}</p>
+                  <h3 class="proj__name">{p.name}</h3>
+                  <p class="proj__summary">{pick(p.summary, locale)}</p>
+                  <p class="proj__outcome">{pick(p.outcome!, locale)}</p>
                   <p class="t-small muted proj__meta">
                     {pick(p.category, locale)} · {years(p.years)} · {status(p.status)}
                   </p>
+                  {codeUrl(p) && (
+                    <a
+                      class="link proj__code"
+                      href={codeUrl(p)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={codeName(p)}
+                    >
+                      {t('work.source')}
+                    </a>
+                  )}
                 </div>
                 <div
                   class="span-5 start-8 proj__panel"
@@ -114,7 +123,8 @@ const status = (s: 'production' | 'in-dev') =>
                       : [];
                   return (
                     <li>
-                      <span class="rows__name">{p.name}</span>
+                      <h3 class="rows__name proj-more__name">{p.name}</h3>
+                      <p class="proj__summary">{pick(p.summary, locale)}</p>
                       <p class="t-small muted proj-more__meta">
                         <span>{pick(p.category, locale)}</span>
                         {marks.length > 0 && (
@@ -130,6 +140,17 @@ const status = (s: 'production' | 'in-dev') =>
                         )}
                         {tail.length > 0 && <span class="proj-more__tags">{tail.join(' · ')}</span>}
                       </p>
+                      {codeUrl(p) && (
+                        <a
+                          class="link proj__code"
+                          href={codeUrl(p)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={codeName(p)}
+                        >
+                          {t('work.source')}
+                        </a>
+                      )}
                       <span class="rows__value">{years(p.years)}</span>
                     </li>
                   );

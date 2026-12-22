@@ -114,10 +114,9 @@ for (const [locale, path] of locales) {
     await expect(page.locator('#experience')).toContainText('Odigital');
   });
 
-  test(`${locale}: projects: two screens, the rest as cards without a click`, async ({ page }) => {
+  test(`${locale}: projects: flagships, then the rest, without a click`, async ({ page }) => {
     await page.goto(path);
     const section = page.locator('#projects');
-    await expect(section).toHaveClass(/\bg2\b/);
     const flagships = projects.filter((p) => p.flagship).length;
     await expect(section.locator('.proj__row')).toHaveCount(flagships);
     await expect(section.locator('.proj-more__rows > li')).toHaveCount(projects.length - flagships);

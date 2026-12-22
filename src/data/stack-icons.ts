@@ -15,6 +15,8 @@ export interface StackIcon {
 
 export const stackIcons: Record<string, StackIcon> = {
   'Claude Code': { icon: 'claude-code', alt: 'Claude Code', cls: 'ic-land', w: 40, h: 25 },
+  // not an item of the stack list: the mark of the Claude models and API on project panels
+  Claude: { icon: 'claude', alt: 'Claude', w: 40, h: 40 },
   MCP: { icon: 'mcp', alt: 'Model Context Protocol', label: 'MCP', cls: 'ic-ink', w: 36, h: 40 },
   'Java 21': { icon: 'java', alt: 'Java', cls: 'ic-tall', w: 30, h: 40 },
   'Spring Boot': { icon: 'spring', alt: 'Spring', w: 40, h: 40 },
@@ -32,7 +34,12 @@ export const stackIcons: Record<string, StackIcon> = {
 };
 
 /** Project tags and CV words that name a tool by a shorter label. */
-const aliases: Record<string, string> = { Java: 'Java 21', 'Next.js': 'Next.js' };
+const aliases: Record<string, string> = {
+  Java: 'Java 21',
+  'Next.js': 'Next.js',
+  'Claude API': 'Claude',
+  'Claude Haiku': 'Claude',
+};
 
 /** The icon entry for a tag of a project, if the tool has a real mark. */
 export const iconKey = (tag: string): string | undefined => {

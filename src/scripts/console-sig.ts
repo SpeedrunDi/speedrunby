@@ -3,6 +3,8 @@
 // "browser errors logged to console" best-practices audit never moves.
 // Zero DOM, zero layout, zero listeners: it cannot touch LCP or CLS,
 // and it fires at most once per page load.
+import { EMAIL } from '../data/email';
+
 let done = false;
 
 export function initConsoleSignature() {
@@ -23,9 +25,7 @@ export function initConsoleSignature() {
     const stack = en
       ? 'Astro · a plain-CSS design kit · strict CSP — no framework runtime on the client.'
       : 'Astro · дизайн-кит на чистом CSS · строгий CSP — без рантайма фреймворка на клиенте.';
-    const line = en
-      ? 'Building something similar? → a.kydyraliev@evogroup.ai'
-      : 'Строишь похожее? → a.kydyraliev@evogroup.ai';
+    const line = `${en ? 'Building something similar?' : 'Строишь похожее?'} → ${EMAIL}`;
 
     const mono = 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace';
     console.info(
