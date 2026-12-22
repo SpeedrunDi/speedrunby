@@ -13,6 +13,8 @@ export interface Credential {
   accreditationId?: string;
   kind?: L;
   description?: L;
+  /** Month and year as they follow «Выдан» / «Действует до» (EN: "Issued" / "Valid to"):
+   * the RU forms carry their own case, «в ноябре 2026», «ноября 2027». */
   issued?: L;
   validTo?: L;
   skills?: string[];
@@ -41,8 +43,8 @@ export const credentials: Credential[] = [
       ru: 'Старший уровень сертификации Claude Certified Architect. Подтверждает умение развёртывать Claude в масштабе предприятия: проектировать интеграции, оптимизировать решения и выстраивать управление рисками и governance.',
       en: 'The senior level of the Claude Certified Architect program. It covers deploying Claude at enterprise scale: designing integrations, optimizing solutions, and setting up risk management and governance.',
     },
-    issued: { ru: 'ноябрь 2026', en: 'November 2026' },
-    validTo: { ru: 'ноябрь 2027', en: 'November 2027' },
+    issued: { ru: 'в\u00a0ноябре 2026', en: 'November 2026' },
+    validTo: { ru: 'ноября 2027', en: 'November 2027' },
     validUntil: '2027-11-29',
     skills: [
       'AI Governance',
@@ -67,8 +69,8 @@ export const credentials: Credential[] = [
       ru: 'Сертификат Claude Certified Architect – Foundations предназначен для solution-архитекторов. Обладатель умеет проектировать и создавать приложения на Claude с помощью Claude Code, Claude Agent SDK, Claude API и MCP.',
       en: 'The Claude Certified Architect – Foundations credential is designed for solution architects. Earners can design and build production applications with Claude using Claude Code, the Claude Agent SDK, the Claude API, and MCP.',
     },
-    issued: { ru: 'май 2026', en: 'May 2026' },
-    validTo: { ru: 'май 2027', en: 'May 2027' },
+    issued: { ru: 'в\u00a0мае 2026', en: 'May 2026' },
+    validTo: { ru: 'мая 2027', en: 'May 2027' },
     validUntil: '2027-05',
     skills: [
       'AI System Design',

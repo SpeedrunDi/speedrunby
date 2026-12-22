@@ -9,6 +9,10 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
+// Russian typography leaves a four-digit number unseparated (1800), English writes 1,800
+const number = new Intl.NumberFormat(locale === 'ru' ? 'ru-RU' : 'en-US', {
+  useGrouping: locale === 'ru' ? 'min2' : 'always',
+});
 
 // the statement carries one accent word, marked **like this** in the copy
 const statement = t('about.statement')
@@ -22,11 +26,12 @@ const diagram = {
   layout: 'hub',
   alt: t('about.diagramAlt'),
   center: { label: 'Claude', icon: 'claude' },
+  // cap: on a phone the spokes are icon tiles, and this keeps their names under them
   spokes: [
-    { label: t('about.dgResearch'), icon: 'claude' },
-    { label: t('about.dgCode'), icon: 'claude-code' },
-    { label: t('about.dgTools'), icon: 'mcp' },
-    { label: t('about.dgReview'), icon: 'github' },
+    { label: t('about.dgResearch'), icon: 'claude', cap: true },
+    { label: t('about.dgCode'), icon: 'claude-code', cap: true },
+    { label: t('about.dgTools'), icon: 'mcp', cap: true },
+    { label: t('about.dgReview'), icon: 'github', cap: true },
   ],
 };
 const diagramJson = JSON.stringify(diagram).replace(/</g, '\\u003c');
@@ -47,13 +52,34 @@ const firstSentence = (s: string) => s.split(/(?<=[.!?])\s/)[0];
               <script type="application/json" set:html={diagramJson} is:inline />
             </div>
           </div>
+          {/* without scripts nothing is drawn: the same five names as a list */}
+          <noscript>
+            <ul class="about__legend ic-dark">
+              {
+                [diagram.center, ...diagram.spokes].map((n) => (
+                  <li>
+                    <span class="ic-tile ic-tile--32">
+                      <img
+                        class="ic ic-32"
+                        src={`/assets/icons/${n.icon}.svg`}
+                        alt=""
+                        width="24"
+                        height="24"
+                      />
+                    </span>
+                    {n.label}
+                  </li>
+                ))
+              }
+            </ul>
+          </noscript>
         </div>
       </div>
       <dl class="about__stats">
         {
           profile.stats.map((s) => (
             <div>
-              <dt class="t-stat">{`${s.prefix ?? ''}${s.value.toLocaleString('en-US')}${s.suffix}`}</dt>
+              <dt class="t-stat">{`${s.prefix ?? ''}${number.format(s.value)}${s.suffix}`}</dt>
               <dd class="t-small muted">{pick(s.label, locale)}</dd>
             </div>
           ))

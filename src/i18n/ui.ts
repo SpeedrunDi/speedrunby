@@ -32,7 +32,7 @@ export const ui = {
     'badge.verify': 'Проверить на Credly',
     'credentials.title': 'Сертификаты по Claude.',
     'credentials.lede': 'Professional от Anthropic, проверяется на Credly.',
-    'credentials.proctored': 'Проктор-экзамен',
+    'credentials.proctored': 'Экзамен с прокторингом',
     'credentials.issued': 'Выдан',
     'credentials.validTo': 'Действует до',
     'credentials.others': 'Другие сертификаты',

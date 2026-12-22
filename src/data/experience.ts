@@ -26,9 +26,9 @@ export const experience: ExperienceEntry[] = [
     kind: 'work',
     org: 'EvoGroup.ai',
     place: { ru: 'Бишкек', en: 'Bishkek' },
-    period: { ru: '06.2025 — н. в.', en: '06.2025 — present' },
+    period: { ru: '06.2025 — н.\u00a0в.', en: '06.2025 — present' },
     highlight: {
-      ru: 'Claude AI Architect с 05.2026, до этого Full-Stack Engineer. 85% из 9 600+ моих коммитов сделаны с агентами; ревью-гейты, которые я предложил, обязательны для всей команды.',
+      ru: 'Claude AI Architect с 05.2026, до этого Full-Stack Engineer. 85% из 9\u00a0600+ моих коммитов сделаны с агентами; ревью-гейты, которые я предложил, обязательны для всей команды.',
       en: 'Claude AI Architect since 05.2026, Full-Stack Engineer before. 85% of my 9,600+ commits were made with agents; the review gates I proposed are mandatory for the whole team.',
     },
     summary: {
@@ -38,10 +38,10 @@ export const experience: ExperienceEntry[] = [
     roles: [
       {
         title: { ru: 'Claude AI Architect', en: 'Claude AI Architect' },
-        period: { ru: '05.2026 — н. в.', en: '05.2026 — present' },
+        period: { ru: '05.2026 — н.\u00a0в.', en: '05.2026 — present' },
         bullets: [
           {
-            ru: 'Разрабатываю с агентами Claude Code: 85% из 9 600+ моих коммитов сделаны с агентами. Каждая задача идёт в своём worktree и до пуша проходит автотесты и независимое AI-ревью кода и безопасности. Мерж только после зелёного вердикта.',
+            ru: 'Разрабатываю с агентами Claude Code: 85% из 9\u00a0600+ моих коммитов сделаны с агентами. Каждая задача идёт в своём worktree и до пуша проходит автотесты и независимое AI-ревью кода и безопасности. Мерж только после зелёного вердикта.',
             en: 'I develop with Claude Code agents: 85% of my 9,600+ commits were made with agents. Each task runs in its own worktree and passes automated tests and an independent AI review of code and security before the push. Merge happens only on a green verdict.',
           },
           {
@@ -89,8 +89,8 @@ export const experience: ExperienceEntry[] = [
     place: { ru: 'удалённо', en: 'remote' },
     period: { ru: '08.2023 — 01.2025', en: '08.2023 — 01.2025' },
     highlight: {
-      ru: 'Frontend и full-stack: образовательная платформа, сайты для e-commerce и маркетинга на React, Next.js и Vue 3.',
-      en: 'Frontend and full-stack: an education platform and e-commerce and marketing sites on React, Next.js and Vue 3.',
+      ru: 'Frontend и full-stack: образовательная платформа, сайты для e-\u2060commerce и маркетинга на React, Next.js и Vue 3.',
+      en: 'Frontend and full-stack: an education platform and e-\u2060commerce and marketing sites on React, Next.js and Vue 3.',
     },
     summary: {
       ru: 'Распределённая команда, заказная разработка для образования, e-commerce и маркетинга.',

@@ -38,7 +38,7 @@ export const projects: Project[] = [
     status: 'in-dev',
     confidential: true,
     description: {
-      ru: 'Задача: собрать платформу эксплуатации парка развлечений от ТЗ до рабочего стенда. Стек: Java 21, Spring Boot, PostgreSQL, React, агенты Claude Code с ревью-гейтами. Результат: MVP на тестовом стенде за 3 недели, 7 100+ автотестов, покрытие backend 98,9% по строкам.',
+      ru: 'Задача: собрать платформу эксплуатации парка развлечений от ТЗ до рабочего стенда. Стек: Java 21, Spring Boot, PostgreSQL, React, агенты Claude Code с ревью-гейтами. Результат: MVP на тестовом стенде за 3 недели, 7\u00a0100+ автотестов, покрытие backend 98,9% по строкам.',
       en: 'Task: build an amusement-park operations platform from requirements to a working test stand. Stack: Java 21, Spring Boot, PostgreSQL, React, Claude Code agents behind review gates. Result: an MVP on a test stand in 3 weeks, 7,100+ automated tests, 98.9% backend line coverage.',
     },
     tags: ['Java 21', 'Spring Boot', 'PostgreSQL', 'React', 'Claude Code'],
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     id: 'erp-offline-pos',
     name: 'ERP with Offline Point of Sale',
     category: { ru: 'ERP', en: 'ERP' },
-    years: '2025 — н.в.',
+    years: '2025 — н.\u00a0в.',
     flagship: true,
     status: 'in-dev',
     confidential: true,

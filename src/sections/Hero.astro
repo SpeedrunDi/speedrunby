@@ -4,6 +4,13 @@ import { useTranslations } from '../i18n/utils';
 import { cvPath, profile } from '../data/profile';
 import { featuredCredential } from '../data/credentials';
 import Arrow from '../components/Arrow.astro';
+// hashed file names (/_astro/, cached for a year): a new portrait always reaches returning visitors
+import avif480 from '../images/portrait-480.avif?url';
+import avif800 from '../images/portrait-800.avif?url';
+import avif1247 from '../images/portrait-1247.avif?url';
+import webp480 from '../images/portrait-480.webp?url';
+import webp800 from '../images/portrait-800.webp?url';
+import webp1247 from '../images/portrait-1247.webp?url';
 
 interface Props {
   locale: Locale;
@@ -11,6 +18,8 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const pro = featuredCredential;
+const portraitSizes =
+  '(max-width: 479px) 210px, (max-width: 1023px) 310px, (max-width: 1279px) 400px, 500px';
 // "AI-архитектор" never breaks at its hyphen
 const title = t('hero.title').replace(/AI-\S+/, '<span class="nw">$&</span>');
 ---
@@ -50,13 +59,19 @@ const title = t('hero.title').replace(/AI-\S+/, '<span class="nw">$&</span>');
       </div>
       <div class="hero__art span-5 start-8" data-fx="grain-gradient" data-fx-seed="7">
         <picture>
-          <source media="(max-width: 639px)" srcset="/images/portrait-cut-sm.webp" />
+          <source
+            type="image/avif"
+            srcset={`${avif480} 480w, ${avif800} 800w, ${avif1247} 1247w`}
+            sizes={portraitSizes}
+          />
           <img
             class="hero__portrait"
-            src="/images/portrait-cut.webp"
+            src={webp800}
+            srcset={`${webp480} 480w, ${webp800} 800w, ${webp1247} 1247w`}
+            sizes={portraitSizes}
             alt={t('hero.portraitAlt')}
-            width="779"
-            height="1177"
+            width="1247"
+            height="1800"
             fetchpriority="high"
             decoding="async"
           />

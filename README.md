@@ -58,7 +58,8 @@ flowchart LR
 ```sh
 pnpm install
 pnpm dev       # local dev server
-pnpm build     # production build to dist/ (regenerates OG cards)
+pnpm build     # production build to dist/
+pnpm og        # redraw the OG cards, then commit public/og/
 pnpm preview   # serve the production build
 pnpm test:e2e  # Playwright smoke
 pnpm lhci      # local Lighthouse CI run
