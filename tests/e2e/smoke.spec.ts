@@ -92,10 +92,15 @@ for (const [locale, path] of locales) {
     }
   });
 
-  test(`${locale}: Professional credential, 5+ years, no stale "4+"`, async ({ page }) => {
+  test(`${locale}: Professional credential, since 2021, no counted years`, async ({ page }) => {
     await page.goto(path);
     const text = await page.locator('body').innerText();
-    expect(text).toContain('5+');
+    expect(text).toContain(
+      locale === 'ru'
+        ? 'В коммерческой разработке с 2021 года'
+        : 'In commercial development since 2021',
+    );
+    expect(text).not.toMatch(/\b5\+/);
     expect(text).toContain('Professional');
     expect(text).not.toContain('4+');
     expect(text).toContain('996/1000');

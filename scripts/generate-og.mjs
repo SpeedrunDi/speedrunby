@@ -14,7 +14,7 @@ const LOCALES = {
     name1: 'Amankeldi',
     name2: 'Kydyraliev',
     sub1: 'Claude AI-архитектор',
-    sub2: '5+ лет в продакшене',
+    sub2: 'В разработке с 2021 года',
     url: 'speedrunby.pages.dev',
   },
   en: {
@@ -23,7 +23,7 @@ const LOCALES = {
     name1: 'Amankeldi',
     name2: 'Kydyraliev',
     sub1: 'Claude AI Architect',
-    sub2: '5+ years in production',
+    sub2: 'In development since 2021',
     url: 'speedrunby.pages.dev',
   },
 };
