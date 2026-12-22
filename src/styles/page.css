@@ -98,6 +98,26 @@
   }
 }
 
+/* open to offers: a quiet line that belongs to the buttons above it */
+.hero__text > .hero__availability {
+  margin-top: var(--s-4);
+}
+@media (max-width: 639px) {
+  /* one centred line under the centred buttons: each extra line comes out of the portrait */
+  /* the gaps above give back most of the line's height */
+  .hero__text > .hero__lead {
+    margin-top: var(--s-4);
+  }
+  .hero__text > .btn-row {
+    margin-top: var(--s-5);
+  }
+  .hero__text > .hero__availability {
+    margin-top: 0;
+    text-align: center;
+    font-size: 13px;
+  }
+}
+
 /* credentials: the band ground pads the section a little more; it keeps the system's one-screen padding instead */
 main > section#credentials.bg-band {
   padding: var(--padt) 0 calc(var(--padb) + var(--bar));
@@ -193,6 +213,34 @@ main > section#credentials.bg-band {
 .proj__meta {
   margin-top: var(--s-2);
 }
+/* the disclosure is a note under the title, not a second title */
+#projects .section-head > .proj__nda {
+  margin-top: var(--s-3);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.proj__outcome {
+  color: var(--muted);
+}
+.proj-more__name {
+  font: inherit;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.proj__code {
+  grid-column: 1;
+  justify-self: start;
+  margin-top: var(--s-1);
+}
+/* the section is as tall as its projects: the kit's two equal screens left a gap between the two groups */
+main > section#projects {
+  height: auto;
+  min-height: 100svh;
+}
+main > section#projects > .wrap {
+  height: auto;
+  gap: var(--s-8);
+}
 .proj__panel {
   display: grid;
   gap: var(--s-2);
@@ -269,12 +317,19 @@ main > section#credentials.bg-band {
   }
 }
 @media (max-width: 639px) {
-  .proj-more__rows > li {
-    padding-block: 2px;
-    gap: 0 var(--s-3);
+  .proj__code {
+    min-height: 44px;
   }
-  .proj-more__rows > li:first-child {
-    padding-top: 2px;
+  /* the kit draws a link's line at the foot of its box: in a 44px box that reads as a second row rule */
+  html[data-motion] .proj-more .proj__code {
+    background-image: none;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-strong);
+  }
+  .proj-more__rows > li {
+    padding-block: var(--s-2);
+    gap: 0 var(--s-3);
   }
   .proj-more__meta,
   .proj-more__rows .rows__value {

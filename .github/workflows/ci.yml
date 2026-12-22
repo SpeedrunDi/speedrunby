@@ -117,6 +117,8 @@ jobs:
           name: dist
           path: dist/
       - run: pnpm exec playwright install --with-deps chromium firefox
+      - name: PDF text extraction for the CV test
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - run: pnpm exec playwright test
       - uses: actions/upload-artifact@v4
         if: failure()

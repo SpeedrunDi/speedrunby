@@ -1,6 +1,6 @@
 ---
 import { type Locale } from '../i18n/types';
-import { useTranslations } from '../i18n/utils';
+import { t as pick, useTranslations } from '../i18n/utils';
 import { cvPath, profile } from '../data/profile';
 import Arrow from '../components/Arrow.astro';
 
@@ -45,6 +45,7 @@ const links = [
         target="_blank"
         rel="noopener noreferrer">{t('contact.orTelegram')}</a
       >
+      <p class="t-small muted closing__availability">{pick(profile.availability, locale)}</p>
     </div>
     <div class="closing__links">
       <div class="grid">

@@ -62,6 +62,7 @@ const links = [
         <p class="meta">
           {t(profile.location, locale)} · {profile.email}
         </p>
+        <p class="meta">{t(profile.availability, locale)}</p>
         <p class="meta">
           {
             links.map((l, i) => (
@@ -205,8 +206,9 @@ const links = [
     margin: 13pt 0 5pt;
     padding-bottom: 2pt;
     border-bottom: 1.2pt solid #1a1714;
-    font-size: 8.6pt;
-    letter-spacing: 0.14em;
+    font-size: 9pt;
+    /* wider tracking made pdftotext read the headings letter by letter («О СЕ Б Е») */
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
   .cv h2.gap {

@@ -1,6 +1,6 @@
 ---
 import { type Locale } from '../i18n/types';
-import { useTranslations } from '../i18n/utils';
+import { t as pick, useTranslations } from '../i18n/utils';
 import { cvPath, profile } from '../data/profile';
 import { featuredCredential } from '../data/credentials';
 import Arrow from '../components/Arrow.astro';
@@ -35,6 +35,7 @@ const title = t('hero.title').replace(/AI-\S+/, '<span class="nw">$&</span>');
           >
           <a class="btn btn--secondary" href={cvPath(locale)}>{t('cv.download')}</a>
         </div>
+        <p class="t-small muted hero__availability">{pick(profile.availability, locale)}</p>
         <a
           class="hero__badge"
           href={profile.socials.credly}

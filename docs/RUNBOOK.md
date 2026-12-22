@@ -28,9 +28,12 @@ bad state must leave `main` too.
 
 ## Adding a project entry
 
-1. Edit `src/data/projects.ts` (typed, bilingual `L<ru,en>`; `confidential: true`
-   suppresses links by construction).
-2. `pnpm validate` locally, PR, check the Pages preview, merge.
+1. Edit `src/data/projects.ts` (typed, bilingual `L<ru,en>`): `summary` says what it is in one
+   sentence, `outcome` is required for a `flagship`, `confidential: true` suppresses links by
+   construction. The order in the file is the order on the page.
+2. Update the project count in `scripts/validate-content.mjs` and the `order` list in
+   `tests/e2e/projects-clarity.spec.ts`.
+3. `pnpm validate` locally, PR, check the Pages preview, merge.
 
 ## Confidentiality needles
 
