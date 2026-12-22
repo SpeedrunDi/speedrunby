@@ -10,7 +10,7 @@ export const ui = {
   ru: {
     'site.title': 'Аманкелди Кыдыралиев — Claude AI-архитектор',
     'site.description':
-      'Аманкелди Кыдыралиев — AI-архитектор, Claude Certified Architect – Professional. 5+ лет в продакшене: агенты Claude Code, Java/Spring, React/Next.js.',
+      'Аманкелди Кыдыралиев — AI-архитектор, Claude Certified Architect – Professional. В коммерческой разработке с 2021 года. Агенты Claude Code, Java/Spring, React/Next.js.',
     'a11y.skip': 'Перейти к содержимому',
     'a11y.langSwitch': 'Switch to English',
     'a11y.menu': 'Меню',
@@ -23,7 +23,7 @@ export const ui = {
     'nav.contact': 'Контакты',
     'hero.title': 'Аманкелди Кыдыралиев — Claude AI-архитектор',
     'hero.lead':
-      '5+ лет в продакшене. Проектирую системы вокруг Claude и пишу код вместе с агентами Claude Code: финтех и госинтеграции на Java, Spring Boot и React.',
+      'В коммерческой разработке с 2021 года. Проектирую системы вокруг Claude и пишу код вместе с агентами Claude Code: финтех и госинтеграции на Java, Spring Boot и React.',
     'hero.email': 'Написать',
     'cv.download': 'Скачать CV',
     'hero.portraitAlt': 'Аманкелди Кыдыралиев, портрет',
@@ -110,7 +110,7 @@ export const ui = {
   en: {
     'site.title': 'Amankeldi Kydyraliev — Claude AI Architect',
     'site.description':
-      'Amankeldi Kydyraliev — AI architect, Claude Certified Architect – Professional. 5+ years in production: Claude Code agents, Java/Spring, React/Next.js.',
+      'Amankeldi Kydyraliev — AI architect, Claude Certified Architect – Professional. In commercial development since 2021. Claude Code agents, Java/Spring, React/Next.js.',
     'a11y.skip': 'Skip to content',
     'a11y.langSwitch': 'Переключить на русский',
     'a11y.menu': 'Menu',
@@ -123,7 +123,7 @@ export const ui = {
     'nav.contact': 'Contact',
     'hero.title': 'Amankeldi Kydyraliev — Claude AI Architect',
     'hero.lead':
-      '5+ years in production. I design systems around Claude and write code together with Claude Code agents: fintech and government integrations on Java, Spring Boot and React.',
+      'In commercial development since 2021. I design systems around Claude and write code together with Claude Code agents: fintech and government integrations on Java, Spring Boot and React.',
     'hero.email': 'Email me',
     'cv.download': 'Download CV',
     'hero.portraitAlt': 'Amankeldi Kydyraliev, portrait',

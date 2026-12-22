@@ -1,6 +1,6 @@
 // Prebuild content validation (CI job: quality).
 // Zod-parses every data module: both locales non-empty on every L<>,
-// exactly 18 projects, Anthropic credentials carry a verify URL.
+// exactly 19 projects, Anthropic credentials carry a verify URL.
 // Confidentiality grep lives in check-confidential.mjs (post-build).
 import { z } from 'zod';
 
@@ -130,7 +130,7 @@ const check = (name, schema, value) => {
   else console.log(`✓ ${name}`);
 };
 
-check('projects', z.array(Project).length(18), projects);
+check('projects', z.array(Project).length(19), projects);
 check('credentials', z.array(Credential).min(6), credentials);
 check('stack', z.array(StackGroup).length(5), stack);
 check('process', z.array(ProcessStep).length(5), processSteps);

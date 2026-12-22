@@ -201,10 +201,11 @@ export const projects: Project[] = [
     years: '2024',
     status: 'production',
     summary: {
-      ru: 'Сервис поиска вакансий на Elasticsearch.',
-      en: 'A job-search service on Elasticsearch.',
+      ru: 'Пет-проект: поиск вакансий на Elasticsearch.',
+      en: 'Pet project: a job-search service on Elasticsearch.',
     },
     tags: ['Java', 'Spring Boot', 'Elasticsearch', 'Hexagonal'],
+    links: { github: 'https://github.com/Amanfiscale/Search-Service-Elasticsearch' },
   },
   {
     id: 'meeting-app',
@@ -213,35 +214,11 @@ export const projects: Project[] = [
     years: '2024',
     status: 'production',
     summary: {
-      ru: 'Видеовстречи с записью и личными комнатами.',
-      en: 'Video meetings with recordings and personal rooms.',
+      ru: 'Пет-проект: видеовстречи с записью и личными комнатами.',
+      en: 'Pet project: video meetings with recordings and personal rooms.',
     },
     tags: ['Next.js', 'React', 'TypeScript', 'Stream SDK', 'Clerk'],
     links: { github: 'https://github.com/SpeedrunDi/meeting-app' },
-  },
-  {
-    id: 'eduspace',
-    name: 'EduSpace — Online Learning Platform',
-    category: { ru: 'Fullstack', en: 'Fullstack' },
-    years: '2022 — 2023',
-    status: 'production',
-    summary: {
-      ru: 'Онлайн-обучение: курсы, видеоуроки, тесты и сертификаты.',
-      en: 'Online learning: courses, video lessons, tests and certificates.',
-    },
-    tags: ['React', 'Redux-Saga', 'Node.js', 'Express', 'MongoDB'],
-  },
-  {
-    id: 'autocanada',
-    name: 'AutoCanada — Car Import & Auction Platform',
-    category: { ru: 'Fullstack', en: 'Fullstack' },
-    years: '2023',
-    status: 'production',
-    summary: {
-      ru: 'Импорт автомобилей с торгами в реальном времени.',
-      en: 'Car import with real-time bidding.',
-    },
-    tags: ['React', 'Node.js', 'Real-Time Bidding', 'WebSocket'],
   },
   {
     id: 'erudit',
@@ -256,6 +233,18 @@ export const projects: Project[] = [
     tags: ['React', 'Node.js', 'Education'],
   },
   {
+    id: 'autocanada',
+    name: 'AutoCanada — Car Import & Auction Platform',
+    category: { ru: 'Fullstack', en: 'Fullstack' },
+    years: '2023',
+    status: 'production',
+    summary: {
+      ru: 'Импорт автомобилей с торгами в реальном времени.',
+      en: 'Car import with real-time bidding.',
+    },
+    tags: ['React', 'Node.js', 'Real-Time Bidding', 'WebSocket'],
+  },
+  {
     id: 'ifarmer',
     name: 'iFarmer — Agriculture Platform',
     category: { ru: 'AgriTech', en: 'AgriTech' },
@@ -266,6 +255,30 @@ export const projects: Project[] = [
       en: 'A bilingual catalog of farm products.',
     },
     tags: ['React', 'MUI', 'React Router', 'AgriTech'],
+  },
+  {
+    id: 'eduspace',
+    name: 'EduSpace — Online Learning Platform',
+    category: { ru: 'Fullstack', en: 'Fullstack' },
+    years: '2022 — 2023',
+    status: 'production',
+    summary: {
+      ru: 'Онлайн-обучение: курсы, видеоуроки, тесты и сертификаты.',
+      en: 'Online learning: courses, video lessons, tests and certificates.',
+    },
+    tags: ['React', 'Redux-Saga', 'Node.js', 'Express', 'MongoDB'],
+  },
+  {
+    id: 'freelance',
+    name: 'Freelance — 10+ Commercial Projects',
+    category: { ru: 'Fullstack', en: 'Fullstack' },
+    years: '2021 — 2023',
+    status: 'production',
+    summary: {
+      ru: 'Заказы на Upwork и Kwork: Node.js, Express и MongoDB на сервере, React и Vue на клиенте.',
+      en: 'Upwork and Kwork orders: Node.js, Express and MongoDB on the server, React and Vue on the client.',
+    },
+    tags: ['Node.js', 'React', 'Vue', 'Express', 'MongoDB'],
   },
 ];
 

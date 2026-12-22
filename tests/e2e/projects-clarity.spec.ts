@@ -25,10 +25,11 @@ const order = [
   'vtb-group',
   'job-search',
   'meeting-app',
-  'eduspace',
-  'autocanada',
   'erudit',
+  'autocanada',
   'ifarmer',
+  'eduspace',
+  'freelance',
 ];
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 
@@ -53,8 +54,15 @@ test('a confidential project has no code link, whatever its data says', () => {
   expect(codeUrl({ ...base, confidential: true })).toBeUndefined();
 });
 
+test('the list reads back to the first commercial work of 2021', () => {
+  const start = (id: string) => Number(byId(id).years.slice(0, 4));
+  const earlier = order.slice(order.indexOf('job-search'));
+  expect(earlier.map(start)).toEqual([...earlier.map(start)].sort((a, b) => b - a));
+  expect(start(order.at(-1)!)).toBe(2021);
+});
+
 for (const [locale, path] of locales) {
-  test(`${locale}: 18 projects in order, the AI work first, each named by an h3`, async ({
+  test(`${locale}: all projects in order, the AI work first, each named by an h3`, async ({
     page,
   }) => {
     await page.goto(path);

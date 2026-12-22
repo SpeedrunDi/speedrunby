@@ -12,10 +12,6 @@ export const profile = {
     ru: 'Claude Certified Architect – Professional · AI-архитектор',
     en: 'Claude Certified Architect – Professional · AI Architect',
   } satisfies L,
-  lede: {
-    ru: 'Проектирую системы вокруг Claude и пишу код вместе с агентами Claude Code. За 5+ лет вывел в прод финтех- и госинтеграционные сервисы на Java, Spring Boot, React и Next.js. Ревью-гейты, которые я предложил, стали обязательными для всей команды.',
-    en: 'I design systems around Claude and write code together with Claude Code agents. Over 5+ years I have shipped fintech and government-integration services on Java, Spring Boot, React and Next.js. The review gates I proposed are now mandatory for my whole team.',
-  } satisfies L,
   languages: {
     ru: 'Кыргызский — родной · Русский — свободно · Английский — B1',
     en: 'Kyrgyz — native · Russian — fluent · English — B1',
@@ -65,8 +61,8 @@ export const profile = {
   ] as { value: number; prefix?: string; suffix: string; label: L }[],
   about: [
     {
-      ru: 'Я AI-архитектор и full-stack-инженер, в разработке 5+ лет. Начинал с Node.js и React, сейчас в EvoGroup.ai проектирую и строю финтех- и госинтеграционные системы на Java/Spring и React/Next.js. Веду проекты от ТЗ и архитектуры до релиза и эксплуатации.',
-      en: "I'm an AI architect and full-stack engineer with 5+ years in development. I started with Node.js and React; at EvoGroup.ai I now design and build fintech and government-integration systems on Java/Spring and React/Next.js. I take projects from requirements and architecture through release and operations.",
+      ru: 'Я AI-архитектор и full-stack-инженер, в коммерческой разработке с 2021 года. Начинал с Node.js и React, сейчас в EvoGroup.ai проектирую и строю финтех- и госинтеграционные системы на Java/Spring и React/Next.js. Веду проекты от ТЗ и архитектуры до релиза и эксплуатации.',
+      en: "I'm an AI architect and full-stack engineer, in commercial development since 2021. I started with Node.js and React; at EvoGroup.ai I now design and build fintech and government-integration systems on Java/Spring and React/Next.js. I take projects from requirements and architecture through release and operations.",
     },
     {
       ru: 'Почти весь код пишу с агентами Claude Code. Каждое изменение проходит автотесты и независимое AI-ревью кода и безопасности, мерж только после зелёного вердикта. В ноябре 2026 получил сертификат Claude Certified Architect – Professional.',
