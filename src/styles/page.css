@@ -7,12 +7,13 @@
 .hero__portrait {
   position: absolute;
   z-index: 1;
-  left: 50%;
-  bottom: 0;
+  /* as tall as the frame allows, never wider than it: both sleeves stay inside on every screen */
+  inset: auto 2% 0;
+  width: 96%;
   height: 96%;
-  width: auto;
   max-width: none;
-  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: 50% 100%;
 }
 /* hero, desktop: one still glow from the accent token behind the portrait frame, faded out before the words */
 @media (min-width: 1024px) {
@@ -157,9 +158,17 @@ main > section#credentials.bg-band {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--s-4) var(--s-3);
 }
+/* beside the list the panel is narrow: as many columns as keep the longest word (Prometheus) in its cell */
+@media (min-width: 1024px) {
+  .exp__strip {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+}
 .exp__strip li {
   display: grid;
   justify-items: start;
+  /* a cell stretched to its row's height must not spread its tile and word apart */
+  align-content: start;
   gap: var(--s-2);
 }
 
@@ -188,9 +197,10 @@ main > section#credentials.bg-band {
   display: grid;
   gap: var(--s-2);
   padding: var(--s-2) var(--s-4);
-  background: var(--surface-2, color-mix(in oklab, var(--ink) 4%, var(--bg)));
+  /* the panel's lit ground (its palette's bg, set per panel), there before the effect draws and
+     without scripts: the page's dark ground colour as ink and bright tiles on it (the site is dark-only) */
+  background: var(--ground);
   border: 1px solid var(--line);
-  /* the panel's still ground is lit sand: the page's dark ground colour as ink and bright tiles on it (the site is dark-only) */
   color: var(--bg);
   border-radius: var(--r-md, 12px);
   overflow: clip;
@@ -204,8 +214,13 @@ main > section#credentials.bg-band {
 .proj__panel .ic-tile {
   --tile-bg: var(--ic-white);
 }
+/* the words keep a wash of their ground under them, so the drawn folds never take their contrast */
 .proj__panel .proj__tags {
+  justify-self: start;
+  margin-inline: -6px;
+  padding-inline: 6px;
   color: var(--bg);
+  background: color-mix(in srgb, var(--ground) 80%, transparent);
 }
 .proj__icons {
   display: flex;
@@ -317,10 +332,85 @@ main > section#credentials.bg-band {
     grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   }
 }
+/* on a tablet the loop's pause button sits in the frame's corner: the last step stays clear of it */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .app.ui:has(.loop-pause) .ui-pipe__steps {
+    padding-bottom: 56px;
+  }
+}
+/* the run is never clipped, so its pane takes no fade */
+.app > .app__pane.app__pane--open::after {
+  display: none;
+}
+/* desktop: the run takes the pane's height, its log down to the foot */
+@media (min-width: 1024px) {
+  /* taller than this the frame is mostly empty ground */
+  main > section > .wrap > .app.ui.fill {
+    max-height: 560px;
+  }
+  .app > .app__pane--open > .ui-panel {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .app.ui .ui-pipe__log {
+    display: block;
+    flex: 1 1 auto;
+    min-height: 82px;
+    margin: var(--s-2) 16px 16px;
+    padding: 11px 14px;
+    border-radius: var(--u-r2);
+    background: var(--u-fill);
+    box-shadow: inset 0 0 0 1px var(--u-line);
+    font: 12px/20px var(--ui-mono, ui-monospace, monospace);
+    color: var(--u-text-2);
+  }
+  /* no fade-in per line: the kit marks a still transparent line aria-hidden on a later frame (the whole
+     log already is), so a paused board kept changing */
+  .app.ui .ui-pipe__line.is-on {
+    animation: none;
+  }
+  /* wide run: the two steps before the running one stay in the log (six lines, so it never grows
+     past nine whichever step runs) */
+  @container ui-pipe (min-width: 680px) {
+    /* tighter nodes than the kit's, so five of them keep their names (Branches, Review) */
+    .app .ui-pipe .ui-pipe__steps {
+      gap: 12px;
+    }
+    .app .ui-pipe .ui-pipe__step {
+      padding-inline: 7px;
+      column-gap: 6px;
+    }
+    .app .ui-pipe .ui-pipe__step:not(:last-child)::after {
+      width: 12px;
+    }
+    .app .ui-pipe .ui-pipe__name {
+      gap: 6px;
+    }
+    .app
+      .ui-pipe__line:is(
+        :has(+ .is-on),
+        :has(+ * + .is-on),
+        :has(+ * + * + .is-on),
+        :has(+ * + * + * + .is-on),
+        :has(+ * + * + * + * + .is-on),
+        :has(+ * + * + * + * + * + .is-on)
+      ) {
+      display: block;
+    }
+    .app .ui-pipe__line:has(b) ~ .ui-pipe__line:has(b) {
+      margin-top: 10px;
+    }
+  }
+}
 @media (max-width: 1023px) {
+  /* stacked: the frame is as tall as its content, never the screen's leftover (that cut the steps) */
+  main > section > .wrap > .app.ui.fill {
+    flex: none;
+  }
   .app.ui {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: auto auto;
   }
   .app > .app__pane--list {
     max-height: 252px;
@@ -341,7 +431,7 @@ main > section#credentials.bg-band {
 }
 @media (max-width: 639px) {
   .app.ui {
-    grid-template-rows: minmax(0, 1fr);
+    grid-template-rows: auto;
   }
   .app > .app__pane--list {
     display: none;
@@ -371,12 +461,61 @@ main > section#credentials.bg-band {
   }
 }
 @media (max-width: 639px) {
-  /* statement, diagram, stats and the four jobs run past one phone screen: two whole screens, so the next section never frames in */
-  #about {
-    --hm: 2;
-  }
   .about__diagram .panel {
     --p-h: 240px;
+  }
+}
+/* the narrowest phones: more height, so the longest name clears the hub */
+@media (max-width: 359px) {
+  .about__diagram .panel {
+    --p-h: 280px;
+  }
+}
+/* a narrow drawing: the hub's name under its mark (the kit leaves the core unnamed there; its own
+   ::before and ::after are the rings, so the word hangs from the icon) */
+.about__diagram .dg[data-tier='c'] .dg-node--core {
+  width: auto;
+  min-width: 56px;
+  height: auto;
+  padding: 9px 10px 25px;
+}
+.about__diagram .dg[data-tier='c'] .dg-node--core > .dg-ic::after {
+  content: 'Claude';
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 50%;
+  translate: -50% 0;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 560;
+}
+/* the names under the tiles lie on the lit ground, so they take the page's dark ground colour as ink */
+.about__diagram .dg[data-tier] .dg-node > .dg-cap:not(.dg-cap--in) {
+  color: var(--p-bg);
+  font-weight: 500;
+  /* a wash of the ground, so a ray or its end dot never runs through a name */
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ground-bg, #d9ccb7) 85%, transparent);
+}
+/* without scripts (the list is in a noscript): the names instead of an empty drawing */
+.about__legend {
+  display: grid;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.about__legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.about__legend .ic-tile {
+  --tile-bg: var(--ic-white);
+}
+@media (scripting: none) {
+  .about__diagram > .panel {
+    display: none;
   }
 }
 .about__stats {
@@ -433,10 +572,12 @@ main > section#credentials.bg-band {
     font-size: 33px;
   }
 }
-@media (min-width: 640px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1279px) {
   main > section > .wrap > .app.ui.fill {
     min-height: 480px;
   }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
   .about__stats {
     margin-block: var(--s-5);
   }
@@ -466,14 +607,10 @@ main > section#credentials.bg-band {
     align-items: center;
     min-height: 44px;
   }
-  .creds__badge {
-    --p-h: 200px;
-  }
   .exp__aside {
     gap: var(--s-3);
   }
   .exp__panel {
-    padding: var(--s-4);
     gap: var(--s-3);
   }
   .exp__strip .ic-tile {
@@ -527,12 +664,20 @@ main > section#credentials.bg-band {
   font-weight: 500;
 }
 @media (max-width: 639px) {
+  /* one column: the period on its own line under the name, the highlight across the full width */
   .exp > li {
-    grid-template-columns: minmax(0, 1fr) 11ch;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exp > li > .rows__name {
+    grid-row: 1;
   }
   .exp .rows__value {
-    width: 11ch;
-    text-align: right;
+    grid-column: 1;
+    grid-row: 2;
+    max-width: none;
+    text-align: left;
+    font-size: var(--t-small);
+    color: var(--muted);
   }
   .exp > li {
     padding-block: var(--s-3);
@@ -541,6 +686,7 @@ main > section#credentials.bg-band {
     padding-top: 0;
   }
   .exp > li > p {
+    grid-row: 3;
     font-size: 14px;
     line-height: 1.4;
   }

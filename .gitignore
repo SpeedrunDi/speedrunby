@@ -26,7 +26,7 @@ test-results/
 playwright-report/
 .lighthouseci/
 
-# image source originals (optimized output in public/images/ IS tracked)
+# image source originals (optimized output in src/images/ IS tracked)
 _originals/
 
 # worker local state

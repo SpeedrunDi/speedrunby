@@ -1,5 +1,5 @@
-// The only site script of its own: the language switch keeps the #hash, a
-// one-shot DevTools signature, and the below-the-fold sheets (Process fragments, About diagram) linked after load. Everything that moves comes from the kit
+// The only site script of its own: the language switch keeps the #hash, the
+// page behind the open phone menu is inert, a one-shot DevTools signature, and the below-the-fold sheets (Process fragments, About diagram) linked after load. Everything that moves comes from the kit
 // (public/assets/system.js and its parts), which loads as plain files.
 import { initConsoleSignature } from './console-sig';
 
@@ -9,6 +9,20 @@ function initLangSwitch() {
       if (location.hash) a.href = a.href.split('#')[0] + location.hash;
     });
   });
+}
+
+// The kit opens the phone menu as a sheet over the page but leaves the page focusable under it. While
+// the toggle says it is open, the content behind is inert. Every way of closing it (the toggle, Escape,
+// a link, widening to desktop) goes through that attribute.
+function initMenuInert() {
+  const toggle = document.querySelector('.nav__toggle');
+  if (!toggle) return;
+  new MutationObserver(() => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll<HTMLElement>('main, footer.closing').forEach((el) => {
+      el.inert = open;
+    });
+  }).observe(toggle, { attributeFilter: ['aria-expanded'] });
 }
 
 // Stylesheets that serve only sections far below the fold are not linked in <head>, where they
@@ -72,6 +86,7 @@ function afterLoad(fn: () => void) {
 }
 
 initLangSwitch();
+initMenuInert();
 afterLoad(linkLateCss);
 afterLoad(mountDiagrams);
 initConsoleSignature();

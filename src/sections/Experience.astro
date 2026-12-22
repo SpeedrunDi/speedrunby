@@ -58,7 +58,7 @@ const others = tools.filter((n) => !stackIcons[n]);
               withIcon.map((n) => (
                 <li>
                   <Icon name={n} size={48} />
-                  <span class="t-small">{stackIcons[n].alt}</span>
+                  <span class="t-small">{stackIcons[n].label ?? stackIcons[n].alt}</span>
                 </li>
               ))
             }

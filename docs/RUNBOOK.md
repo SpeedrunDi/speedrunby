@@ -7,7 +7,8 @@ Operational notes for `speedrunby.pages.dev`.
 ```sh
 pnpm install
 pnpm dev                 # dev server on :4321
-pnpm build               # prod build (prebuild regenerates OG cards)
+pnpm build               # prod build
+pnpm og                  # redraw the OG cards after a change of portrait or wording, then commit public/og/
 pnpm preview             # serve dist/
 pnpm test:e2e            # Playwright smoke (chromium + firefox)
 pnpm lhci                # Lighthouse CI locally (needs Chrome)
@@ -44,8 +45,10 @@ fails closed in CI when the secret is missing.
 
 ## Photo / media
 
-Source images live in git-ignored `_originals/`. The portrait pipeline
-(cutout → webp + depth map) writes tracked assets to `public/images/`.
+Source images live in git-ignored `_originals/`. The cut-out
+master is `portrait-cut-full.png` (1247x1800); its AVIF/WebP sizes are tracked in
+`src/images/` and get a hashed name in the build. After replacing them run `pnpm og`:
+the OG cards in `public/og/` are drawn from the same portrait and are not rebuilt on deploy.
 ⚠️ Public git history is permanent: replacing a committed photo does not erase
 it from history — full retraction would require a history rewrite.
 

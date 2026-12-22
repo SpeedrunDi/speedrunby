@@ -1,30 +1,28 @@
-// Generates per-locale OG cards (1200x630) into public/og/.
-// Runs as `prebuild`, so the build can never reference a missing image.
-// Composites the portrait cutout when available (_originals is git-ignored;
-// CI regenerates the text-only variant, which is why public/og is tracked).
+// Draws the per-locale OG cards (1200x630) into public/og/. Run `pnpm og` by hand and commit
+// the result: the build does not redraw them, because the deploy host has other fonts.
 import sharp from 'sharp';
-import { existsSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 
 const W = 1200;
 const H = 630;
-const PORTRAIT = '_originals/portrait-cutout.png';
+const PORTRAIT = 'src/images/portrait-1247.webp';
 
 const LOCALES = {
   ru: {
     file: 'public/og/og-ru.png',
-    eyebrow: 'CLAUDE ARCHITECT · PROFESSIONAL',
+    eyebrow: 'CLAUDE CERTIFIED ARCHITECT – PROFESSIONAL',
     name1: 'Amankeldi',
     name2: 'Kydyraliev',
-    sub1: 'Claude AI Architect · Professional',
+    sub1: 'Claude AI-архитектор',
     sub2: '5+ лет в продакшене',
     url: 'speedrunby.pages.dev',
   },
   en: {
     file: 'public/og/og-en.png',
-    eyebrow: 'CLAUDE ARCHITECT · PROFESSIONAL',
+    eyebrow: 'CLAUDE CERTIFIED ARCHITECT – PROFESSIONAL',
     name1: 'Amankeldi',
     name2: 'Kydyraliev',
-    sub1: 'Claude AI Architect · Professional',
+    sub1: 'Claude AI Architect',
     sub2: '5+ years in production',
     url: 'speedrunby.pages.dev',
   },
@@ -52,7 +50,7 @@ function svg({ eyebrow, name1, name2, sub1, sub2, url }) {
   <circle cx="1050" cy="140" r="6" fill="#e0855c" fill-opacity="0.6"/>
 
   <g font-family="DejaVu Sans, Arial, sans-serif">
-    <text x="96" y="178" fill="#e0855c" font-size="25" letter-spacing="5" font-weight="600">${esc(eyebrow)}</text>
+    <text x="96" y="178" fill="#e0855c" font-size="20" letter-spacing="2" font-weight="600">${esc(eyebrow)}</text>
     <text x="92" y="296" fill="#f3ede4" font-size="100" font-weight="800">${esc(name1)}</text>
     <text x="92" y="400" fill="#e0855c" font-size="100" font-weight="800">${esc(name2)}</text>
     <text x="96" y="470" fill="#bcb2a3" font-size="35">${esc(sub1)}</text>
@@ -65,21 +63,22 @@ function svg({ eyebrow, name1, name2, sub1, sub2, url }) {
 
 mkdirSync('public/og', { recursive: true });
 
-let portraitLayer = null;
-if (existsSync(PORTRAIT)) {
-  // right-aligned, bottom-anchored portrait
-  portraitLayer = await sharp(PORTRAIT).resize({ height: 560 }).png().toBuffer();
-}
+// right-aligned, standing on the accent line at the foot of the card
+const portrait = await sharp(PORTRAIT)
+  .resize({ height: 568 })
+  .png()
+  .toBuffer({ resolveWithObject: true });
 
 for (const cfg of Object.values(LOCALES)) {
-  const base = sharp(Buffer.from(svg(cfg))).png();
-  if (portraitLayer) {
-    const meta = await sharp(portraitLayer).metadata();
-    await base
-      .composite([{ input: portraitLayer, top: H - meta.height, left: W - meta.width - 40 }])
-      .toFile(cfg.file);
-  } else {
-    await base.toFile(cfg.file);
-  }
-  console.log('og:', cfg.file, portraitLayer ? '(with portrait)' : '(text-only)');
+  await sharp(Buffer.from(svg(cfg)))
+    .composite([
+      {
+        input: portrait.data,
+        top: H - 8 - portrait.info.height,
+        left: W - portrait.info.width - 32,
+      },
+    ])
+    .png({ compressionLevel: 9 })
+    .toFile(cfg.file);
+  console.log('og:', cfg.file);
 }

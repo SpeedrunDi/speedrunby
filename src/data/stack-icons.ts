@@ -6,6 +6,8 @@
 export interface StackIcon {
   icon: string;
   alt: string;
+  /** the word under the tile in the stack grid, when the full name is too long for a cell */
+  label?: string;
   cls?: string;
   w: number;
   h: number;
@@ -13,7 +15,7 @@ export interface StackIcon {
 
 export const stackIcons: Record<string, StackIcon> = {
   'Claude Code': { icon: 'claude-code', alt: 'Claude Code', cls: 'ic-land', w: 40, h: 25 },
-  MCP: { icon: 'mcp', alt: 'Model Context Protocol', cls: 'ic-ink', w: 36, h: 40 },
+  MCP: { icon: 'mcp', alt: 'Model Context Protocol', label: 'MCP', cls: 'ic-ink', w: 36, h: 40 },
   'Java 21': { icon: 'java', alt: 'Java', cls: 'ic-tall', w: 30, h: 40 },
   'Spring Boot': { icon: 'spring', alt: 'Spring', w: 40, h: 40 },
   PostgreSQL: { icon: 'postgres', alt: 'PostgreSQL', w: 39, h: 40 },
